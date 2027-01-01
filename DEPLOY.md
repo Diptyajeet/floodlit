@@ -19,7 +19,8 @@ Nothing has been published. These are the steps for when you want to.
 **2. Deploy on Vercel**
 1. Open https://vercel.com/new and import the repository. Vercel finds Next.js by itself; change no build setting.
 2. Under Environment Variables, add `FOOTBALL_DATA_KEY` for Production only. Type the key there yourself. Leave it out to run without live scores.
-3. Press Deploy.
+3. Add `NEXT_PUBLIC_SITE_URL` with the final address, for example `https://floodlit.vercel.app`. The sitemap and the share pictures use it. If Vercel gives you another address, correct it and deploy again.
+4. Press Deploy.
 
 **3. Check the address you get**
 - `/` shows the globe, `/matches` shows today's list, `/api/card/site/home` shows a picture.

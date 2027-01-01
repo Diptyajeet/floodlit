@@ -34,7 +34,7 @@ See `BLOCKED.md`. In short: live scores have not been seen with a real key, ther
 - **The World Cup pages cover the men's tournaments only.**
 - **The close-up map has no day and night shading**, and needs the OpenFreeMap service to be up.
 - **The daily game's answer** can be found by someone who reads the browser code.
-- **Speed:** Lighthouse, phone setting, one run per page on this computer: text pages 97 to 100, pages with a globe 76 to 82, accessibility 100 on all nine measured.
+- **Speed:** Lighthouse, phone setting, one run per page on this computer: text pages 97 to 100, pages with a globe 76 to 82, accessibility 100 on all eight pages measured.
 
 ## 6. For a résumé
 - Built Floodlit, a Next.js and TypeScript website that maps 7,540 football stadiums on an interactive WebGL globe with real-time sunlight and fixtures for 17 leagues.
