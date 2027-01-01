@@ -1,6 +1,6 @@
 # Handoff
 
-Branch: `main`. The code is on GitHub at https://github.com/Diptyajeet/floodlit. The site itself is not online.
+Branch: `main`. The code is on GitHub at https://github.com/Diptyajeet/floodlit. The site is online at https://floodlit-orcin.vercel.app, without live scores.
 
 ## 1. How to run it
 `npm install`, then `npm run dev`, then open http://localhost:3417. `npm run check` tests everything. To put it online, follow `DEPLOY.md`.

@@ -1,6 +1,6 @@
 # Putting Floodlit online
 
-The code is on GitHub. The site is not online. These are the steps for when you want it to be.
+The site is online at https://floodlit-orcin.vercel.app. Every push to `main` on GitHub updates it. These notes explain the setup, and how to repeat it elsewhere.
 
 **Before you start**
 - OpenFreeMap, which draws the close-up map, says that whoever builds it into a site must be 18 or older. Check that this fits you, or ask an adult to be the operator.
@@ -10,6 +10,8 @@ The code is on GitHub. The site is not online. These are the steps for when you 
 **1. The code on GitHub**
 
 Done: https://github.com/Diptyajeet/floodlit, branch `main`. Send later changes with `git push`.
+
+**Still to do: live scores.** After reading football-data.org's terms, open the `floodlit` project on Vercel, then Settings, Environment Variables. Add `FOOTBALL_DATA_KEY` for Production only, type the key there yourself, and redeploy.
 
 **2. Deploy on Vercel**
 1. Open https://vercel.com/new and import the repository. Vercel finds Next.js by itself; change no build setting.

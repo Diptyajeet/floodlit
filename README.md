@@ -2,13 +2,15 @@
 
 **A living globe of world football.** Stadiums light up where football is being played, under the real day and night of the Earth. Open a lit ground to see who is playing, or a dark one to read its story.
 
+**[Visit the live site → floodlit-orcin.vercel.app](https://floodlit-orcin.vercel.app)**
+
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-WebGL-396cb2)
 ![Tested with Vitest and Playwright](https://img.shields.io/badge/Tested_with-Vitest_%2B_Playwright-2ea44f)
 
-![The globe during the replay of Saturday 19 September 2026, with 26 matches in play](docs/globe.webp)
+[![The globe during the replay of Saturday 19 September 2026, with 26 matches in play](docs/globe.webp)](https://floodlit-orcin.vercel.app)
 
 [Features](#features) · [Getting started](#getting-started) · [Configuration](#configuration) · [Architecture](#architecture) · [Testing](#testing) · [Limitations](#known-limitations) · [Credits](#data-and-credits)
 
@@ -59,7 +61,7 @@ Live scores are optional. To turn them on, copy `.env.example` to `.env.local`, 
 | `FOOTBALL_DATA_PLAN` | No | Set to `livescores` if the key has that paid plan. |
 | `NEXT_PUBLIC_SITE_URL` | When deployed | The public address, used by the sitemap and share images. |
 
-`.env.local` is ignored by Git. [DEPLOY.md](DEPLOY.md) explains how to put the site online with Vercel.
+`.env.local` is ignored by Git. [DEPLOY.md](DEPLOY.md) explains how the site is deployed with Vercel.
 
 ## Architecture
 
@@ -135,6 +137,7 @@ Measured on one development computer on 1 January 2027, with one Lighthouse run 
 ## Known limitations
 
 - The football-data.org connection has been tested with made-up answers, not yet with a real key.
+- The live site runs without a key for now, so it shows fixtures but no live scores.
 - Without a key, recorded results stop around 20 September 2026. Later matches say "Result not available yet".
 - Most fixtures in the second phase of the Indian Super League rest on one published list.
 - Women's competitions are not covered, because no suitable free fixture source was found.
