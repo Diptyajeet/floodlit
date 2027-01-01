@@ -10,3 +10,8 @@
 - **Casa Pia and Alverca** have no confirmable ground, so their matches sit at the city with "Venue not confirmed".
 - **TypeScript 6 and ESLint 9** are used instead of 7 and 10 until the Next.js lint packages support them.
 - **Each server instance has its own memory cache.** On Vercel the shared CDN cache (`s-maxage`) is what makes one upstream call serve everyone.
+- **Country names follow the football associations**, for example IR Iran and Korea Republic, as the brief asks.
+- **No photographs.** Each ground is drawn from its capacity, tiers, roof and outline, and the page says that it is not a replica.
+- **Rules for the React Compiler are off in ESLint**, because the compiler is not used. The ordinary hook rules are errors.
+- **Small globes start after the page has settled and have no night texture**, which makes the atlas pages faster.
+- **1950 has no final** in the World Cup pages, because that tournament ended with a group.
