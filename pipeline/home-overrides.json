@@ -1,0 +1,5 @@
+{
+  "_note": "Current homes where Wikidata is out of date or silent. 'wp' clubs take the ground named in the English Wikipedia infobox, read on 2027-01-01.",
+  "wp": ["Q19571","Q19462","Q8723","Q1051013","Q875120","Q1231804","Q118919","Q1423118","Q309456","Q12050697","Q329471","Q3038689","Q392310","Q18232","Q1668203","Q536651","Q732002","Q66816187","Q120664287"],
+  "set": { "Q106394": "WP:Europa-Park Stadion", "Q857938": "WP:Başakşehir Fatih Terim Stadium", "Q4122219": "Q189663", "Q541744": "WP:Estádio Cícero de Souza Marques", "Q1046440": "WP:Estádio Pina Manique", "Q1386850": "WP:Complexo Desportivo FC Alverca", "Q17594408": "WP:Marina Arena", "Q16839398": "WP:Jawaharlal Nehru Stadium (Margao)", "Q16840338": "Q6024947", "Q60762002": "WP:Salt Lake Stadium", "Q122981749": "WP:Salt Lake Stadium", "Q16845355": "WP:Mumbai Football Arena" }
+}

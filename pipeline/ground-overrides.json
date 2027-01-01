@@ -1,0 +1,11 @@
+{
+  "Q1684271": { "id": "jawaharlal-nehru-stadium-kochi", "name": "Jawaharlal Nehru International Stadium", "city": "Kochi", "aliases": ["Kaloor Stadium", "Jawaharlal Nehru Stadium"] },
+  "Q1398213": { "id": "fatorda-stadium", "name": "Fatorda Stadium", "city": "Margao", "aliases": ["Jawaharlal Nehru Stadium"] },
+  "Q164027": { "id": "santiago-bernabeu", "name": "Santiago Bernabéu", "city": "Madrid", "aliases": ["Estadio Santiago Bernabéu", "Bernabéu"] },
+  "Q193431": { "city": "Paris" }, "Q320454": { "city": "Mexico City", "aliases": ["Estadio Banorte"] }, "Q10862290": { "city": "East Rutherford" }, "Q582280": { "city": "Pasadena" },
+  "Q133566": { "aliases": ["Stadio Giuseppe Meazza"] }, "Q150928": { "aliases": ["Signal Iduna Park"] }, "Q81492": { "aliases": ["Ali Sami Yen"] }, "Q478000": { "aliases": ["Marakana", "Stadion Rajko Mitić"] },
+  "Q155174": { "aliases": ["Estádio Jornalista Mário Filho"] }, "Q499855": { "aliases": ["Estadio Alberto J. Armando"] }, "Q295886": { "aliases": ["Accor Stadium"] },
+  "Q787124": { "aliases": ["Vivekananda Yuba Bharati Krirangan", "VYBK"] }, "Q163521": { "aliases": ["Soccer City", "First National Bank Stadium"] }, "Q128468": { "aliases": ["Wembley"] },
+  "Q1369261": { "name": "Estadio Hernando Siles", "id": "estadio-hernando-siles" }, "Q276354": { "name": "Estadio Monumental", "aliases": ["El Monumental"] },
+  "Q6352873": { "city": "Bhubaneswar" }, "Q104830531": { "name": "GMC Athletic Stadium", "aliases": ["Bambolim Stadium"] }, "Q28154049": { "aliases": ["Andheri Sports Complex"] }, "Q6024947": { "aliases": ["Sarusajai Stadium"] }
+}
