@@ -1,0 +1,8 @@
+// npm run fixtures:check: looks for mistakes in the fixture files after an update.
+import fs from 'node:fs';
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), bad = [], clubs = new Set(read('data/clubs.json').map((c) => c.id)), isl = read('data/fixtures/isl-2026-27.json'), open = read('data/fixtures/openfootball.json');
+const day = (d) => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(d)), time = (t) => /^([01]\d|2[0-3]):[0-5]\d$/.test(t), seen = new Set(), busy = new Map();
+const both = (where, d, h, a) => { for (const c of [h, a]) { if (!clubs.has(c)) bad.push(`${where}: unknown club "${c}"`); const k = `${d}|${c}`; if (busy.has(k)) bad.push(`${where}: ${c} already plays on ${d} (${busy.get(k)})`); busy.set(k, where); } if (h === a) bad.push(`${where}: a club cannot play itself`); };
+for (const m of isl.matches) { const w = `ISL ${m.id}`; if (seen.has(m.id)) bad.push(`${w}: the id is used twice`); seen.add(m.id); if (!day(m.date)) bad.push(`${w}: bad date "${m.date}"`); if (!time(m.time)) bad.push(`${w}: bad time "${m.time}"`); if (!day(m.checkedOn)) bad.push(`${w}: checkedOn must be a date`); both(w, m.date, m.home, m.away); }
+for (const r of open.matches) { const w = `${r[0]} ${r[2]} ${r[4]}`; if (!day(r[2])) bad.push(`${w}: bad date`); if (r[3] && !time(r[3])) bad.push(`${w}: bad time "${r[3]}"`); both(w, r[2], r[4], r[5]); if (r[6] && !(r[6].length === 2 && r[6].every((n) => Number.isInteger(n) && n >= 0))) bad.push(`${w}: bad score`); }
+console.log(`${isl.matches.length} ISL matches (checked ${isl.checkedOn}), ${open.matches.length} openfootball matches (checked ${open.checkedOn}), ${bad.length} mistakes`); bad.slice(0, 40).forEach((b) => console.log(' -', b)); process.exitCode = bad.length ? 1 : 0;

@@ -37,6 +37,12 @@
     "build": "next build",
     "start": "next start -p 3417",
     "predev": "node pipeline/copy-worker.mjs",
-    "prebuild": "node pipeline/copy-worker.mjs"
+    "prebuild": "node pipeline/copy-worker.mjs",
+    "check": "node pipeline/check.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "fixtures:check": "node pipeline/fixtures-check.mjs",
+    "stories:check": "node pipeline/12-build-stories.mjs && node pipeline/14-build-atlas.mjs --dry"
   }
 }

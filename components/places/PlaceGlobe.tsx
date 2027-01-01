@@ -17,7 +17,9 @@ export function PlaceGlobe({ places, chosen, onPick, label, whole }: { places: P
   const pick = useRef(onPick); pick.current = onPick; const first = useRef(places);
   useEffect(() => {
     let g: Globe | null = null, dead = false;
-    void import('@/components/globe/engine').then(({ Globe: G, hasWebGL }) => {
+    // The list comes first: the globe waits until the page has settled.
+    const idle = new Promise<void>((ok) => { if ('requestIdleCallback' in window) requestIdleCallback(() => ok(), { timeout: 1500 }); else setTimeout(ok, 300); });
+    void idle.then(() => import('@/components/globe/engine')).then(({ Globe: G, hasWebGL }) => {
       if (dead || !box.current) return; if (!hasWebGL()) return setState('none');
       const f = frame(whole ? [] : first.current, Math.min(box.current.clientWidth, box.current.clientHeight));
       g = new G({ container: box.current, center: [f.lng, f.lat], zoom: f.zoom, plain: true, reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches, onPick: (id) => { if (id) pick.current?.(id); }, onHover: () => undefined, onMove: (z) => setNear(z > 4), onReady: () => setState('ready'), onStill: () => undefined, onLost: () => setState('none') });

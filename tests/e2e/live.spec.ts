@@ -1,0 +1,14 @@
+import { expect, ready, test } from './help';
+import type { Match } from '../../lib/football/types';
+/** A made-up feed, only ever inside this test, to check what the free plan cannot show without a key. */
+const KICK = Date.now() - 50 * 60_000, NAMES = Array.from({ length: 300 }, (_, i) => `Team ${i}`);
+const feed = (goal: number): { matches: Match[]; meta: object } => ({ matches: NAMES.map((n, i) => ({ id: `t${i}`, competition: { id: 'en1', name: 'Premier League', country: 'England', level: 2, gender: 'men' }, stage: 'league', home: { id: `h${i}`, name: n }, away: { id: `a${i}`, name: `Guest ${i}` }, kickoff: new Date(KICK).toISOString(), date: new Date(KICK).toISOString().slice(0, 10), status: 'live', minute: 50, score: { home: i === 0 ? goal : 0, away: 0 }, ...(goal && i === 0 ? { goalAt: new Date().toISOString() } : {}), venue: { stadiumId: null, name: `Ground ${i}`, city: `City ${i}`, country: 'Test', lat: -50 + ((i * 37) % 110), lng: -170 + ((i * 53) % 340), tz: 'UTC', capacity: 50000, basis: 'provider' }, source: 'football-data', hasLiveData: true, updatedAt: new Date().toISOString() })), meta: { provider: 'football-data', state: 'ok', updatedAt: new Date().toISOString(), delayed: true, unplaced: 0, fixturesCheckedOn: {} } });
+test('live scores arrive by themselves and are announced', async ({ page }) => {
+  await page.clock.install({ time: Date.now() }); let goal = 0, asked = 0; await page.route('**/api/fixtures*', (r) => r.fulfill({ json: feed(0) })); await page.route('**/api/live', (r) => { asked++; return r.fulfill({ json: feed(goal) }); });
+  await page.goto('/'); await ready(page); await expect(page.locator('h1')).toHaveText('300 matches in play'); await page.getByRole('button', { name: 'Match list' }).click(); await expect(page.locator('.listing .row')).toHaveCount(300); await expect(page.locator('.listing .mark[data-state=live]')).toHaveCount(300);
+  await expect.poll(() => asked).toBeGreaterThan(0); goal = 1; await page.clock.runFor(61_000); await expect(page.locator('[aria-live=polite]').last()).toContainText('Team 0 1, Guest 0 0');
+});
+test('300 lights move smoothly', async ({ page }) => {
+  await page.route('**/api/fixtures*', (r) => r.fulfill({ json: feed(0) })); await page.route('**/api/live', (r) => r.fulfill({ json: feed(0) })); await page.goto('/'); await ready(page); await page.waitForTimeout(3000);
+  const ms = await page.evaluate(() => new Promise<number[]>((done) => { const t: number[] = []; let last = performance.now(); const f = (n: number) => { t.push(n - last); last = n; if (t.length < 240) requestAnimationFrame(f); else done(t.slice(5).sort((a, b) => a - b)); }; requestAnimationFrame(f); })); const mid = ms[Math.floor(ms.length / 2)]!, p95 = ms[Math.floor(ms.length * 0.95)]!; console.log(`median frame ${mid.toFixed(1)} ms, 95% under ${p95.toFixed(1)} ms`); expect(mid).toBeLessThan(25);
+});

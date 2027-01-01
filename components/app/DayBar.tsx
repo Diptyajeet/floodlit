@@ -27,7 +27,7 @@ export function DayBar({ day, today, counts, at, tz, isNow, playing, replay, las
       </div>
       {replay ? null : <div className="strip" ref={strip} role="group" aria-label="Choose a day" onKeyDown={move}>{days.map((d) => {
         const n = counts[d] ?? 0, w = new Date(`${d}T12:00:00Z`);
-        return <button type="button" key={d} aria-pressed={d === day} tabIndex={d === day || (!days.includes(day) && d === today) ? 0 : -1} data-today={d === today || undefined} onClick={() => onDay(d)} aria-label={`${longDate(d)}, ${n} ${n === 1 ? 'match' : 'matches'}`}>
-          <span>{d === today ? 'Today' : WEEK[w.getUTCDay()]}</span><b>{w.getUTCDate()}</b><i style={{ width: `${n ? 12 + 88 * Math.sqrt(n / most) : 0}%` }} /></button>; })}</div>}
+        return <button type="button" key={d} aria-pressed={d === day} tabIndex={d === day || (!days.includes(day) && d === today) ? 0 : -1} data-today={d === today || undefined} onClick={() => onDay(d)}>
+          <span>{d === today ? 'Today' : WEEK[w.getUTCDay()]}</span><b>{w.getUTCDate()}</b><em className="sr">{`, ${longDate(d)}, ${n} ${n === 1 ? 'match' : 'matches'}`}</em><i style={{ width: `${n ? 12 + 88 * Math.sqrt(n / most) : 0}%` }} /></button>; })}</div>}
     </section>);
 }

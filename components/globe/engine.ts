@@ -157,7 +157,8 @@ export class Globe {
             gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
             map.triggerRepaint(); then?.();
           }).catch(() => then?.()); };
-          put(2048, () => { if (++loaded === 2) { this.ready = true; this.o.onReady(); } if (Math.min(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1) > 800) put(4096); });
+          if (this.o.plain && name === 'night') { loaded++; return; } // small globes are always in even light
+          put(2048, () => { if (++loaded === 2) { this.ready = true; this.o.onReady(); } if (!this.o.plain && Math.min(window.innerWidth, window.innerHeight) * (window.devicePixelRatio || 1) > 800) put(4096); });
         });
       },
       render: (g, a) => {
