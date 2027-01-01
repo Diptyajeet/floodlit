@@ -1,0 +1,95 @@
+{
+ "line": [
+  "The largest stadium in the Netherlands: a roof that opens, and the name of the player Amsterdam loved most.",
+  "w"
+ ],
+ "opened": [
+  "14 August 1996",
+  "w"
+ ],
+ "capacity": [
+  56120,
+  "seats, 2025",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass",
+  "w"
+ ],
+ "home": [
+  "Ajax",
+  "w"
+ ],
+ "names": [
+  [
+   "Amsterdam Arena, until 2018",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "It began as an Olympic dream. Amsterdam planned a stadium for the 1992 Games, lost the vote to Barcelona in October 1986, and dropped the plan.",
+   "w"
+  ],
+  [
+   "The idea came back smaller. The running track was taken out of the drawings, and a fixed roof became one that can open.",
+   "w"
+  ],
+  [
+   "Building took from 1993 to 1996 and cost the equivalent of €140 million.",
+   "w"
+  ],
+  [
+   "Johan Cruyff died in 2016. The stadium took his name at the start of the 2018–19 season.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1996-08-14",
+   "Ajax 0–3 Milan",
+   "The opening friendly. The home side did not score here until their first league match a week later.",
+   "w"
+  ],
+  [
+   "1998-05-20",
+   "Juventus 0–1 Real Madrid",
+   "Predrag Mijatović scored, and Real Madrid were champions of Europe for the first time in 32 years.",
+   "c98"
+  ],
+  [
+   "2013-05-15",
+   "Benfica 1–2 Chelsea",
+   "Chelsea won the Europa League for the first time.",
+   "e13"
+  ]
+ ],
+ "records": [
+  [
+   "Seats added",
+   "1,130",
+   "by the renovation that ended in 2021",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The great rival is Feyenoord of Rotterdam. Their meetings are called De Klassieker.",
+   "k"
+  ]
+ ],
+ "visit": "https://www.johancruijffarena.nl",
+ "shape": {
+  "tiers": 2,
+  "roof": "closing",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Johan Cruyff Arena",
+  "c98": "1998 UEFA Champions League final",
+  "e13": "2013 UEFA Europa League final",
+  "k": "De Klassieker"
+ }
+}

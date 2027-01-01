@@ -1,0 +1,91 @@
+{
+ "line": [
+  "A president with an engineer’s eye wanted one unbroken ring of roof. The Soviet architects said no. They built it.",
+  "w"
+ ],
+ "opened": [
+  "21 July 1962",
+  "w"
+ ],
+ "capacity": [
+  77193,
+  "seats, since 2018",
+  "w"
+ ],
+ "surface": [
+  "Zeon zoysia grass",
+  "w"
+ ],
+ "home": [
+  "Indonesia",
+  "w"
+ ],
+ "names": [
+  [
+   "Senayan Main Stadium, until September 1962",
+   "w"
+  ],
+  [
+   "Gelora Senayan Main Stadium, from 1969 to 2001",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Jakarta was given the 1962 Asian Games in 1958 and had no sports complex to hold them. President Sukarno, who had trained as an architect and engineer, took up the project himself.",
+   "w"
+  ],
+  [
+   "A loan from the Soviet Union paid for part of it. The ring roof, known as temu gelang, was his own idea. The Soviet architects resisted so unusual a design, and he insisted.",
+   "w"
+  ],
+  [
+   "It opened with room for 110,000. Seats and safety brought that to 88,306, and then to 77,193 for the Asian Games of 2018.",
+   "w"
+  ],
+  [
+   "Under the next president the stadium lost his name. It was given back by decree in January 2001.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1985-02-23",
+   "Persib Bandung v PSMS Medan",
+   "An amateur championship final drew a crowd put at 150,000.",
+   "w"
+  ],
+  [
+   "2007-07-29",
+   "Iraq 1–0 Saudi Arabia",
+   "Younis Mahmoud headed the goal that won Iraq the Asian Cup in their first final.",
+   "a"
+  ],
+  [
+   "2018",
+   "Asian Games",
+   "The stadium hosted the ceremonies and athletics of the Games, as it had in 1962.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "150,000",
+   "Persib Bandung against PSMS Medan, 23 February 1985",
+   "w"
+  ]
+ ],
+ "visit": "https://gbk.id",
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Gelora Bung Karno Stadium",
+  "a": "2007 AFC Asian Cup final"
+ }
+}

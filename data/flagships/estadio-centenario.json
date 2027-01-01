@@ -1,0 +1,87 @@
+{
+ "line": [
+  "The first World Cup final was played here. It is the only building FIFA has declared a monument.",
+  "w f"
+ ],
+ "opened": [
+  "18 July 1930",
+  "w"
+ ],
+ "capacity": [
+  60235,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Uruguay",
+  "w"
+ ],
+ "story": [
+  [
+   "Uruguay built the stadium for the first World Cup. It was named for a hundred years of the country’s constitution and opened on that anniversary, 18 July 1930.",
+   "w"
+  ],
+  [
+   "Twelve days later the hosts won the final in it, 4–2 against Argentina.",
+   "f"
+  ],
+  [
+   "On 18 July 1983 FIFA declared it a historical monument of world football.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1930-07-30",
+   "Uruguay 4–2 Argentina",
+   "The final of the first World Cup, before 68,346 people.",
+   "f"
+  ],
+  [
+   "1995-07-23",
+   "Uruguay 1–1 Brazil",
+   "Uruguay won the Copa América 5–3 on penalties. They had won every international tournament held in the country.",
+   "c"
+  ],
+  [
+   "2021-11-27",
+   "Palmeiras 2–1 Flamengo",
+   "The Copa Libertadores final between two Brazilian clubs, settled in extra time.",
+   "l"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "79,867",
+   "Uruguay against Yugoslavia, World Cup semi-final, 27 July 1930",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "Nacional and Peñarol, both of Montevideo, first met in 1900. Theirs is one of the oldest rivalries in football.",
+   "d"
+  ]
+ ],
+ "future": [
+  [
+   "The opening match of the 2030 World Cup is planned for Uruguay, a hundred years after the first one.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "main",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Estadio Centenario",
+  "f": "1930 FIFA World Cup final",
+  "c": "1995 Copa América final",
+  "l": "2021 Copa Libertadores final",
+  "d": "Uruguayan Clásico"
+ }
+}

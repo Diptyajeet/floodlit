@@ -1,0 +1,94 @@
+{
+ "line": [
+  "An inflated skin that glows in the dark: the first stadium in the world whose whole outside can change colour.",
+  "w"
+ ],
+ "opened": [
+  "30 May 2005",
+  "w"
+ ],
+ "capacity": [
+  75024,
+  "places at domestic matches, 70,000 at international ones, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass",
+  "w"
+ ],
+ "home": [
+  "Bayern Munich",
+  "w"
+ ],
+ "names": [
+  [
+   "Schlauchboot, the rubber dinghy",
+   "w"
+  ],
+  [
+   "Munich Football Arena, at UEFA matches",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Munich could have rebuilt its Olympic Stadium, but the architect of that stadium, Günther Behnisch, refused. On 21 October 2002 the city voted on a new one instead.",
+   "w"
+  ],
+  [
+   "Herzog & de Meuron wrapped it in inflated panels of ETFE foil, which are lit from inside and clean themselves.",
+   "w"
+  ],
+  [
+   "It was built for two clubs, and each owned half. In 2006 1860 Munich, close to bankruptcy, sold their half to Bayern for €11 million. They left in 2017.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2005-05-30",
+   "1860 Munich v Nürnberg",
+   "The opening match. Patrick Milchraum of 1860 scored the first official goal.",
+   "w"
+  ],
+  [
+   "2012-05-19",
+   "Bayern Munich 1–1 Chelsea",
+   "Bayern played the Champions League final at home, and lost it on penalties.",
+   "c12"
+  ],
+  [
+   "2025-05-31",
+   "Paris Saint-Germain 5–0 Inter Milan",
+   "The Champions League final, before 64,327 people.",
+   "c25"
+  ]
+ ],
+ "records": [
+  [
+   "Seats by tier",
+   "20,000 / 24,000 / 22,000",
+   "lower, middle and upper tier when built",
+   "w"
+  ]
+ ],
+ "hard": [
+  [
+   "In March 2004 the president of 1860 Munich, Karl-Heinz Wildmoser, and his son, who ran the stadium company, were charged with corruption over the building contracts. The case against the father was closed that May.",
+   "w"
+  ]
+ ],
+ "visit": "https://allianz-arena.com",
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Allianz Arena",
+  "c12": "2012 UEFA Champions League final",
+  "c25": "2025 UEFA Champions League final"
+ }
+}

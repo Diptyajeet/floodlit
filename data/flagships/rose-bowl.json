@@ -1,0 +1,79 @@
+{
+ "line": [
+  "An American football bowl that gave soccer two of its greatest American days. Both ended goalless, and both ended in penalties.",
+  "w m f"
+ ],
+ "opened": [
+  "28 October 1922",
+  "w"
+ ],
+ "capacity": [
+  89702,
+  "seats, as listed in 2026. Our source also gives 81,258 in another place.",
+  "w"
+ ],
+ "home": [
+  "College football and major finals",
+  "w"
+ ],
+ "story": [
+  [
+   "The Rose Bowl in Pasadena, California, opened in October 1922. It is known first for American football.",
+   "w"
+  ],
+  [
+   "In 1994 the men’s World Cup came to the United States, and its final was played here.",
+   "m"
+  ],
+  [
+   "Five years later the women’s World Cup final filled it again. The picture of Brandi Chastain after the winning penalty became one of the best-known images in women’s sport.",
+   "f"
+  ]
+ ],
+ "nights": [
+  [
+   "1994-07-17",
+   "Brazil 0–0 Italy",
+   "Brazil won the World Cup 3–2 on penalties. It was their fourth title.",
+   "m"
+  ],
+  [
+   "1999-07-10",
+   "United States 0–0 China",
+   "The hosts won the Women’s World Cup 5–4 on penalties, before 90,185 people.",
+   "f"
+  ],
+  [
+   "1922-10-28",
+   "California v USC",
+   "California beat USC in the first game, which was American football. 35,000 people came.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "106,869",
+   "at the Rose Bowl Game of 1973, which is American football",
+   "w"
+  ],
+  [
+   "Women’s final crowd",
+   "90,185",
+   "United States against China, 10 July 1999",
+   "f"
+  ]
+ ],
+ "shape": {
+  "tiers": 1,
+  "roof": "none",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Rose Bowl (stadium)",
+  "m": "1994 FIFA World Cup final",
+  "f": "1999 FIFA Women's World Cup final"
+ }
+}

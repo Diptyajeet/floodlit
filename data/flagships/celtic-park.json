@@ -1,0 +1,129 @@
+{
+ "line": [
+  "Paradise to its supporters: a ground that began in an old brickyard beside a cemetery in the east of Glasgow.",
+  "w"
+ ],
+ "opened": [
+  "20 August 1892",
+  "w"
+ ],
+ "capacity": [
+  60411,
+  "seats, since the rebuild finished in 1998",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (Desso), since 2017",
+  "w"
+ ],
+ "home": [
+  "Celtic",
+  "w"
+ ],
+ "names": [
+  [
+   "Parkhead",
+   "w"
+  ],
+  [
+   "Paradise",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Volunteers built the first Celtic Park within six months of the club’s birth. Celtic won the first match there 5–2, on 28 May 1888, against Rangers.",
+   "w"
+  ],
+  [
+   "Four years later the landlord raised the rent from £50 to £450 a year. Celtic moved 200 yards to a disused brickyard and opened the present ground in 1892.",
+   "w"
+  ],
+  [
+   "It was an inventive place. A match was played under experimental floodlights on Christmas Day 1893, and in 1894 it gained the first press box at a football ground in Britain.",
+   "w"
+  ],
+  [
+   "By the early 1990s the club was short of money and the terraces had to go. Fergus McCann took control in March 1994, the old terraces came down that summer, and the new stadium was complete by August 1998.",
+   "w"
+  ],
+  [
+   "The North Stand had so little room that part of its upper tier hangs over the Eastern Necropolis, the cemetery next door.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1888-05-28",
+   "Celtic 5–2 Rangers",
+   "The first match at the first Celtic Park, close to the present one, was also the first meeting of the two rivals.",
+   "w of"
+  ],
+  [
+   "1892-08-20",
+   "Celtic v Renton",
+   "The opening match at the present ground.",
+   "w"
+  ],
+  [
+   "1938-01-01",
+   "Celtic v Rangers",
+   "A New Year’s Day derby drew the biggest crowd the ground has ever held.",
+   "w"
+  ],
+  [
+   "2014-11",
+   "Scotland 1–0 Republic of Ireland",
+   "Hampden Park was not available, so a European Championship qualifier came to Parkhead.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "83,500",
+   "Celtic against Rangers, 1 January 1938",
+   "w"
+  ],
+  [
+   "Voted favourite",
+   "60%",
+   "of votes in a 2002 BBC Radio 5 Live poll for the best sports venue in the United Kingdom",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The northern terrace was known as the Jungle, and it lasted until the rebuild. A section with rails for safe standing, 2,975 places, was added in 2016.",
+   "w"
+  ],
+  [
+   "The Old Firm, Celtic against Rangers, is followed by supporters’ clubs in cities around the world.",
+   "of"
+  ]
+ ],
+ "hard": [
+  [
+   "Fire has struck twice. It destroyed the north grandstand in May 1904, and in March 1929 it burned down the old pavilion with some of the club’s records and photographs.",
+   "w"
+  ]
+ ],
+ "future": [
+  [
+   "Rebuilding the Main Stand could take the ground to nearly 75,000. In November 2022 the club put the price at up to £100 million, and no work has been announced in our sources.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.celticfc.com",
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Celtic Park",
+  "of": "Old Firm"
+ }
+}

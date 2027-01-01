@@ -1,0 +1,108 @@
+{
+ "line": [
+  "Pelé won here. Maradona won here. No other ground has hosted three World Cups.",
+  "w f70 f86"
+ ],
+ "opened": [
+  "29 May 1966",
+  "w"
+ ],
+ "capacity": [
+  87523,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Club América and Mexico",
+  "w"
+ ],
+ "names": [
+  [
+   "Estadio Banorte, sponsor name",
+   "w"
+  ],
+  [
+   "Estadio Ciudad de México, during the 2026 World Cup",
+   "w"
+  ],
+  [
+   "Estadio Guillermo Cañedo, from 1997 to 1998",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Pedro Ramírez Vázquez and Rafael Mijares Alcérreca designed the stadium. Ground was broken in 1961, and Club América and Torino opened it in May 1966, when it held 107,494 people.",
+   "w"
+  ],
+  [
+   "It stands 2,241 metres above sea level. Mexico and Club América have called it home ever since.",
+   "w"
+  ],
+  [
+   "It closed in May 2024 to be made ready for a third World Cup. It opened again on 28 March 2026 with a goalless match between Mexico and Portugal.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1970-06-17",
+   "Italy 4–3 West Germany",
+   "Five of the seven goals came in extra time. It is called the Game of the Century.",
+   "s70"
+  ],
+  [
+   "1970-06-21",
+   "Brazil 4–1 Italy",
+   "The World Cup final, before 107,412 people.",
+   "f70"
+  ],
+  [
+   "1986-06-22",
+   "Argentina 2–1 England",
+   "Diego Maradona scored two of the best-known goals in football in one quarter-final.",
+   "q86"
+  ],
+  [
+   "1986-06-29",
+   "Argentina 3–2 West Germany",
+   "The World Cup final came back after 16 years.",
+   "f86"
+  ],
+  [
+   "2026-06-11",
+   "Mexico v South Africa",
+   "The opening match of the 2026 World Cup.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "119,853",
+   "7 July 1968",
+   "w"
+  ],
+  [
+   "World Cups hosted",
+   "3",
+   "in 1970, 1986 and 2026, more than any other stadium",
+   "w f70 f86"
+  ]
+ ],
+ "visit": "https://www.estadiobanorte.com.mx",
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Estadio Azteca",
+  "s70": "Italy v West Germany (1970 FIFA World Cup)",
+  "f70": "1970 FIFA World Cup final",
+  "q86": "Argentina v England (1986 FIFA World Cup)",
+  "f86": "1986 FIFA World Cup final"
+ }
+}

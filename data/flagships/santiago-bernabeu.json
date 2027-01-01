@@ -1,0 +1,113 @@
+{
+ "line": [
+  "Real Madrid’s steel-wrapped home, named after the president who insisted on building it too big.",
+  "w"
+ ],
+ "opened": [
+  "14 December 1947",
+  "w"
+ ],
+ "capacity": [
+  83186,
+  "seats, since the renovation finished in late 2024",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass",
+  "w"
+ ],
+ "home": [
+  "Real Madrid",
+  "w"
+ ],
+ "names": [
+  [
+   "Bernabéu, the form now used by the club",
+   "w"
+  ],
+  [
+   "Estadio Real Madrid Club de Fútbol, until 1955",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "In the spring of 1943 the club wanted a new ground for 40,000 people and was not sure it could pay for it. Santiago Bernabéu became president that September and made the plan much larger.",
+   "w"
+  ],
+  [
+   "The stadium opened in December 1947 with room for 75,145 people, most of them standing. Os Belenenses of Portugal were the guests.",
+   "w"
+  ],
+  [
+   "On 4 January 1955 the members named it after him. Floodlights followed in 1957.",
+   "w"
+  ],
+  [
+   "For the 1982 World Cup the capacity came down from 120,000 to 90,000. Work in the 1990s and 2000s built it up again, and the renovation that began in 2019 gave it a retractable roof.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1957-05-30",
+   "Real Madrid 2–0 Fiorentina",
+   "Real Madrid won the European Cup at home, with goals from Alfredo Di Stéfano and Francisco Gento.",
+   "c57"
+  ],
+  [
+   "1964-06-21",
+   "Spain 2–1 Soviet Union",
+   "Spain became champions of Europe in the second final of that competition.",
+   "e64"
+  ],
+  [
+   "1982-07-11",
+   "Italy 3–1 West Germany",
+   "The World Cup final, before about 90,000 people.",
+   "wc w"
+  ],
+  [
+   "2010-05-22",
+   "Inter Milan 2–0 Bayern Munich",
+   "The first Champions League final to be played on a weekend.",
+   "c10"
+  ],
+  [
+   "2018-12-09",
+   "River Plate 3–1 Boca Juniors",
+   "The second leg of the Copa Libertadores final was moved here from Buenos Aires. River Plate won it after extra time.",
+   "w lib"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "129,690",
+   "Real Madrid against Milan, 19 April 1956",
+   "w"
+  ],
+  [
+   "Finals held",
+   "4 kinds",
+   "the first stadium to host the final of the World Cup, the European Championship, the Champions League and the Copa Libertadores",
+   "w"
+  ]
+ ],
+ "visit": "https://bernabeu.realmadrid.com/en-US",
+ "shape": {
+  "tiers": 4,
+  "roof": "closing",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Bernabéu (stadium)",
+  "c57": "1957 European Cup final",
+  "e64": "1964 European Nations' Cup final",
+  "wc": "1982 FIFA World Cup final",
+  "c10": "2010 UEFA Champions League final",
+  "lib": "2018 Copa Libertadores finals"
+ }
+}

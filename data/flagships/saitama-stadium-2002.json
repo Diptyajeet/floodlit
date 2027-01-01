@@ -1,0 +1,85 @@
+{
+ "line": [
+  "The largest stadium in Japan made only for football, and the red home of Urawa.",
+  "w"
+ ],
+ "opened": [
+  "1 October 2001",
+  "w"
+ ],
+ "capacity": [
+  63700,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Urawa Red Diamonds",
+  "w"
+ ],
+ "story": [
+  [
+   "It was built for the 2002 World Cup, finished in September 2001, and given four matches. One was the first game of the hosts, against Belgium. Another was a semi-final.",
+   "w k"
+  ],
+  [
+   "Nearly every World Cup qualifier Japan play at home is played here.",
+   "w"
+  ],
+  [
+   "Getting in is the hard part. The nearest station is a 20-minute walk away. In October 2024 the bus of the Australia team took 2 hours and 9 minutes from central Tokyo.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2002-06-26",
+   "Brazil 1–0 Turkey",
+   "Ronaldo scored the goal that took Brazil to the World Cup final.",
+   "k"
+  ],
+  [
+   "2007-11-14",
+   "Urawa Red Diamonds v Sepahan",
+   "A home win in the second leg, by two goals, gave Urawa the Asian Champions League. 59,034 people saw it.",
+   "a07"
+  ],
+  [
+   "2017-11-25",
+   "Urawa Red Diamonds 1–0 Al-Hilal",
+   "The second Asian title, ten years later.",
+   "a17"
+  ],
+  [
+   "2023-05-06",
+   "Urawa Red Diamonds 1–0 Al-Hilal",
+   "The same opponents and the same score. An own goal settled it.",
+   "a22"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "63,551",
+   "Japan against Oman, 3 June 2012",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "sides",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Saitama Stadium 2002",
+  "k": "2002 FIFA World Cup knockout stage",
+  "a07": "2007 AFC Champions League final",
+  "a17": "2017 AFC Champions League final",
+  "a22": "2022 AFC Champions League final"
+ }
+}

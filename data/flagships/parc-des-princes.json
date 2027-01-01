@@ -1,0 +1,98 @@
+{
+ "line": [
+  "A royal hunting ground, then a cycling track, then a ring of raw concrete ribs that still looks like the future.",
+  "w"
+ ],
+ "opened": [
+  "18 July 1897. The present stadium dates from 4 June 1972.",
+  "w"
+ ],
+ "capacity": [
+  47929,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Paris Saint-Germain",
+  "w"
+ ],
+ "story": [
+  [
+   "Kings once hunted in the forest here, and the name remembers their sons, the princes. Cyclists came next: the first Parc opened in 1897 as an open-air velodrome with 3,200 seats.",
+   "w"
+  ],
+  [
+   "Football arrived on 26 December 1897. A second stadium, finished in April 1932, held 40,000 people around a pink cycling track.",
+   "w"
+  ],
+  [
+   "The third and present Parc was designed by Roger Taillibert and Siavash Teimouri, and work began on 8 July 1967. Georges Pompidou opened it at the French cup final on 4 June 1972.",
+   "w"
+  ],
+  [
+   "Paris Saint-Germain first played here in November 1973 and moved in for good in July 1974. Since the Stade de France opened, they have had it to themselves.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1956-06-13",
+   "Real Madrid 4–3 Reims",
+   "The first European Cup final was played at the second Parc.",
+   "w c56"
+  ],
+  [
+   "1975-05-28",
+   "Bayern Munich 2–0 Leeds United",
+   "Bayern kept the European Cup.",
+   "c75"
+  ],
+  [
+   "1981-05-27",
+   "Liverpool 1–0 Real Madrid",
+   "Another European Cup final, before 48,360 people.",
+   "c81"
+  ],
+  [
+   "1984-06-27",
+   "France 2–0 Spain",
+   "France, led by Michel Platini, won their first international title on home ground.",
+   "e84 w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "50,370",
+   "France against Wales at rugby union, 18 February 1989",
+   "w"
+  ],
+  [
+   "PSG record crowd",
+   "49,575",
+   "PSG 2–0 Waterschei, Cup Winners’ Cup, 1983",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The two ends, Boulogne and Auteuil, take their names from the neighbourhoods around them, and go back to the stands of the older stadium.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.psg.fr/le-club/installations/parc-des-princes",
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Parc des Princes",
+  "c56": "1956 European Cup final",
+  "c75": "1975 European Cup final",
+  "c81": "1981 European Cup final",
+  "e84": "UEFA Euro 1984 final"
+ }
+}

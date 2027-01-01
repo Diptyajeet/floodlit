@@ -1,0 +1,82 @@
+{
+ "line": [
+  "Across the river from Manhattan, the ground where the World Cup of 48 teams came down to two.",
+  "w f"
+ ],
+ "opened": [
+  "10 April 2010",
+  "w"
+ ],
+ "capacity": [
+  82500,
+  "seats, as listed in 2026. 80,663 came to the World Cup final.",
+  "w f"
+ ],
+ "home": [
+  "New York Giants and New York Jets, American football",
+  "w"
+ ],
+ "names": [
+  [
+   "New York New Jersey Stadium, during the 2026 World Cup",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The stadium in East Rutherford, New Jersey, belongs to two American football teams and changes colour for each: blue for the Giants and green for the Jets.",
+   "w l"
+  ],
+  [
+   "Football keeps coming back for its finals. The Copa América of 2016, the Club World Cup of 2025 and the World Cup of 2026 all ended here.",
+   "c k f"
+  ],
+  [
+   "Argentina lost two of those three finals. Nobody else has played in more than one.",
+   "c k f"
+  ]
+ ],
+ "nights": [
+  [
+   "2016-06-26",
+   "Argentina 0–0 Chile",
+   "A repeat of the Copa América final of 2015. Chile won on penalties, as they had then.",
+   "c"
+  ],
+  [
+   "2025-07-13",
+   "Chelsea 3–0 Paris Saint-Germain",
+   "The Club World Cup final, before 81,118 people.",
+   "k"
+  ],
+  [
+   "2026-07-19",
+   "Spain 1–0 Argentina",
+   "The World Cup final.",
+   "f"
+  ]
+ ],
+ "records": [
+  [
+   "World Cup final crowd",
+   "80,663",
+   "Spain against Argentina, 19 July 2026",
+   "f"
+  ]
+ ],
+ "visit": "https://www.metlifestadium.com",
+ "shape": {
+  "tiers": 3,
+  "roof": "none",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "MetLife Stadium",
+  "l": "Allianz Arena",
+  "c": "Copa América Centenario final",
+  "k": "2025 FIFA Club World Cup final",
+  "f": "2026 FIFA World Cup final"
+ }
+}

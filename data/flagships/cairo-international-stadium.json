@@ -1,0 +1,81 @@
+{
+ "line": [
+  "Three African finals, and the home of a derby that has divided one city since 1917.",
+  "d a86 a06 a19"
+ ],
+ "opened": [
+  "23 July 1960",
+  "w"
+ ],
+ "capacity": [
+  75000,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Al Ahly, Zamalek and Egypt",
+  "w"
+ ],
+ "story": [
+  [
+   "The German architect Werner March designed it. He had also designed the Olympic stadium in Berlin.",
+   "w"
+  ],
+  [
+   "President Gamal Abd El Nasser opened it on 23 July 1960, the eighth anniversary of the revolution of 1952. It was once called Nasser Stadium.",
+   "w"
+  ],
+  [
+   "Egypt have won the Africa Cup of Nations here twice, and both finals went to penalties.",
+   "a86 a06"
+  ]
+ ],
+ "nights": [
+  [
+   "1986-03-21",
+   "Egypt 0–0 Cameroon",
+   "Egypt won the final 5–4 on penalties, in front of 95,000 people.",
+   "a86"
+  ],
+  [
+   "2006-02-10",
+   "Egypt 0–0 Ivory Coast",
+   "Goalless again in a home final, and won again on penalties, 4–2.",
+   "a06"
+  ],
+  [
+   "2019-07-19",
+   "Senegal 0–1 Algeria",
+   "Algeria were champions of Africa for the first time since 1990.",
+   "a19"
+  ]
+ ],
+ "records": [
+  [
+   "Cup final crowd",
+   "95,000",
+   "Egypt against Cameroon, 21 March 1986",
+   "a86"
+  ]
+ ],
+ "fans": [
+  [
+   "Al Ahly and Zamalek were named the first and second clubs of the 20th century in Africa. Both are listed as tenants here since 1960.",
+   "d w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "main",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Cairo International Stadium",
+  "d": "Cairo derby",
+  "a86": "1986 African Cup of Nations final",
+  "a06": "2006 Africa Cup of Nations final",
+  "a19": "2019 Africa Cup of Nations final"
+ }
+}

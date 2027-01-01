@@ -1,0 +1,110 @@
+{
+ "line": [
+  "It was built so that Brazil could win the World Cup in it. The day it was fullest, Uruguay did.",
+  "w f"
+ ],
+ "opened": [
+  "16 June 1950",
+  "w"
+ ],
+ "capacity": [
+  73139,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Flamengo and Fluminense",
+  "w"
+ ],
+ "names": [
+  [
+   "Estádio Jornalista Mário Filho, its official name since 1966",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The stadium opened in June 1950, just in time for the World Cup. A month later it held the deciding match of the tournament.",
+   "w f"
+  ],
+  [
+   "There was no final that year. The last four teams played each other, and Brazil needed only a draw with Uruguay. They scored first and lost 2–1.",
+   "f"
+  ],
+  [
+   "The stadium took the name of the journalist Mário Filho after his death in 1966. Almost everyone still uses the name of the neighbourhood.",
+   "w"
+  ],
+  [
+   "Most of the early crowds stood. Rebuilding for the 2014 World Cup left an all-seated bowl with less than half the room of 1950.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1950-07-16",
+   "Uruguay 2–1 Brazil",
+   "The deciding match of the World Cup, before a paid crowd of 173,850.",
+   "f"
+  ],
+  [
+   "1969",
+   "Santos v Vasco da Gama",
+   "Pelé scored the 1,000th goal of his career, in front of 65,157 people.",
+   "w"
+  ],
+  [
+   "2014-07-13",
+   "Germany 1–0 Argentina",
+   "The World Cup final came back after 64 years.",
+   "wc"
+  ],
+  [
+   "2021-07-10",
+   "Argentina 1–0 Brazil",
+   "The Copa América final, with only 6,500 people inside.",
+   "c21"
+  ],
+  [
+   "2023-11-04",
+   "Boca Juniors 1–2 Fluminense",
+   "Fluminense won the Copa Libertadores in the ground they share.",
+   "l23"
+  ]
+ ],
+ "records": [
+  [
+   "Record paid crowd",
+   "173,850",
+   "Uruguay against Brazil, 16 July 1950. Other counts for that day are higher.",
+   "f w"
+  ]
+ ],
+ "fans": [
+  [
+   "Flamengo against Fluminense, the Fla–Flu, is the match that belongs to this stadium.",
+   "d"
+  ]
+ ],
+ "hard": [
+  [
+   "On 19 July 1992 a railing in the upper stand gave way. Three people died and 50 were injured.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Maracanã Stadium",
+  "f": "Uruguay v Brazil (1950 FIFA World Cup)",
+  "wc": "2014 FIFA World Cup final",
+  "c21": "2021 Copa América final",
+  "l23": "2023 Copa Libertadores final",
+  "d": "Fla–Flu"
+ }
+}

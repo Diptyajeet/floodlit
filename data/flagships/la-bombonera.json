@@ -1,0 +1,88 @@
+{
+ "line": [
+  "“La Bombonera does not shake, it beats.” Three steep stands, one flat one, and a whole neighbourhood inside.",
+  "w"
+ ],
+ "opened": [
+  "25 May 1940",
+  "w"
+ ],
+ "capacity": [
+  58305,
+  "places, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Boca Juniors",
+  "w"
+ ],
+ "names": [
+  [
+   "Estadio Alberto José Armando, its official name",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Viktor Sulčič, one of its architects, was given a box of chocolates for his birthday and saw that it had the shape of his stadium. That is how it became the Chocolate Box.",
+   "w"
+  ],
+  [
+   "Boca opened it on 25 May 1940. The second tier followed in November 1941.",
+   "w"
+  ],
+  [
+   "The fourth side is low and narrow. In 1996 its old boxes were knocked down, and a small stand and new boxes took their place.",
+   "w"
+  ],
+  [
+   "From the top rows you can see the docks.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1940-05-25",
+   "Boca Juniors 2–0 San Lorenzo",
+   "A friendly opened the stadium. Ricardo Alarcón scored both goals.",
+   "w"
+  ],
+  [
+   "1940-06-02",
+   "Boca Juniors 2–0 Newell’s Old Boys",
+   "The first official match.",
+   "w"
+  ],
+  [
+   "2018-11-11",
+   "Boca Juniors 2–2 River Plate",
+   "The first leg of a Copa Libertadores final between the two great rivals. The second had to be played in Madrid.",
+   "l"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "57,395",
+   "as listed in 2026. Our source gives no match or date.",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "“It beats” is how the writer Christopher Thomas Gaffney put it. Tickets for the match with River Plate are among the hardest to get.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "none",
+  "form": "horseshoe",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "La Bombonera",
+  "l": "2018 Copa Libertadores finals"
+ }
+}

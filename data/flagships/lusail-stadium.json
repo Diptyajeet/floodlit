@@ -1,0 +1,85 @@
+{
+ "line": [
+  "Ten World Cup matches in one month. The last of them may be the best final there has been.",
+  "w f"
+ ],
+ "opened": [
+  "21 November 2021",
+  "w"
+ ],
+ "capacity": [
+  88966,
+  "seats, in 2022. A reduction to 40,000 was planned and had not happened by December 2025.",
+  "w"
+ ],
+ "home": [
+  "Qatar",
+  "w"
+ ],
+ "names": [
+  [
+   "Lusail Iconic Stadium",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Work began on 11 April 2017 in a new city 20 kilometres north of Doha. Foster + Partners designed the largest stadium in the Middle East.",
+   "w"
+  ],
+  [
+   "It was opened on 9 September 2022 with a match between the champions of Saudi Arabia and Egypt, as a rehearsal for the World Cup.",
+   "w"
+  ],
+  [
+   "The plan was to take out most of the seats afterwards and turn the building over to shops, schools and a clinic. Instead it has gone on hosting finals: the Asian Cup, the Intercontinental Cup and the Arab Cup.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2022-11-22",
+   "Argentina 1–2 Saudi Arabia",
+   "Saleh Al-Shehri and Salem Al-Dawsari turned the match around in five minutes.",
+   "g"
+  ],
+  [
+   "2022-11-26",
+   "Argentina 2–0 Mexico",
+   "Lionel Messi scored the first goal, and Argentina were back in the tournament.",
+   "g"
+  ],
+  [
+   "2022-12-18",
+   "Argentina 3–3 France",
+   "The World Cup final. Argentina won it on penalties.",
+   "f"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "88,966",
+   "at three Argentina matches in November and December 2022",
+   "w"
+  ]
+ ],
+ "hard": [
+  [
+   "In 2021 The Guardian reported that more than 6,500 migrant workers from India, Pakistan, Nepal, Bangladesh and Sri Lanka had died in Qatar between 2010 and 2020. The figures did not say where each person worked, so the deaths cannot be tied to particular building sites.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Lusail Stadium",
+  "g": "2022 FIFA World Cup Group C",
+  "f": "2022 FIFA World Cup final"
+ }
+}

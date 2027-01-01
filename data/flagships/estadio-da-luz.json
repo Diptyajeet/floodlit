@@ -1,0 +1,110 @@
+{
+ "line": [
+  "Named after a church and a road, not after the light. The architects gave it the light anyway.",
+  "w"
+ ],
+ "opened": [
+  "25 October 2003",
+  "w"
+ ],
+ "capacity": [
+  68100,
+  "seats, since July 2025",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Benfica",
+  "w"
+ ],
+ "names": [
+  [
+   "Estádio do Sport Lisboa e Benfica, its official name",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Luz is the name of this part of Lisbon, and it comes from the nearby church of Our Lady of Light. The first stadium here took the name, and the second one inherited it.",
+   "w"
+  ],
+  [
+   "The old ground held 120,000 people between 1985 and 1994. The new one replaced it for Euro 2004, at a cost of €160 million.",
+   "w"
+  ],
+  [
+   "Damon Lavelle designed it around daylight. The roof is polycarbonate, so the sun comes through it, and it hangs from four steel arches that are 43 metres high.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2003-10-25",
+   "Benfica 2–1 Nacional",
+   "The opening match, against the Uruguayan club. Nuno Gomes scored the first goal.",
+   "w"
+  ],
+  [
+   "2004-07-04",
+   "Portugal 0–1 Greece",
+   "The hosts lost the final of their own European Championship to the outsiders, in front of 62,865 people.",
+   "e"
+  ],
+  [
+   "2014-05-24",
+   "Real Madrid 4–1 Atlético Madrid",
+   "Two clubs from Madrid met in the Champions League final in Lisbon. It went to extra time.",
+   "c14"
+  ],
+  [
+   "2020-08-23",
+   "Paris Saint-Germain 0–1 Bayern Munich",
+   "A Champions League final without a crowd, because of the pandemic.",
+   "c20"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "66,520",
+   "Benfica 3–1 Sporting, 29 December 2026, as listed in our source",
+   "w"
+  ],
+  [
+   "Arch height",
+   "43 m",
+   "each of the four arches",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The Lisbon derby began with a defection: in 1907 eight Benfica players moved to Sporting before the first match between them.",
+   "d"
+  ]
+ ],
+ "future": [
+  [
+   "It is one of the grounds proposed for the 2030 World Cup, which Portugal shares with Spain and Morocco.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.slbenfica.pt",
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Estádio da Luz",
+  "e": "UEFA Euro 2004 final",
+  "c14": "2014 UEFA Champions League final",
+  "c20": "2020 UEFA Champions League final",
+  "d": "Derby de Lisboa"
+ }
+}

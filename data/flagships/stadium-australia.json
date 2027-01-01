@@ -1,0 +1,90 @@
+{
+ "line": [
+  "Built for the Sydney Olympics. Then one penalty here ended a wait of 32 years.",
+  "w p"
+ ],
+ "opened": [
+  "1999",
+  "w"
+ ],
+ "capacity": [
+  80500,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Australia, for the biggest matches",
+  "w"
+ ],
+ "names": [
+  [
+   "Telstra Stadium, from 2002",
+   "w"
+  ],
+  [
+   "ANZ Stadium, from 2007",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "It opened with room for 115,000, the largest Olympic stadium ever built. On one night of the 2000 Games 112,524 people watched Cathy Freeman win the 400 metres.",
+   "w"
+  ],
+  [
+   "Between October 2001 and October 2003 it was reshaped. The ends gained roofs, poor seats went, and movable stands let it change between an oval and a rectangle.",
+   "w"
+  ],
+  [
+   "In November 2005 Australia had to beat Uruguay here to reach the World Cup. They had been there once before, in 1974.",
+   "p w"
+  ]
+ ],
+ "nights": [
+  [
+   "2005-11-16",
+   "Australia 1–0 Uruguay",
+   "Level over two matches, so it went to penalties. John Aloisi scored the one that sent Australia to the World Cup.",
+   "p"
+  ],
+  [
+   "2015-01-31",
+   "South Korea 1–2 Australia",
+   "The hosts won the Asian Cup in extra time.",
+   "a"
+  ],
+  [
+   "2023-08-20",
+   "Spain 1–0 England",
+   "Olga Carmona scored the goal that made Spain world champions, before 75,784 people.",
+   "f"
+  ]
+ ],
+ "records": [
+  [
+   "Olympic crowd",
+   "112,524",
+   "athletics, September 2000, before the capacity was reduced",
+   "w"
+  ],
+  [
+   "Football play-off crowd",
+   "82,698",
+   "Australia against Uruguay, 16 November 2005",
+   "p"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "sides",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Stadium Australia",
+  "p": "2006 FIFA World Cup qualification (CONMEBOL–OFC play-off)",
+  "a": "2015 AFC Asian Cup final",
+  "f": "2023 FIFA Women's World Cup final"
+ }
+}

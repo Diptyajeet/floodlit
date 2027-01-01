@@ -1,0 +1,108 @@
+{
+ "line": [
+  "The Calabash, a clay pot for 94,736 people, where South Africa became champions of Africa and Spain champions of the world.",
+  "w a f"
+ ],
+ "opened": [
+  "7 October 1989",
+  "w"
+ ],
+ "capacity": [
+  94736,
+  "seats, since the upgrade finished in 2009",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Kaizer Chiefs and South Africa",
+  "w"
+ ],
+ "names": [
+  [
+   "Soccer City, during the 2010 World Cup",
+   "w"
+  ],
+  [
+   "The Calabash",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "South Africa came back to international football in 1992, and this became its home. On 11 July 1992 it drew 2–2 here with Cameroon, in front of 65,000 people.",
+   "w"
+  ],
+  [
+   "For the 2010 World Cup the stadium was almost wholly rebuilt. Its shape is that of the calabash, an African pot, and its outer wall is a mosaic in the colours of fire and earth.",
+   "w"
+  ],
+  [
+   "Ten dark lines run through the stands. Nine point to the other stadiums of that World Cup. The tenth points to Berlin, where the final before it was played.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1996-02-03",
+   "South Africa 2–0 Tunisia",
+   "The hosts won the Africa Cup of Nations with President Nelson Mandela in the crowd.",
+   "a"
+  ],
+  [
+   "2010-07-11",
+   "Netherlands 0–1 Spain",
+   "Two European teams met in a World Cup final outside Europe for the first time.",
+   "f"
+  ],
+  [
+   "2013-02-10",
+   "Nigeria 1–0 Burkina Faso",
+   "Sunday Mba scored the only goal of the Africa Cup of Nations final.",
+   "b"
+  ],
+  [
+   "2015-08-01",
+   "Kaizer Chiefs v Orlando Pirates",
+   "The Soweto derby set the record for the rebuilt stadium.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "94,807",
+   "Kaizer Chiefs against Orlando Pirates, 1 August 2015",
+   "w"
+  ],
+  [
+   "Farthest seat",
+   "100 m",
+   "No one sits farther than this from the pitch.",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "Kaizer Chiefs were founded by Kaizer Motaung, who had been a star of Orlando Pirates. The two first met on 24 January 1970.",
+   "d"
+  ]
+ ],
+ "visit": "https://www.stadiummanagement.co.za/stadiums/fnb/",
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "FNB Stadium",
+  "a": "1996 African Cup of Nations final",
+  "f": "2010 FIFA World Cup final",
+  "b": "2013 Africa Cup of Nations final",
+  "d": "Soweto derby"
+ }
+}

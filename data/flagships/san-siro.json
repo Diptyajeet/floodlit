@@ -1,0 +1,120 @@
+{
+ "line": [
+  "The Scala of football: eleven concrete towers, red girders, and two clubs that share everything except a team.",
+  "w"
+ ],
+ "opened": [
+  "19 September 1926",
+  "w"
+ ],
+ "capacity": [
+  75817,
+  "places in use, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (GrassMaster)",
+  "w"
+ ],
+ "home": [
+  "Milan and Inter Milan",
+  "w"
+ ],
+ "names": [
+  [
+   "Stadio Giuseppe Meazza, its official name since March 1980",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Piero Pirelli, president of AC Milan, wanted a football ground beside the horse racing track in the San Siro district. Work began in 1925. Unlike the public stadiums of Italy at that time, it had no running track.",
+   "w"
+  ],
+  [
+   "Inter spoiled the opening. They beat Milan 6–3 on 19 September 1926, in front of 35,000 people.",
+   "w"
+  ],
+  [
+   "Milan sold the ground to the city in the 1930s, and Inter moved in from 1947. It was named after Giuseppe Meazza, twice a world champion, who had played for both.",
+   "w"
+  ],
+  [
+   "Before the 1990 World Cup a third tier was raised on eleven towers wrapped in spiral ramps. The four at the corners carry the roof and its red girders.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1926-09-19",
+   "Milan 3–6 Inter",
+   "The opening match, and a derby.",
+   "w"
+  ],
+  [
+   "1965-05-27",
+   "Inter Milan 1–0 Benfica",
+   "Inter kept the European Cup at home. Jair scored the only goal.",
+   "c65"
+  ],
+  [
+   "1970-05-06",
+   "Feyenoord 2–1 Celtic",
+   "Feyenoord won the European Cup in their first final.",
+   "c70"
+  ],
+  [
+   "2001-05-23",
+   "Bayern Munich 1–1 Valencia",
+   "Bayern won the Champions League 5–4 on penalties.",
+   "c01"
+  ],
+  [
+   "2016-05-28",
+   "Real Madrid 1–1 Atlético Madrid",
+   "A Madrid final in Milan, won by Real on penalties.",
+   "c16"
+  ]
+ ],
+ "records": [
+  [
+   "European final crowd",
+   "89,000",
+   "Inter Milan against Benfica, 27 May 1965",
+   "c65"
+  ],
+  [
+   "Towers",
+   "11",
+   "hold up the third tier, built for the 1990 World Cup",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The meeting of its two tenants is the Derby della Madonnina, after the golden statue on top of the cathedral.",
+   "w d"
+  ]
+ ],
+ "future": [
+  [
+   "Milan and Inter bought the ground from the city in 2025. They plan a new stadium next door, and San Siro is expected to be demolished in 2031 or 2032.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "San Siro",
+  "c65": "1965 European Cup final",
+  "c70": "1970 European Cup final",
+  "c01": "2001 UEFA Champions League final",
+  "c16": "2016 UEFA Champions League final",
+  "d": "Derby della Madonnina"
+ }
+}

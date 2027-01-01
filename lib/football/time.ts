@@ -55,3 +55,8 @@ export function ago(from: string | number, now: number): string {
   if (s < 129600) return `${Math.round(s / 3600)} hours ago`;
   return `${Math.round(s / 86400)} days ago`;
 }
+/** "1997", "November 2014" or "28 October 2017", for dates that may be known only in part. */
+export function partDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number); if (!m) return String(y);
+  return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', year: 'numeric', month: 'long', ...(d ? { day: 'numeric' } : {}) }).format(new Date(Date.UTC(y!, m - 1, d || 1)));
+}

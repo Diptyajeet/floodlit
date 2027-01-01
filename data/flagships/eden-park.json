@@ -1,0 +1,83 @@
+{
+ "line": [
+  "Rugby’s fortress in Auckland. On one winter night in 2023 it belonged to eleven women and a round ball.",
+  "w g"
+ ],
+ "opened": [
+  "1900",
+  "w"
+ ],
+ "capacity": [
+  50000,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "New Zealand rugby and cricket",
+  "w"
+ ],
+ "story": [
+  [
+   "It began as a cricket ground. Harry Ryan talked the landowner, John Walters, into leasing him part of his fields. In 1907 heavy rain left them under water for a week.",
+   "w"
+  ],
+  [
+   "Rugby arrived in 1913, when the local union leased the park and paid for its first grandstand.",
+   "w"
+  ],
+  [
+   "It was rebuilt by October 2010 for the Rugby World Cup. The All Blacks have not lost here since 1994.",
+   "w"
+  ],
+  [
+   "Football had its turn on 20 July 2023, with the opening match of the Women’s World Cup.",
+   "w g"
+  ]
+ ],
+ "nights": [
+  [
+   "1956-09-01",
+   "New Zealand v South Africa",
+   "A rugby test that still holds the record crowd.",
+   "w"
+  ],
+  [
+   "2011-09-09",
+   "New Zealand v Tonga",
+   "The hosts won the opening match of the Rugby World Cup, before 60,214 people.",
+   "w"
+  ],
+  [
+   "2023-07-20",
+   "New Zealand 1–0 Norway",
+   "Hannah Wilkinson scored in the 48th minute of the opening match of the Women’s World Cup.",
+   "g"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "61,240",
+   "New Zealand against South Africa, rugby, 1 September 1956",
+   "w"
+  ],
+  [
+   "Unbeaten run",
+   "54 tests",
+   "by the All Blacks since 1994",
+   "w"
+  ]
+ ],
+ "visit": "https://www.edenpark.co.nz",
+ "shape": {
+  "tiers": 3,
+  "roof": "sides",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Eden Park",
+  "g": "2023 FIFA Women's World Cup Group A"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "line": [
+  "The concrete giant of Belo Horizonte, remembered around the world for one score: 7–1.",
+  "w g"
+ ],
+ "opened": [
+  "5 September 1965",
+  "w"
+ ],
+ "capacity": [
+  66658,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Cruzeiro",
+  "w"
+ ],
+ "names": [
+  [
+   "Estádio Governador Magalhães Pinto, its official name",
+   "l"
+  ]
+ ],
+ "story": [
+  [
+   "Before the real stadium went up, the builders made a test section. People called it the mini-Mineirão.",
+   "w"
+  ],
+  [
+   "About 5,000 people worked on the building between 1963 and the opening on 5 September 1965. It became a model for Brazilian engineers.",
+   "w"
+  ],
+  [
+   "In July 2014 Brazil came here for a World Cup semi-final and lost it by six goals. Brazilians call that match the Mineiraço.",
+   "g"
+  ]
+ ],
+ "nights": [
+  [
+   "1965-09-05",
+   "Minas Gerais v River Plate",
+   "The opening day had parachute jumpers, music, a state team against Argentine guests, and 73,201 people.",
+   "w"
+  ],
+  [
+   "1997",
+   "Cruzeiro v Villa Nova",
+   "The state championship final let women and children in free. 132,834 people came, and 74,857 of them had paid.",
+   "w"
+  ],
+  [
+   "2013-07-24",
+   "Atlético Mineiro 2–0 Olimpia",
+   "Atlético had lost the first leg by the same score. They won the Copa Libertadores 4–3 on penalties, their first title.",
+   "l"
+  ],
+  [
+   "2014-07-08",
+   "Brazil 1–7 Germany",
+   "The World Cup semi-final. Neymar was injured and Thiago Silva suspended.",
+   "g"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "132,834",
+   "Cruzeiro against Villa Nova, state championship final, 1997",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Mineirão",
+  "l": "2013 Copa Libertadores finals",
+  "g": "Brazil v Germany (2014 FIFA World Cup)"
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "line": [
+  "Kolkata needed somewhere big enough for its derby. This is the answer, and in 1997 even this was full.",
+  "w d"
+ ],
+ "opened": [
+  "25 January 1984",
+  "w"
+ ],
+ "capacity": [
+  68000,
+  "seats, since 2020",
+  "w"
+ ],
+ "home": [
+  "Mohun Bagan and East Bengal",
+  "d w"
+ ],
+ "names": [
+  [
+   "Vivekananda Yuba Bharati Krirangan, its official name, after Swami Vivekananda",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The great clubs of Kolkata have their own grounds on the Maidan, but those are too small for the biggest matches. Salt Lake opened in January 1984 to take the crowds they could not.",
+   "w"
+  ],
+  [
+   "It was enormous. Until 2011 it was listed for 120,000 people on three tiers, under a metal roof, around a running track. Safety and new seats cut that to 85,000, and then to 68,000.",
+   "w"
+  ],
+  [
+   "Mohun Bagan and East Bengal first met on 8 August 1921. Their rivalry is older than the stadium by six decades, and it is still what fills it.",
+   "d"
+  ],
+  [
+   "The ground was renewed for the Under-17 World Cup of 2017 and staged 11 matches of it, the final included.",
+   "w u"
+  ]
+ ],
+ "nights": [
+  [
+   "1997",
+   "East Bengal v Mohun Bagan",
+   "The Federation Cup semi-final drew 131,781 people, a record crowd for any sport in India.",
+   "d w"
+  ],
+  [
+   "2011-09-02",
+   "Argentina v Venezuela",
+   "A friendly that brought Lionel Messi to Kolkata.",
+   "w"
+  ],
+  [
+   "2014-10-12",
+   "Atlético de Kolkata 3–0 Mumbai City",
+   "The first match of the Indian Super League.",
+   "w"
+  ],
+  [
+   "2017-10-28",
+   "England 5–2 Spain",
+   "The Under-17 World Cup final. England were two goals down before they scored five.",
+   "u"
+  ],
+  [
+   "2026-10-03",
+   "India 0–4 Brazil",
+   "The first match between the two countries. Samuel Lino scored twice.",
+   "w"
+  ],
+  [
+   "2026-10-06",
+   "India 1–6 Uruguay",
+   "Three days later. Anirudh Thapa scored for India.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "131,781",
+   "East Bengal against Mohun Bagan, Federation Cup semi-final, 1997",
+   "d w"
+  ]
+ ],
+ "fans": [
+  [
+   "Mohun Bagan play in green and maroon, East Bengal in red and gold.",
+   "d"
+  ]
+ ],
+ "hard": [
+  [
+   "On 16 August 1980, before this stadium existed, 16 supporters died in a crush and riot at a Kolkata derby at Eden Gardens.",
+   "d"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "sides",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Salt Lake Stadium",
+  "d": "Kolkata Derby",
+  "u": "2017 FIFA U-17 World Cup"
+ }
+}

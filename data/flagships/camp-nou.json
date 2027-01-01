@@ -1,0 +1,113 @@
+{
+ "line": [
+  "Europe's largest football ground is being rebuilt around its own supporters, one licence at a time.",
+  "w"
+ ],
+ "opened": [
+  "24 September 1957",
+  "w"
+ ],
+ "capacity": [
+  62652,
+  "places licensed since 10 March 2026. The finished stadium is planned for 105,000.",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (GrassMaster)",
+  "w"
+ ],
+ "home": [
+  "Barcelona",
+  "w"
+ ],
+ "names": [
+  [
+   "Spotify Camp Nou, sponsor name since July 2022",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Barcelona had outgrown Les Corts, and the signing of László Kubala in June 1950 made the problem worse. Members agreed to buy land that November, and building began on 28 March 1954.",
+   "w"
+  ],
+  [
+   "The ground opened in 1957 without an official name. Members voted on one in 1965, but people already called it the new ground: Camp Nou.",
+   "w"
+  ],
+  [
+   "It opened with room for 106,146 people. A third tier for the 1982 World Cup took it to 121,401, and seats in place of standing later brought the number down.",
+   "w"
+  ],
+  [
+   "The team left for the Olympic Stadium in 2023 while the ground was taken apart. It came back on 22 November 2025, with 45,157 people watching a 4–0 win over Athletic Bilbao in a half-finished bowl.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1989-05-24",
+   "Milan 4–0 Steaua București",
+   "Two goals each for Ruud Gullit and Marco van Basten in the European Cup final.",
+   "c89"
+  ],
+  [
+   "1999-05-26",
+   "Manchester United 2–1 Bayern Munich",
+   "United were losing when injury time began. Teddy Sheringham and Ole Gunnar Solskjær turned the Champions League final around.",
+   "c99"
+  ],
+  [
+   "2017-03-08",
+   "Barcelona 6–1 Paris Saint-Germain",
+   "Barcelona had lost the first leg 4–0. They went through 6–5 over the two matches, with two goals in injury time.",
+   "psg"
+  ],
+  [
+   "2025-11-22",
+   "Barcelona 4–0 Athletic Bilbao",
+   "The first match back after more than two years away.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "120,000",
+   "Barcelona against Juventus, 5 March 1986",
+   "w"
+  ],
+  [
+   "Women’s football",
+   "91,648",
+   "Barcelona against Wolfsburg in the 2022 Women’s Champions League, the largest known crowd for a women’s match since 1971",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "Under the dictatorship the club was made to use the Spanish form of its name from 1941. It was allowed to return to the Catalan Futbol Club Barcelona in November 1973.",
+   "w"
+  ]
+ ],
+ "future": [
+  [
+   "Members approved a further €510 million in September 2026, of which €300 million is to finish the stadium. It has been chosen to host the Champions League final of 2029.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.fcbarcelona.com/en/club/facilities/spotify-camp-nou",
+ "shape": {
+  "tiers": 3,
+  "roof": "none",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Camp Nou",
+  "c89": "1989 European Cup final",
+  "c99": "1999 UEFA Champions League final",
+  "psg": "FC Barcelona 6–1 Paris Saint-Germain F.C."
+ }
+}

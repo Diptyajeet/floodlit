@@ -1,0 +1,103 @@
+{
+ "line": [
+  "River Plate’s great ring, left open at one end until one player was sold to pay for the rest.",
+  "w"
+ ],
+ "opened": [
+  "26 May 1938",
+  "w"
+ ],
+ "capacity": [
+  85018,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "River Plate and Argentina",
+  "w"
+ ],
+ "names": [
+  [
+   "Estadio Antonio Vespucio Liberti, from 1986 to 2022",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "It opened in 1938 in the shape of a horseshoe, because the bank loan did not cover the whole project.",
+   "w"
+  ],
+  [
+   "Then River sold Omar Sivori to Juventus. In 1958 the fee paid for a new stand on the open side.",
+   "w"
+  ],
+  [
+   "The ring was finished for the 1978 World Cup. The latest renovation began in August 2020, was ready by March 2023, and the first full season after it drew an average of 83,812.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1978-06-25",
+   "Argentina 3–1 Netherlands",
+   "Argentina won their first World Cup at home, after extra time.",
+   "f"
+  ],
+  [
+   "1993",
+   "Argentina 0–5 Colombia",
+   "A World Cup qualifier that is still Argentina’s heaviest defeat at home.",
+   "w"
+  ],
+  [
+   "2015-10-08",
+   "Argentina 0–2 Ecuador",
+   "The first World Cup qualifier Argentina had lost here since 1993.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "100,000",
+   "River Plate against Racing, August 1975",
+   "w"
+  ],
+  [
+   "Season average",
+   "83,812",
+   "in the first league season after the 2023 expansion",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "More than 70% of football supporters in Argentina are said to follow River Plate or Boca Juniors.",
+   "s"
+  ]
+ ],
+ "hard": [
+  [
+   "On 23 June 1968, after a 0–0 draw with Boca Juniors, 71 people were killed and 150 injured in a crush at Gate 12. Accounts of the cause still differ. Some say that the gate was locked.",
+   "s"
+  ]
+ ],
+ "future": [
+  [
+   "Another expansion was announced in January 2026.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "none",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Estadio Monumental (Buenos Aires)",
+  "f": "1978 FIFA World Cup final",
+  "s": "Superclásico"
+ }
+}

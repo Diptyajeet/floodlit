@@ -1,0 +1,107 @@
+{
+ "line": [
+  "Azadi means freedom. For most of its life, Iranian women have not been free to watch a match in it.",
+  "w"
+ ],
+ "opened": [
+  "17 October 1971",
+  "w"
+ ],
+ "capacity": [
+  78116,
+  "seats, since 2016",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (GrassMaster)",
+  "w"
+ ],
+ "home": [
+  "Esteghlal, Persepolis and Iran",
+  "w"
+ ],
+ "names": [
+  [
+   "Aryamehr Stadium, until the revolution of 1979",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Abdol-Aziz Farmanfarmaian designed the stadium for the Asian Games of 1974. The Shah opened it in October 1971, and it carried his title.",
+   "w"
+  ],
+  [
+   "Iran wanted more. In August 1975 it told the International Olympic Committee of its interest in the Games of 1984.",
+   "w"
+  ],
+  [
+   "After the revolution of 1979 the stadium was renamed Azadi, which means freedom. Seats have brought its capacity down in steps to 78,116.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1976-06-13",
+   "Iran 1–0 Kuwait",
+   "Iran won the Asian Cup for the third time, before a crowd of 100,000.",
+   "a76"
+  ],
+  [
+   "1997-11-22",
+   "Iran 1–1 Australia",
+   "The first leg of a World Cup play-off. 128,000 people came to a ground with room for 100,000. Iran went through after a 2–2 draw in Melbourne.",
+   "p"
+  ],
+  [
+   "2018-11-10",
+   "Persepolis 0–0 Kashima Antlers",
+   "The second leg of the Asian Champions League final. The Japanese side had won the first 2–0.",
+   "c"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "128,000",
+   "Iran against Australia, 22 November 1997",
+   "p w"
+  ]
+ ],
+ "fans": [
+  [
+   "Esteghlal wear blue and Persepolis red. In June 2008 a magazine, World Soccer, named the Tehran derby the most important in Asia.",
+   "d"
+  ]
+ ],
+ "hard": [
+  [
+   "Iranian women have been banned from watching matches here since 1982.",
+   "w"
+  ],
+  [
+   "On 5 March 2026, during the war, an air attack destroyed the indoor arena in the same complex.",
+   "w"
+  ]
+ ],
+ "future": [
+  [
+   "A renovation began in 2023 and is listed to end in 2027.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "none",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Azadi Stadium",
+  "a76": "1976 AFC Asian Cup final",
+  "p": "1998 FIFA World Cup qualification (AFC–OFC play-off)",
+  "c": "2018 AFC Champions League final",
+  "d": "Tehran derby"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "line": [
+  "The heart of football in Ghana: three African finals, one of the best-known clubs on the continent, and a day of mourning.",
+  "w a63 a78 a08 d"
+ ],
+ "opened": [
+  "1961",
+  "w"
+ ],
+ "capacity": [
+  40000,
+  "seats, all-seated since the 2007 rebuild",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Hearts of Oak and Great Olympics",
+  "w"
+ ],
+ "names": [
+  [
+   "Ohene Djan Stadium, from 2004, after the first director of sports in Ghana. The name has been disputed since.",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The first match here was between teams from two cities, Accra and Kumasi. Our source gives 1961 for the opening and 1962 for that match.",
+   "w"
+  ],
+  [
+   "Ghana won a first African title in the city in 1963, and a third in this stadium in 1978.",
+   "a63 a78"
+  ],
+  [
+   "It was rebuilt for the 2008 Africa Cup of Nations. Work ended in October 2007, and a four-nation tournament opened it. Ghana won that too.",
+   "w"
+  ],
+  [
+   "The stadium also belongs to boxing. In November 1976 a crowd estimated at more than 100,000 saw David Kotei lose his world featherweight title to Danny Lopez.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1963-12-01",
+   "Ghana 3–0 Sudan",
+   "The hosts won the Africa Cup of Nations final in Accra.",
+   "a63"
+  ],
+  [
+   "1978-03-16",
+   "Ghana 2–0 Uganda",
+   "Opoku Afriyie scored both goals, and Ghana had a third title.",
+   "a78"
+  ],
+  [
+   "2008-02-10",
+   "Cameroon 0–1 Egypt",
+   "Egypt won the Africa Cup of Nations for the sixth time.",
+   "a08"
+  ]
+ ],
+ "records": [
+  [
+   "Africa Cup final crowd",
+   "80,000",
+   "Ghana against Uganda, 16 March 1978",
+   "a78"
+  ]
+ ],
+ "hard": [
+  [
+   "On 9 May 2001, at the end of a league match between Hearts of Oak and Asante Kotoko, some supporters threw objects onto the pitch and the police fired tear gas. In the crush to get out, people met locked gates. Our sources give 126 and 127 deaths.",
+   "w d"
+  ],
+  [
+   "An inquiry blamed the police for excessive force. Six officers were charged with manslaughter and later acquitted.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "sides",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Accra Sports Stadium",
+  "d": "Accra Sports Stadium disaster",
+  "a63": "1963 African Cup of Nations final",
+  "a78": "1978 African Cup of Nations final",
+  "a08": "2008 Africa Cup of Nations final"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "line": [
+  "The dragon comes from the arms of the city and the badge of the club. It opened with a 16-year-old called Messi on the pitch.",
+  "w"
+ ],
+ "opened": [
+  "16 November 2003",
+  "w"
+ ],
+ "capacity": [
+  50033,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Porto",
+  "w"
+ ],
+ "story": [
+  [
+   "Porto needed a modern home to replace the Estádio das Antas, and Portugal needed grounds for Euro 2004. Manuel Salgado designed one that served both.",
+   "w"
+  ],
+  [
+   "Work began late in 2001. In February 2002 the mayor, Rui Rio, objected to the housing and shops in the plan, and the ground was finished later than expected, in November 2003.",
+   "w"
+  ],
+  [
+   "The name was argued over inside the club. The old name was considered, and so were those of former players and managers, before the dragon won.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2003-11-16",
+   "Porto 2–0 Barcelona",
+   "Derlei and Hugo Almeida scored in the opening match. Lionel Messi, aged 16, made his debut for Barcelona.",
+   "w"
+  ],
+  [
+   "2019-06-09",
+   "Portugal 1–0 Netherlands",
+   "Portugal became the first winners of the Nations League.",
+   "n"
+  ],
+  [
+   "2021-05-29",
+   "Manchester City 0–1 Chelsea",
+   "The final was moved here from Istanbul because of travel rules in the pandemic. 14,110 people were allowed in.",
+   "c w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "52,004",
+   "Porto 2–0 Barcelona, 16 November 2003",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "Porto and Benfica have seven European trophies between them, and have never met in a European match.",
+   "o"
+  ]
+ ],
+ "visit": "https://www.fcporto.pt/en/club/estadio-do-dragao",
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Estádio do Dragão",
+  "n": "2019 UEFA Nations League final",
+  "c": "2021 UEFA Champions League final",
+  "o": "O Clássico"
+ }
+}

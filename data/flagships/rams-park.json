@@ -1,0 +1,102 @@
+{
+ "line": [
+  "On the Lion’s Hill above Istanbul, a crowd once measured louder than any other in a sports stadium.",
+  "w"
+ ],
+ "opened": [
+  "15 January 2011",
+  "w"
+ ],
+ "capacity": [
+  53387,
+  "seats, 2026",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (SISGrass)",
+  "w"
+ ],
+ "home": [
+  "Galatasaray",
+  "w"
+ ],
+ "names": [
+  [
+   "Aslantepe, the Lion’s Hill",
+   "w"
+  ],
+  [
+   "Türk Telekom Arena, from 2011",
+   "w"
+  ],
+  [
+   "Nef Stadium, from 2021 to 2023",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The old Ali Sami Yen Stadium stood on valuable land in Mecidiyeköy with no room to grow. A new one was first announced in 1997. The authorities did not allow it, and then came the economic crisis of 2001.",
+   "w"
+  ],
+  [
+   "The answer was an exchange. The state built a stadium at Aslantepe, and the club gave up its old site. Ground was broken on 13 December 2007.",
+   "w"
+  ],
+  [
+   "Galatasaray moved in halfway through the 2010–11 season. The first guests were Ajax.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2011-01-15",
+   "Galatasaray v Ajax",
+   "A friendly opened the stadium, with 40,000 people inside.",
+   "w"
+  ],
+  [
+   "2011-03-18",
+   "A night of noise",
+   "The crowd reached 131.76 decibels, which was considered the loudest roar at a sports stadium.",
+   "w"
+  ],
+  [
+   "2024-05-19",
+   "Galatasaray v Fenerbahçe",
+   "The derby drew the biggest crowd the ground has had.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "53,755",
+   "against Fenerbahçe, 19 May 2024. Our source gives 53,775 in another place.",
+   "w"
+  ],
+  [
+   "Loudest roar",
+   "131.76 dB",
+   "on 18 March 2011, a world record until September 2013",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The derby crosses continents. Galatasaray come from the European side of the city and Fenerbahçe from the Asian side. They first met on 17 January 1909.",
+   "f"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Rams Park",
+  "f": "The Intercontinental Derby (football)"
+ }
+}

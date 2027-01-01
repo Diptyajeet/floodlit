@@ -1,0 +1,90 @@
+{
+ "line": [
+  "Shade for a desert crowd: a roof on 24 columns, in a circle 247 metres wide.",
+  "w"
+ ],
+ "opened": [
+  "1987",
+  "w"
+ ],
+ "capacity": [
+  58398,
+  "seats before it closed in 2023. The rebuild is planned for about 70,200.",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass",
+  "w"
+ ],
+ "home": [
+  "Saudi Arabia",
+  "w"
+ ],
+ "names": [
+  [
+   "King Fahd International Stadium, until 2023",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The roof hangs from 24 columns set in a circle 247 metres across. It works like a row of umbrellas and keeps the desert sun off the stands.",
+   "w"
+  ],
+  [
+   "Majed Abdullah scored the first goal here. In 1989 it hosted the final of the World Youth Championship.",
+   "w"
+  ],
+  [
+   "In September 2017, at a national day celebration, women were allowed inside for the first time.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1995-01-13",
+   "Denmark 2–0 Argentina",
+   "The final of the King Fahd Cup.",
+   "k"
+  ],
+  [
+   "1997-12-21",
+   "Brazil 6–0 Australia",
+   "The final of the Confederations Cup, before 65,000 people.",
+   "c"
+  ],
+  [
+   "2023-04-29",
+   "Al-Hilal 1–1 Urawa Red Diamonds",
+   "The first leg of the Asian Champions League final. Urawa won the second leg in Saitama.",
+   "a"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "67,000",
+   "Al-Hilal against Al-Ahli, 16 February 2000",
+   "w"
+  ]
+ ],
+ "future": [
+  [
+   "The stadium has been chosen for eight matches of the 2027 Asian Cup, the opening match and the final among them.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "King Fahd Sports City Stadium",
+  "k": "1995 King Fahd Cup final",
+  "c": "1997 FIFA Confederations Cup final",
+  "a": "2022 AFC Champions League final"
+ }
+}

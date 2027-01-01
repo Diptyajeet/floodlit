@@ -1,0 +1,109 @@
+{
+ "line": [
+  "Nearly 25,000 people stand together on one slope. They call it the Yellow Wall.",
+  "w"
+ ],
+ "opened": [
+  "2 April 1974",
+  "w"
+ ],
+ "capacity": [
+  81365,
+  "places at domestic matches, standing included, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass",
+  "w"
+ ],
+ "home": [
+  "Borussia Dortmund",
+  "w"
+ ],
+ "names": [
+  [
+   "Signal Iduna Park, sponsor name",
+   "w"
+  ],
+  [
+   "BVB Stadion Dortmund, at UEFA matches",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Dortmund won the Cup Winners’ Cup in 1966, and their old ground, the Rote Erde, became too small. The city could not afford a new one.",
+   "w"
+  ],
+  [
+   "Then Cologne gave up its place in the 1974 World Cup. Dortmund took it in 1971 and built a cheaper stadium from ready-made concrete sections, with room for 54,000.",
+   "w"
+  ],
+  [
+   "The four stands stood apart with open corners. Later building closed the gaps and went upwards. In 1992 safety rules had cut the ground to 42,800. By 2003 it held 83,000.",
+   "w"
+  ],
+  [
+   "In 2002 the club was in serious financial trouble and the ground was sold to a property trust. The club planned to buy it back step by step.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2001-05-16",
+   "Liverpool 5–4 Alavés",
+   "Nine goals in the UEFA Cup final, the last of them in extra time.",
+   "u"
+  ],
+  [
+   "2006-07-04",
+   "Germany 0–2 Italy",
+   "The World Cup semi-final was goalless until the last two minutes of extra time. Fabio Grosso and Alessandro Del Piero scored.",
+   "k"
+  ],
+  [
+   "2024-06-29",
+   "Germany v Denmark",
+   "Lightning and heavy rain stopped a Euro 2024 match for a while.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "83,000",
+   "reached at 6 matches, the first against Schalke on 30 January 2004",
+   "w"
+  ],
+  [
+   "Season average",
+   "80,588",
+   "over 17 home games in 2011–12, a European record",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The South Bank holds 24,454 people, all standing. It is the largest terrace of its kind in Europe.",
+   "w"
+  ],
+  [
+   "The match that matters most is the Revierderby against Schalke, named after the mining country both clubs come from.",
+   "r"
+  ]
+ ],
+ "visit": "https://www.signal-iduna-park.de",
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Westfalenstadion",
+  "u": "2001 UEFA Cup final",
+  "k": "2006 FIFA World Cup knockout stage",
+  "r": "Revierderby"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "line": [
+  "Built for Everton, kept by a landlord, and filled ever since by the club he had to invent: Liverpool.",
+  "w"
+ ],
+ "opened": [
+  "28 September 1884",
+  "w"
+ ],
+ "capacity": [
+  61276,
+  "seats, after the 2024 expansion",
+  "w"
+ ],
+ "home": [
+  "Liverpool",
+  "w"
+ ],
+ "story": [
+  [
+   "Everton were here first. They beat Earlestown 5–0 in the opening match in 1884 and won the league from this ground in 1891.",
+   "w"
+  ],
+  [
+   "Then came a quarrel with the president, John Houlding, over how the club was run. Everton walked out to Goodison Park, and Houlding was left with a stadium and no team. So he founded one. Liverpool played their first match here on 1 September 1892, in front of about 200 people.",
+   "w"
+  ],
+  [
+   "After a second league title in 1906, a great bank was raised at the Walton Breck Road end. A local journalist, Ernest Edwards, named it the Spion Kop, after the hill in South Africa where many men from Liverpool had died in 1900.",
+   "w"
+  ],
+  [
+   "In 1928 the Kop was enlarged to hold 30,000 people, all standing, under one roof. It has been all-seated since the rebuild of 1994–95.",
+   "w"
+  ],
+  [
+   "The club planned to leave for a new stadium in Stanley Park. New owners in 2010 chose to stay and build upwards: a larger Main Stand opened in 2016, and a larger Anfield Road End was finished in 2024.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1989-05-26",
+   "Liverpool 0–2 Arsenal",
+   "The last match of the season was a title decider. Arsenal had to win by two goals, and did.",
+   "a89"
+  ],
+  [
+   "1996-04-03",
+   "Liverpool 4–3 Newcastle United",
+   "Stan Collymore scored the winner in the second minute of stoppage time, in the middle of a title race.",
+   "n96"
+  ],
+  [
+   "2006-03-01",
+   "England 2–1 Uruguay",
+   "The most recent men’s international held at the ground.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "61,905",
+   "Liverpool against Wolverhampton Wanderers, FA Cup, 2 February 1952",
+   "w"
+  ],
+  [
+   "League record crowd",
+   "60,466",
+   "also against Wolverhampton Wanderers, 27 December 2025",
+   "w"
+  ],
+  [
+   "Lowest crowd",
+   "1,000",
+   "against Loughborough, 7 December 1895",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The words You'll Never Walk Alone stand over the Shankly Gates. The song was adopted by supporters in Bill Shankly's years as manager.",
+   "w"
+  ],
+  [
+   "Above the stairs down to the pitch hung a sign that read THIS IS ANFIELD.",
+   "w"
+  ]
+ ],
+ "hard": [
+  [
+   "On 15 April 1989, 97 Liverpool supporters were killed by a crush at Hillsborough in Sheffield, at an FA Cup semi-final. Police mismanagement had led to overcrowding in the pens. The report that followed led English grounds to become all-seated.",
+   "w h"
+  ],
+  [
+   "The memorial at Anfield carries their names and an eternal flame. It has stood in front of the Main Stand since 2016.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.liverpoolfc.com",
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Anfield",
+  "a89": "Liverpool F.C. 0–2 Arsenal F.C. (1989)",
+  "n96": "Liverpool F.C. 4–3 Newcastle United F.C. (1996)",
+  "h": "Hillsborough disaster"
+ }
+}

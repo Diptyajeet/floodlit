@@ -1,0 +1,114 @@
+{
+ "line": [
+  "The largest club ground in the United Kingdom, bombed in 1941 and rebuilt piece by piece ever since.",
+  "w"
+ ],
+ "opened": [
+  "19 February 1910",
+  "w"
+ ],
+ "capacity": [
+  74158,
+  "seats, 2026–27 season",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (Desso GrassMaster)",
+  "w"
+ ],
+ "home": [
+  "Manchester United",
+  "w"
+ ],
+ "names": [
+  [
+   "The Theatre of Dreams, a phrase of Bobby Charlton",
+   "w"
+  ],
+  [
+   "United Football Ground, its first name",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Manchester United had been rescued from near bankruptcy, and then won the league and the FA Cup. Their chairman, John Henry Davies, decided in 1909 that the old Bank Street ground was not good enough and paid for a new one.",
+   "w"
+  ],
+  [
+   "Archibald Leitch drew a stadium for 100,000. Rising costs brought that down to about 80,000. The first visitors, on 19 February 1910, were Liverpool.",
+   "w"
+  ],
+  [
+   "A German air raid on 11 March 1941 destroyed much of the ground, including the main stand. Until 1949 United had to share Maine Road with Manchester City.",
+   "w"
+  ],
+  [
+   "Seats replaced terraces after 1990 and the capacity fell to roughly 44,000. Extra tiers on three sides, the last of them finished in 2006, brought it close to the old figure again.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1915",
+   "Sheffield United 3–0 Chelsea",
+   "The FA Cup final came here during the First World War. So many in the crowd were in uniform that it is remembered as the Khaki Cup Final.",
+   "w"
+  ],
+  [
+   "2003-05-28",
+   "Juventus 0–0 Milan",
+   "The first Champions League final between two Italian clubs was settled by penalties, and Milan won.",
+   "f03"
+  ],
+  [
+   "2022-07-06",
+   "England v Austria",
+   "The opening match of the Women’s Euro drew 68,871 people, a record for the tournament at that time.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "76,962",
+   "Wolverhampton Wanderers against Grimsby Town, FA Cup semi-final, 25 March 1939. United were not playing.",
+   "w"
+  ],
+  [
+   "Record league crowd",
+   "76,098",
+   "United 4–1 Blackburn Rovers, 31 March 2007",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "The West Stand is better known as the Stretford End, home of the loudest supporters. Denis Law was called its king, and his statue stands on the upper concourse.",
+   "w"
+  ]
+ ],
+ "hard": [
+  [
+   "On 6 February 1958 the aircraft carrying the team home crashed on its third attempt to take off from Munich. There were 44 people on board, and 20 of them died at the scene.",
+   "m"
+  ],
+  [
+   "The Munich Clock, a plaque on the East Stand and the Munich Tunnel, renamed on the fiftieth anniversary in 2008, keep their memory at the ground.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.manutd.com",
+ "shape": {
+  "tiers": 3,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Old Trafford",
+  "f03": "2003 UEFA Champions League final",
+  "m": "Munich air disaster"
+ }
+}

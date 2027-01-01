@@ -1,0 +1,100 @@
+{
+ "line": [
+  "Belgrade calls it the Marakana, and there was a time when 116,000 people could claim to have been inside.",
+  "w"
+ ],
+ "opened": [
+  "1 September 1963",
+  "w"
+ ],
+ "capacity": [
+  49167,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass",
+  "w"
+ ],
+ "home": [
+  "Red Star Belgrade",
+  "w"
+ ],
+ "names": [
+  [
+   "Rajko Mitić Stadium, since December 2014, after the club’s great player",
+   "w"
+  ],
+  [
+   "Marakana",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Football has been played on this spot since 24 April 1927, when SK Jugoslavija opened a ground here. At the end of the Second World War it was given to the newly formed Red Star.",
+   "w"
+  ],
+  [
+   "The present stadium was built between 1960 and 1963, and work went on after the first match. An expensive concrete roof for the west stand was refused, and an iron one was put up in its place.",
+   "w"
+  ],
+  [
+   "Today it seats 49,167. It is still the largest stadium in Serbia.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1973-05-30",
+   "Ajax 1–0 Juventus",
+   "Johnny Rep scored after five minutes. Ajax were champions of Europe for the third year running and kept the cup.",
+   "c"
+  ],
+  [
+   "1975-04-23",
+   "Red Star Belgrade v Ferencváros",
+   "The Cup Winners’ Cup semi-final. 96,070 tickets were sold, and far more people are believed to have been inside.",
+   "w"
+  ],
+  [
+   "1976-06-20",
+   "Czechoslovakia 2–2 West Germany",
+   "The European Championship final went to penalties, and Czechoslovakia won.",
+   "e"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "116,000",
+   "Red Star against Ferencváros, 23 April 1975. This is an estimate. The official count was 96,070.",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "Red Star against Partizan is the Eternal derby. The two clubs are rivals in many sports, football and basketball above all.",
+   "d"
+  ]
+ ],
+ "future": [
+  [
+   "In 2023 the club said that it was comparing two sites for a new stadium: this one, and another 300 metres away.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 1,
+  "roof": "main",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Red Star Stadium",
+  "c": "1973 European Cup final",
+  "e": "UEFA Euro 1976 final",
+  "d": "Eternal derby (Serbia)"
+ }
+}

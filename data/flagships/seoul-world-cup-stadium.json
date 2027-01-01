@@ -1,0 +1,83 @@
+{
+ "line": [
+  "Its roof is a Korean kite, and a World Cup run ended under it in 2002.",
+  "w k"
+ ],
+ "opened": [
+  "10 November 2001",
+  "w"
+ ],
+ "capacity": [
+  66704,
+  "seats, since February 2014",
+  "w"
+ ],
+ "surface": [
+  "Kentucky bluegrass",
+  "w"
+ ],
+ "home": [
+  "FC Seoul and South Korea",
+  "w"
+ ],
+ "names": [
+  [
+   "Sangam Stadium",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The architect Ryu Choon-soo gave the roof the form of a traditional kite. The stadium was built for the 2002 World Cup.",
+   "w"
+  ],
+  [
+   "South Korea, one of the two hosts, reached the semi-finals. Seoul was where the run ended, against Germany.",
+   "k"
+  ],
+  [
+   "FC Seoul moved in during 2004. A shopping mall and a cinema share the building.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2002-06-25",
+   "Germany 1–0 South Korea",
+   "Michael Ballack scored in the 75th minute of the World Cup semi-final.",
+   "k"
+  ],
+  [
+   "2007",
+   "Under-17 World Cup",
+   "This was the main venue of the tournament.",
+   "w"
+  ],
+  [
+   "2013-10-26",
+   "FC Seoul 2–2 Guangzhou Evergrande",
+   "The first leg of the Asian Champions League final.",
+   "c"
+  ]
+ ],
+ "records": [
+  [
+   "World Cup semi-final crowd",
+   "65,256",
+   "Germany against South Korea, 25 June 2002",
+   "k"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "box",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Seoul World Cup Stadium",
+  "k": "2002 FIFA World Cup knockout stage",
+  "c": "2013 AFC Champions League final"
+ }
+}

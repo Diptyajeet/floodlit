@@ -1,0 +1,107 @@
+{
+ "line": [
+  "Goa's football ground, built in six months, and the stage for more Indian Super League finals than most cities have seen.",
+  "w f15 f20 f22 f23"
+ ],
+ "opened": [
+  "1989",
+  "w"
+ ],
+ "capacity": [
+  19000,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (GrassMaster)",
+  "w"
+ ],
+ "home": [
+  "FC Goa",
+  "w"
+ ],
+ "names": [
+  [
+   "Jawaharlal Nehru Stadium, its official name",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The ground went up in a record six months under Goa's sports minister of the time, Monte Cruz, and opened in 1989 as a place for football only.",
+   "w"
+  ],
+  [
+   "That purity lasted less than a year. The stadium was altered for cricket, and Australia met Sri Lanka here in a one-day international on 25 October 1989.",
+   "w"
+  ],
+  [
+   "Football won the ground back. All four of Goa's big clubs, Dempo, Churchill Brothers, Salgaocar and Sporting Clube de Goa, chose it as their national league home in 2006, and FC Goa have played here since 2014.",
+   "w"
+  ],
+  [
+   "It was upgraded for the 2014 Lusofonia Games, hosted matches of the 2017 Under-17 World Cup, and was chosen in 2022 for the first hybrid pitch in India.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2015-12-20",
+   "FC Goa 2–3 Chennaiyin",
+   "The home side lost the Indian Super League final on their own ground, in front of 18,477 people.",
+   "f15"
+  ],
+  [
+   "2020-03-14",
+   "ATK 3–1 Chennaiyin",
+   "The Indian Super League final was played behind closed doors as the pandemic reached India.",
+   "f20"
+  ],
+  [
+   "2022-03-20",
+   "Hyderabad 1–1 Kerala Blasters",
+   "Spectators were back for the first time in two years. Hyderabad won the final on penalties.",
+   "f22"
+  ],
+  [
+   "2023-03-18",
+   "ATK Mohun Bagan 2–2 Bengaluru",
+   "Level after extra time. ATK Mohun Bagan won the shoot-out 4–3.",
+   "f23"
+  ]
+ ],
+ "records": [
+  [
+   "Super League finals",
+   "4",
+   "in the seasons that ended in 2015, 2020, 2022 and 2023",
+   "f15 f20 f22 f23"
+  ],
+  [
+   "Built in",
+   "6 months",
+   "described as a record when it opened in 1989",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "During the 2020–21 season the whole league moved into a bubble in Goa, and this became a shared home ground for several clubs.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 1,
+  "roof": "sides",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Jawaharlal Nehru Stadium (Margao)",
+  "f15": "2015 Indian Super League final",
+  "f20": "2020 Indian Super League final",
+  "f22": "2022 Indian Super League final",
+  "f23": "2023 Indian Super League final"
+ }
+}

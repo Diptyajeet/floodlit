@@ -1,0 +1,104 @@
+{
+ "line": [
+  "The yellow bowl of Kerala, once measured among the loudest stadiums in the world.",
+  "w"
+ ],
+ "opened": [
+  "1996",
+  "w"
+ ],
+ "capacity": [
+  41000,
+  "seats, as listed in 2026, reduced for safety",
+  "w"
+ ],
+ "surface": [
+  "Bermuda grass",
+  "w"
+ ],
+ "home": [
+  "Kerala Blasters",
+  "w"
+ ],
+ "names": [
+  [
+   "Kaloor Stadium",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "President Shankar Dayal Sharma opened the stadium in 1996. It was meant to hold 100,000 people, a number that has been cut again and again to keep the crowd safe.",
+   "w"
+  ],
+  [
+   "Its first tournament was the Nehru Cup of 1997, when India met Iraq in front of roughly 100,000 people.",
+   "w"
+  ],
+  [
+   "After 1998 cricket took over for years. India first played a one-day international here on 1 April 1998, against Australia.",
+   "w"
+  ],
+  [
+   "The Indian Super League turned it back into a football ground. Kerala Blasters moved in during 2014, and the league drew an average of more than 40,000 in that first season.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "2014-11-06",
+   "Kerala Blasters 1–0 FC Goa",
+   "The first Indian Super League match in Kochi ended with a home win.",
+   "w"
+  ],
+  [
+   "2014-11-30",
+   "Kerala Blasters v Chennaiyin",
+   "At least 61,234 people came for a league match in the first season.",
+   "w"
+  ],
+  [
+   "2016-12-18",
+   "Kerala Blasters 1–1 ATK",
+   "The Super League final. Its crowd noise was measured at 128 decibels, the fifth loudest recorded in a stadium at that time.",
+   "w f16"
+  ]
+ ],
+ "records": [
+  [
+   "Record crowd",
+   "About 100,000",
+   "India against Iraq in the 1997 Nehru Cup. The ground was overcrowded.",
+   "w"
+  ],
+  [
+   "Loudest moment",
+   "128 dB",
+   "at the Super League final of December 2016",
+   "w f16"
+  ]
+ ],
+ "fans": [
+  [
+   "The Blasters' average of 47,427 was, at that time, the best for a domestic league club outside Europe.",
+   "w"
+  ]
+ ],
+ "hard": [
+  [
+   "Inspections have reported a worn roof, weak load-bearing pillars and smoke detectors that did not work, and the ground failed a national licensing check because of them.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 3,
+  "roof": "sides",
+  "form": "oval",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Jawaharlal Nehru Stadium (Kochi)",
+  "f16": "2016 Indian Super League final"
+ }
+}

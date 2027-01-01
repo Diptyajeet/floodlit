@@ -1,0 +1,122 @@
+{
+ "line": [
+  "An arch you can see across London, over the ground where English football plays its finals.",
+  "w"
+ ],
+ "opened": [
+  "9 March 2007, on the site of the 1923 stadium",
+  "w"
+ ],
+ "capacity": [
+  90000,
+  "seats, since 2007",
+  "w"
+ ],
+ "surface": [
+  "Hybrid grass (GrassMaster)",
+  "w"
+ ],
+ "home": [
+  "England",
+  "w"
+ ],
+ "names": [
+  [
+   "The Home of Football",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "The first Wembley stood here from 1923 until 2000. Its opening football match, the 1923 FA Cup final, had an official crowd of 126,047. Estimates go as high as 300,000.",
+   "w fa"
+  ],
+  [
+   "Demolition and a replacement were planned for 2003. Money and legal trouble delayed the work, and the keys were handed over on 9 March 2007 at a cost of £798 million.",
+   "w"
+  ],
+  [
+   "The arch is 134 metres high and is not there for show. It holds up more than 75% of the roof, so that no pillar blocks a view.",
+   "w"
+  ],
+  [
+   "The roof slides, but it never closes completely. It was designed so that the pitch would be in sunlight for afternoon finals in May and June.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1923-04-28",
+   "Bolton Wanderers 2–0 West Ham United",
+   "The first match at the old stadium, with far more people inside than it was built for.",
+   "fa"
+  ],
+  [
+   "1966-07-30",
+   "England 4–2 West Germany",
+   "England’s only men’s World Cup title, won at the old stadium.",
+   "wc"
+  ],
+  [
+   "1968-05-29",
+   "Manchester United 4–1 Benfica",
+   "The European Cup final, before 92,225 people at the old stadium.",
+   "e68"
+  ],
+  [
+   "2011-05-28",
+   "Barcelona 3–1 Manchester United",
+   "The first Champions League final at the new Wembley.",
+   "w c11"
+  ],
+  [
+   "2021-07-11",
+   "Italy 1–1 England",
+   "The final of Euro 2020, played a year late. Italy won it on penalties.",
+   "e20"
+  ],
+  [
+   "2022-07-31",
+   "England 2–1 Germany",
+   "England’s women became champions of Europe in front of 87,192.",
+   "w22"
+  ]
+ ],
+ "records": [
+  [
+   "Record football crowd",
+   "89,874",
+   "Portsmouth against Cardiff City, FA Cup final, 17 May 2008. New stadium only.",
+   "w"
+  ],
+  [
+   "Roof",
+   "40,000 m²",
+   "of which 13,722 m² can move",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "England supporters share it with everyone: cup finals, promotion play-offs and the Women’s FA Cup final are all played here.",
+   "w"
+  ]
+ ],
+ "visit": "https://www.wembleystadium.com",
+ "shape": {
+  "tiers": 3,
+  "roof": "closing",
+  "form": "bowl",
+  "track": false,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Wembley Stadium",
+  "fa": "1923 FA Cup final",
+  "wc": "1966 FIFA World Cup final",
+  "e68": "1968 European Cup final",
+  "c11": "2011 UEFA Champions League final",
+  "e20": "UEFA Euro 2020 final",
+  "w22": "UEFA Women's Euro 2022 final"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "line": [
+  "Two clubs, one ground, and a history that runs from cypress trees to the Olympic flame.",
+  "w"
+ ],
+ "opened": [
+  "17 May 1953, on a site begun in 1928",
+  "w"
+ ],
+ "capacity": [
+  70634,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Lazio and Roma",
+  "w"
+ ],
+ "names": [
+  [
+   "Stadio dei Cipressi, from 1928 to 1953",
+   "w"
+  ],
+  [
+   "Stadio dei Centomila, the stadium of the 100,000, from 1953",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "Work began in 1928 under the architect Enrico Del Debbio, as part of a sports complex that the fascist regime wanted for its own propaganda. War stopped the extension, and after June 1944 the Allies stored vehicles here.",
+   "w"
+  ],
+  [
+   "President Luigi Einaudi opened the rebuilt stadium on 17 May 1953. A week later Lazio lost the first club match in it, 1–0 to Juventus.",
+   "w"
+  ],
+  [
+   "In 1955 Rome won the 1960 Olympic Games, and the ground was given the name it still has.",
+   "w"
+  ],
+  [
+   "It was open to the sky until the 1990 World Cup. Then it was largely rebuilt and given a roof.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1968-06-08",
+   "Italy 1–1 Yugoslavia",
+   "The European Championship final was level after extra time, so the teams came back two days later and played it again.",
+   "e68"
+  ],
+  [
+   "1977-05-25",
+   "Borussia Mönchengladbach 1–3 Liverpool",
+   "The first European Cup final for both clubs.",
+   "c77"
+  ],
+  [
+   "1984-05-30",
+   "Liverpool 1–1 Roma",
+   "Roma reached their first European Cup final, and it was in their own stadium. Liverpool won on penalties.",
+   "c84"
+  ],
+  [
+   "1990-07-08",
+   "West Germany 1–0 Argentina",
+   "A late penalty by Andreas Brehme decided the World Cup final.",
+   "wc"
+  ],
+  [
+   "2009-05-27",
+   "Barcelona 2–0 Manchester United",
+   "Goals by Samuel Eto’o and Lionel Messi won the Champions League final and completed a treble.",
+   "c09"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "78,886",
+   "Lazio 1–0 Foggia, 12 May 1974",
+   "w"
+  ],
+  [
+   "First sending-off",
+   "1990",
+   "Pedro Monzón was the first player sent off in a World Cup final. Gustavo Dezotti followed him.",
+   "w wc"
+  ]
+ ],
+ "fans": [
+  [
+   "Lazio and Roma meet here in the Derby della Capitale, one of the fiercest derbies inside any Italian city.",
+   "d"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "full",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Stadio Olimpico",
+  "e68": "UEFA Euro 1968 final",
+  "c77": "1977 European Cup final",
+  "c84": "1984 European Cup final",
+  "wc": "1990 FIFA World Cup final",
+  "c09": "2009 UEFA Champions League final",
+  "d": "Derby della Capitale"
+ }
+}

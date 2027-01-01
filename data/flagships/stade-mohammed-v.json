@@ -1,0 +1,99 @@
+{
+ "line": [
+  "One stadium, two clubs: Raja and Wydad share everything here except the result.",
+  "w d"
+ ],
+ "opened": [
+  "6 March 1955",
+  "w"
+ ],
+ "capacity": [
+  45000,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "surface": [
+  "Grass",
+  "w"
+ ],
+ "home": [
+  "Raja Casablanca and Wydad Casablanca",
+  "w"
+ ],
+ "names": [
+  [
+   "Stade Marcel Cerdan, from 1955 to 1956",
+   "w"
+  ],
+  [
+   "Stade d’Honneur, until 1981",
+   "w"
+  ]
+ ],
+ "story": [
+  [
+   "It opened in 1955 with room for 30,000 and the name of Marcel Cerdan, a boxer and world champion. A year later it became the Stadium of Honour.",
+   "w"
+  ],
+  [
+   "Morocco secured their place at the World Cup of 1970 here. It was their first.",
+   "w"
+  ],
+  [
+   "It closed at the end of the 1970s to be enlarged for the Mediterranean Games of 1983, and took the name of King Mohammed V.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1988-03-27",
+   "Cameroon 1–0 Nigeria",
+   "Emmanuel Kundé scored in the 55th minute of the Africa Cup of Nations final.",
+   "a"
+  ],
+  [
+   "1997",
+   "Raja v Wydad",
+   "A derby listed with a crowd of 110,000. The same figure is given for Morocco against Ghana that year.",
+   "w"
+  ],
+  [
+   "2022",
+   "African Champions League final",
+   "Casablanca hosted the final for the second year in a row.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Record attendance",
+   "110,000",
+   "listed for two matches in 1997",
+   "w"
+  ]
+ ],
+ "fans": [
+  [
+   "Neither club has ever been relegated, so the derby has been played in every season of the Moroccan league.",
+   "d"
+  ]
+ ],
+ "hard": [
+  [
+   "On 21 March 2016 two people were killed in fighting among supporters at a Raja match. On 29 April 2023 a 29-year-old woman died near the stadium on the day of a Champions League quarter-final.",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "main",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Stade Mohammed V",
+  "a": "1988 African Cup of Nations final",
+  "d": "Casablanca derby"
+ }
+}

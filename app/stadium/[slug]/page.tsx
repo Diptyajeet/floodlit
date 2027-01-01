@@ -1,0 +1,46 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { GroundToday } from '@/components/stadium/GroundToday';
+import { Plan, type Shape } from '@/components/stadium/Plan';
+import { Foot } from '@/components/ui/Foot';
+import { stadiumById, stadiums, type Stadium } from '@/lib/data';
+import { partDate, shortDate } from '@/lib/football/time';
+import { distanceKm } from '@/lib/geo';
+import { sourcePages, story, storyIds } from '@/lib/stories';
+
+export const generateStaticParams = () => storyIds().map((slug) => ({ slug }));
+type Props = { params: Promise<{ slug: string }> };
+const where = (s: Stadium) => [s.city, s.country].filter(Boolean).join(', ');
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const s = stadiumById.get((await params).slug); if (!s) return {};
+  const t = story(s.id), description = t ? t.line[0] : `${s.name} in ${where(s)}${s.capacity ? `, capacity ${s.capacity.toLocaleString('en-GB')}` : ''}${s.clubs.length ? `. Home of ${s.clubs.join(', ')}` : ''}.`;
+  return { title: `${s.name}, ${s.city ?? s.country}`, description, alternates: { canonical: `/stadium/${s.id}` }, openGraph: { title: s.name, description, type: 'article' }, ...(s.tier === 'C' ? { robots: { index: false, follow: true } } : {}) };
+}
+export default async function Page({ params }: Props) {
+  const s = stadiumById.get((await params).slug); if (!s) notFound();
+  const t = story(s.id), cap = t?.capacity[0] ?? s.capacity;
+  const order = t ? Object.keys(t.sources) : []; const Src = ({ k }: { k: string }) => <sup>{k.split(' ').map((x) => <a key={x} href={`#source-${x}`} aria-label={`Source ${order.indexOf(x) + 1}`}>{order.indexOf(x) + 1}</a>)}</sup>;
+  const P = ({ c }: { c: readonly [string, string] }) => <p>{c[0]} <Src k={c[1]} /></p>;
+  const shape: Shape = t ? t.shape : { tiers: (cap ?? 0) > 45000 ? 2 : 1, roof: 'none', form: 'box', track: false };
+  const near = stadiums.filter((x) => x.id !== s.id && x.tier !== 'C').map((x) => ({ x, km: distanceKm(s, x) })).sort((a, b) => a.km - b.km).slice(0, 4);
+  const facts: [string, React.ReactNode][] = [['City', where(s)], ['Capacity', cap ? <>{cap.toLocaleString('en-GB')}{t ? <small>{t.capacity[1]} <Src k={t.capacity[2]} /></small> : s.capacityDate ? <small>{s.capacityDate.slice(0, 4)}</small> : null}</> : 'Not known'],
+    ['Opened', t ? <>{t.opened[0]} <Src k={t.opened[1]} /></> : s.opened ?? 'Not known'], ['Home of', t ? <>{t.home[0]} <Src k={t.home[1]} /></> : s.clubs.length ? s.clubs.join(', ') : 'Not known'],
+    ...(t?.surface ? [['Surface', <>{t.surface[0]} <Src k={t.surface[1]} /></>] as [string, React.ReactNode]] : s.surface ? [['Surface', s.surface] as [string, React.ReactNode]] : []),
+    ...(t?.names?.length ? [['Also known as', <>{t.names.map((n, i) => <span key={n[0]} className="alias">{n[0]} <Src k={n[1]} />{i < t.names!.length - 1 ? <br /> : null}</span>)}</>] as [string, React.ReactNode]] : s.aliases?.length ? [['Also known as', s.aliases.slice(0, 4).join(', ')] as [string, React.ReactNode]] : [])];
+  return (<><main className="page ground" id="main">
+    <header className="ground-head"><div><p className="crumb"><a href={`/?ground=${s.id}`}>See it on the globe</a></p><h1>{s.name}</h1><p className="intro">{t ? <>{t.line[0]} <Src k={t.line[1]} /></> : where(s)}</p></div>
+      {cap ? <figure><Plan capacity={cap} shape={shape} label={`Plan drawing of ${s.name}`} /><figcaption>{t ? 'Drawn from its capacity, tiers, roof and shape. An illustration, not a replica.' : 'A general drawing scaled to its capacity, not its real shape.'}</figcaption></figure> : null}</header>
+    <div className="ground-body"><aside><dl className="identity">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl><GroundToday id={s.id} place={{ lat: s.lat, lng: s.lng, tz: s.tz, city: s.city ?? s.country }} />{t?.visit ?? s.website ? <p><a className="ghost" href={t?.visit ?? s.website} rel="noopener">Official site</a></p> : null}</aside>
+      <div>{t ? <>
+        <section className="prose" aria-labelledby="story"><h2 id="story">The story</h2>{t.story.map((c) => <P key={c[0]} c={c} />)}</section>
+        <section aria-labelledby="nights"><h2 id="nights">Great nights</h2><ol className="nights">{t.nights.map((n) => <li key={n[0] + n[1]}><time dateTime={n[0]}>{partDate(n[0])}</time><h3>{n[1]}</h3><p>{n[2]} <Src k={n[3]} /></p></li>)}</ol></section>
+        <section aria-labelledby="records"><h2 id="records">Records</h2><dl className="records">{t.records.map((r) => <div key={r[0] + r[1]}><dt>{r[0]}</dt><dd><b>{r[1]}</b><span>{r[2]} <Src k={r[3]} /></span></dd></div>)}</dl></section>
+        {t.fans?.length ? <section className="prose" aria-labelledby="fans"><h2 id="fans">Fans and rivalries</h2>{t.fans.map((c) => <P key={c[0]} c={c} />)}</section> : null}
+        {t.hard?.length ? <section className="prose" aria-labelledby="hard"><h2 id="hard">Hard history</h2>{t.hard.map((c) => <P key={c[0]} c={c} />)}</section> : null}
+        {t.future?.length ? <section className="prose" aria-labelledby="future"><h2 id="future">What comes next</h2>{t.future.map((c) => <P key={c[0]} c={c} />)}</section> : null}
+        <section aria-labelledby="sources"><h2 id="sources">Sources</h2><ol className="sources">{order.map((k) => { const p = sourcePages[t.sources[k]!]!; return <li key={k} id={`source-${k}`}><a href={p.url} rel="noopener">{p.title}, Wikipedia</a>, version {p.rev}, checked {shortDate(p.checked)} {p.checked.slice(0, 4)}</li>; })}</ol><p className="note">Facts come from these pages and the references they cite. The wording is our own.</p></section>
+      </> : <section className="prose" aria-labelledby="what"><h2 id="what">What we know</h2><p>{s.name} is in {where(s)}.{s.clubs.length ? ` It is the home of ${s.clubs.join(' and ')}.` : ''}{s.opened ? ` It opened in ${s.opened}.` : ''}{s.capacity ? ` It holds about ${s.capacity.toLocaleString('en-GB')} people.` : ' We have no reliable capacity for it.'}</p>
+        <p className="note">Facts from <a href={`https://www.wikidata.org/wiki/${s.qid}`}>Wikidata</a>{s.wiki ? <>. Read more on <a href={`https://en.wikipedia.org/wiki/${encodeURIComponent(s.wiki.replace(/ /g, '_'))}`}>Wikipedia</a></> : null}.</p></section>}
+        <section aria-labelledby="near"><h2 id="near">Nearest top grounds</h2><div className="cards">{near.map(({ x, km }) => <a key={x.id} href={`/stadium/${x.id}`}><h3>{x.name}</h3><p>{where(x)}<br />{km < 10 ? km.toFixed(1) : Math.round(km).toLocaleString('en-GB')} km away</p></a>)}</div></section>
+      </div></div></main><Foot /></>);
+}

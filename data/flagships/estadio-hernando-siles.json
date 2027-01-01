@@ -1,0 +1,78 @@
+{
+ "line": [
+  "At 3,582 metres, visitors have only a few days to get used to the air. FIFA once tried to ban World Cup qualifiers here.",
+  "w"
+ ],
+ "opened": [
+  "16 January 1930",
+  "w"
+ ],
+ "capacity": [
+  41143,
+  "seats, as listed in 2026",
+  "w"
+ ],
+ "home": [
+  "Bolívar, The Strongest and Bolivia",
+  "w"
+ ],
+ "story": [
+  [
+   "The Strongest beat Universitario 4–1 in the first match, in January 1930.",
+   "w"
+  ],
+  [
+   "Visiting teams have long said that the altitude gives Bolivia an unfair advantage. In the qualifiers for four World Cups, from 2006 to 2018, Bolivia won 14 home matches and not one away.",
+   "w"
+  ],
+  [
+   "On 27 May 2007 FIFA banned World Cup qualifiers above 2,500 metres. Bolivia protested, and Diego Maradona spoke against the ban. An exemption came a month later, and the ban was dropped in May 2008.",
+   "w"
+  ]
+ ],
+ "nights": [
+  [
+   "1997-06-29",
+   "Bolivia 1–3 Brazil",
+   "Bolivia reached the final of the Copa América at home. Brazil won it, their first outside their own country.",
+   "c"
+  ],
+  [
+   "2009-04-01",
+   "Bolivia 6–1 Argentina",
+   "A World Cup qualifier, and the worst defeat for Argentina in 60 years.",
+   "w"
+  ],
+  [
+   "1930-01-16",
+   "The Strongest 4–1 Universitario",
+   "The opening match.",
+   "w"
+  ]
+ ],
+ "records": [
+  [
+   "Altitude",
+   "3,582 m",
+   "above sea level",
+   "w"
+  ],
+  [
+   "Record attendance",
+   "60,000",
+   "Bolívar against Danubio, Copa Libertadores, March 1989",
+   "w"
+  ]
+ ],
+ "shape": {
+  "tiers": 2,
+  "roof": "main",
+  "form": "oval",
+  "track": true,
+  "s": "w"
+ },
+ "sources": {
+  "w": "Hernando Siles Stadium",
+  "c": "1997 Copa América final"
+ }
+}
