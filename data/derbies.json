@@ -1,0 +1,450 @@
+[
+ {
+  "id": "el-clasico",
+  "name": "El Clásico",
+  "clubs": [
+   "barcelona",
+   "real-madrid"
+  ],
+  "at": "camp-nou",
+  "why": "Barcelona is the capital of Catalonia and Madrid the capital of Spain, and the match has never been only about football. It is followed by hundreds of millions of people.",
+  "ground": "Camp Nou",
+  "city": "Barcelona",
+  "country": "Spain",
+  "lat": 41.38083,
+  "lng": 2.12278,
+  "names": [
+   "Barcelona",
+   "Real Madrid"
+  ],
+  "source": "El Clásico"
+ },
+ {
+  "id": "kolkata",
+  "name": "Kolkata derby",
+  "clubs": [
+   "mohun-bagan-sg",
+   "east-bengal"
+  ],
+  "at": "salt-lake-stadium",
+  "why": "Mohun Bagan stand for the people of western Bengal and East Bengal for families from the east, many of whom arrived as migrants. A win is celebrated with prawns in one half of the city and hilsa fish in the other. They first met on 8 August 1921.",
+  "ground": "Salt Lake Stadium",
+  "city": "Kolkata",
+  "country": "India",
+  "lat": 22.56889,
+  "lng": 88.40917,
+  "names": [
+   "Mohun Bagan SG",
+   "East Bengal"
+  ],
+  "source": "Kolkata Derby"
+ },
+ {
+  "id": "old-firm",
+  "name": "Old Firm",
+  "clubs": [
+   "celtic",
+   "rangers"
+  ],
+  "at": "celtic-park",
+  "why": "Two clubs from one city have won 111 Scottish championships between them. The rivalry has reflected, and fed, religious and political division in Scotland.",
+  "ground": "Celtic Park",
+  "city": "Glasgow",
+  "country": "Scotland",
+  "lat": 55.84971,
+  "lng": -4.20559,
+  "names": [
+   "Celtic",
+   "Rangers"
+  ],
+  "source": "Old Firm"
+ },
+ {
+  "id": "superclasico",
+  "name": "Superclásico",
+  "names": [
+   "Boca Juniors",
+   "River Plate"
+  ],
+  "at": "la-bombonera",
+  "why": "Both clubs began in La Boca, the dockland quarter of Buenos Aires, River in 1901 and Boca in 1905. Then River moved away to a richer district.",
+  "ground": "La Bombonera",
+  "city": "Buenos Aires",
+  "country": "Argentina",
+  "lat": -34.63565,
+  "lng": -58.36465,
+  "source": "Superclásico"
+ },
+ {
+  "id": "cairo",
+  "name": "Cairo derby",
+  "names": [
+   "Al Ahly",
+   "Zamalek"
+  ],
+  "at": "cairo-international-stadium",
+  "why": "These are the two clubs named first and second in Africa for the 20th century. The match has been played since 1917 and is broadcast across the Middle East and North Africa.",
+  "ground": "Cairo International Stadium",
+  "city": "Cairo",
+  "country": "Egypt",
+  "lat": 30.06911,
+  "lng": 31.31233,
+  "source": "Cairo derby"
+ },
+ {
+  "id": "milan",
+  "name": "Derby della Madonnina",
+  "clubs": [
+   "ac-milan",
+   "inter-milan"
+  ],
+  "at": "san-siro",
+  "why": "It is named after the statue on top of the cathedral. Inter were once seen as the club of the middle class and Milan as the club of workers, who were nicknamed the screwdrivers.",
+  "ground": "San Siro",
+  "city": "Milan",
+  "country": "Italy",
+  "lat": 45.47806,
+  "lng": 9.12389,
+  "names": [
+   "AC Milan",
+   "Inter Milan"
+  ],
+  "source": "Derby della Madonnina"
+ },
+ {
+  "id": "rome",
+  "name": "Derby della Capitale",
+  "clubs": [
+   "lazio",
+   "roma"
+  ],
+  "at": "stadio-olimpico",
+  "why": "Lazio and Roma share a city and a stadium. It is considered one of the fiercest derbies within any Italian city.",
+  "ground": "Stadio Olimpico",
+  "city": "Rome",
+  "country": "Italy",
+  "lat": 41.93389,
+  "lng": 12.45472,
+  "names": [
+   "Lazio",
+   "Roma"
+  ],
+  "source": "Derby della Capitale"
+ },
+ {
+  "id": "belgrade",
+  "name": "Eternal derby",
+  "names": [
+   "Red Star Belgrade",
+   "Partizan Belgrade"
+  ],
+  "at": "red-star-stadium",
+  "why": "Both clubs were created in 1945 and both have ruled football in the country since. The derby divides the whole of Serbia, in basketball as well as in football.",
+  "ground": "Red Star Stadium",
+  "city": "Belgrade",
+  "country": "Serbia",
+  "lat": 44.78333,
+  "lng": 20.46472,
+  "source": "Eternal derby (Serbia)"
+ },
+ {
+  "id": "istanbul",
+  "name": "Intercontinental derby",
+  "clubs": [
+   "galatasaray",
+   "fenerbahce"
+  ],
+  "at": "rams-park",
+  "why": "One club comes from the European side of Istanbul and the other from the Asian side. They first met on 17 January 1909, and Galatasaray won 2–0.",
+  "ground": "Rams Park",
+  "city": "Istanbul",
+  "country": "Türkiye",
+  "lat": 41.10339,
+  "lng": 28.991,
+  "names": [
+   "Galatasaray",
+   "Fenerbahçe"
+  ],
+  "source": "The Intercontinental Derby (football)"
+ },
+ {
+  "id": "athens",
+  "name": "Derby of the eternal enemies",
+  "clubs": [
+   "olympiacos",
+   "panathinaikos"
+  ],
+  "why": "Olympiacos come from the port of Piraeus and Panathinaikos from Athens. In October 2014 the BBC called it the maddest derby in Europe.",
+  "at": "karaiskakis-stadium",
+  "ground": "Karaiskakis Stadium",
+  "city": "Piraeus",
+  "country": "Greece",
+  "lat": 37.94617,
+  "lng": 23.66454,
+  "names": [
+   "Olympiacos",
+   "Panathinaikos"
+  ],
+  "source": "Derby of the Eternal Enemies"
+ },
+ {
+  "id": "revier",
+  "name": "Revierderby",
+  "clubs": [
+   "borussia-dortmund",
+   "schalke-04"
+  ],
+  "at": "westfalenstadion",
+  "why": "Revier is short for the mining area of the Ruhr. It is the match between its two most successful clubs, and many call it the greatest rivalry in Germany.",
+  "ground": "Westfalenstadion",
+  "city": "Dortmund",
+  "country": "Germany",
+  "lat": 51.4925,
+  "lng": 7.45167,
+  "names": [
+   "Borussia Dortmund",
+   "Schalke 04"
+  ],
+  "source": "Revierderby"
+ },
+ {
+  "id": "north-london",
+  "name": "North London derby",
+  "clubs": [
+   "arsenal",
+   "tottenham-hotspur"
+  ],
+  "why": "The two first played in 1887, but the rivalry began in 1913, when Arsenal moved from Woolwich, south of the Thames, to the north of the city.",
+  "at": "emirates-stadium",
+  "ground": "Emirates Stadium",
+  "city": "London",
+  "country": "England",
+  "lat": 51.555,
+  "lng": -0.10833,
+  "names": [
+   "Arsenal",
+   "Tottenham Hotspur"
+  ],
+  "source": "North London derby"
+ },
+ {
+  "id": "merseyside",
+  "name": "Merseyside derby",
+  "clubs": [
+   "liverpool",
+   "everton"
+  ],
+  "at": "anfield",
+  "why": "It was first played on 13 October 1894. People used to call it the friendly derby, because so many families had supporters of both clubs.",
+  "ground": "Anfield",
+  "city": "Liverpool",
+  "country": "England",
+  "lat": 53.43083,
+  "lng": -2.96083,
+  "names": [
+   "Liverpool",
+   "Everton"
+  ],
+  "source": "Merseyside derby"
+ },
+ {
+  "id": "north-west",
+  "name": "North West derby",
+  "clubs": [
+   "liverpool",
+   "manchester-united"
+  ],
+  "at": "old-trafford",
+  "why": "Liverpool and Manchester were rivals in trade and industry before they were rivals in football. Players and fans of both put it above their own city derbies.",
+  "ground": "Old Trafford",
+  "city": "Manchester",
+  "country": "England",
+  "lat": 53.46306,
+  "lng": -2.29139,
+  "names": [
+   "Liverpool",
+   "Manchester United"
+  ],
+  "source": "Liverpool F.C.–Manchester United F.C. rivalry"
+ },
+ {
+  "id": "rotterdam",
+  "name": "De Klassieker",
+  "clubs": [
+   "ajax",
+   "feyenoord"
+  ],
+  "at": "johan-cruyff-arena",
+  "why": "Amsterdam against Rotterdam. The biggest crowd was 65,562, in Rotterdam on 9 January 1966.",
+  "ground": "Johan Cruyff Arena",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "lat": 52.31417,
+  "lng": 4.94194,
+  "names": [
+   "Ajax",
+   "Feyenoord"
+  ],
+  "source": "De Klassieker"
+ },
+ {
+  "id": "lisbon",
+  "name": "Lisbon derby",
+  "clubs": [
+   "benfica",
+   "sporting-cp"
+  ],
+  "at": "estadio-da-luz",
+  "why": "It began in 1907, when eight players left Benfica for Sporting before the first match between them.",
+  "ground": "Estádio da Luz",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "lat": 38.75278,
+  "lng": -9.18472,
+  "names": [
+   "Benfica",
+   "Sporting CP"
+  ],
+  "source": "Derby de Lisboa"
+ },
+ {
+  "id": "portugal",
+  "name": "O Clássico",
+  "clubs": [
+   "benfica",
+   "porto"
+  ],
+  "at": "estadio-do-dragao",
+  "why": "Lisbon and Porto are the two largest cities in Portugal, and these are its two most decorated clubs.",
+  "ground": "Estádio do Dragão",
+  "city": "Porto",
+  "country": "Portugal",
+  "lat": 41.16176,
+  "lng": -8.58393,
+  "names": [
+   "Benfica",
+   "Porto"
+  ],
+  "source": "O Clássico"
+ },
+ {
+  "id": "france",
+  "name": "Le Classique",
+  "clubs": [
+   "olympique-de-marseille",
+   "paris-saint-germain"
+  ],
+  "at": "parc-des-princes",
+  "why": "The two most successful clubs in France, and the only two that have won major European trophies.",
+  "ground": "Parc des Princes",
+  "city": "Paris",
+  "country": "France",
+  "lat": 48.84145,
+  "lng": 2.25305,
+  "names": [
+   "Olympique de Marseille",
+   "Paris Saint-Germain"
+  ],
+  "source": "Le Classique"
+ },
+ {
+  "id": "rio",
+  "name": "Fla–Flu",
+  "clubs": [
+   "flamengo",
+   "fluminense"
+  ],
+  "at": "maracana-stadium",
+  "why": "The journalist Mário Filho made up the name, and the stadium where it is played now carries his. In 1963 the derby drew 194,603 people.",
+  "ground": "Maracanã Stadium",
+  "city": "Rio de Janeiro",
+  "country": "Brazil",
+  "lat": -22.91222,
+  "lng": -43.23028,
+  "names": [
+   "Flamengo",
+   "Fluminense"
+  ],
+  "source": "Fla–Flu"
+ },
+ {
+  "id": "montevideo",
+  "name": "Uruguayan Clásico",
+  "names": [
+   "Nacional",
+   "Peñarol"
+  ],
+  "at": "estadio-centenario",
+  "why": "They first met in 1900. Peñarol grew out of the cricket club of an English-run railway.",
+  "ground": "Estadio Centenario",
+  "city": "Montevideo",
+  "country": "Uruguay",
+  "lat": -34.89444,
+  "lng": -56.15278,
+  "source": "Uruguayan Clásico"
+ },
+ {
+  "id": "casablanca",
+  "name": "Casablanca derby",
+  "names": [
+   "Raja",
+   "Wydad"
+  ],
+  "at": "stade-mohammed-v",
+  "why": "Wydad were once linked with the wealthy and Raja with workers. That difference has faded, and the noise has not.",
+  "ground": "Stade Mohammed V",
+  "city": "Casablanca",
+  "country": "Morocco",
+  "lat": 33.58287,
+  "lng": -7.64682,
+  "source": "Casablanca derby"
+ },
+ {
+  "id": "tehran",
+  "name": "Tehran derby",
+  "names": [
+   "Esteghlal",
+   "Persepolis"
+  ],
+  "at": "azadi-stadium",
+  "why": "Blue against red. In June 2008 the magazine World Soccer named it the most important derby in Asia.",
+  "ground": "Azadi Stadium",
+  "city": "Tehran",
+  "country": "IR Iran",
+  "lat": 35.72442,
+  "lng": 51.27553,
+  "source": "Tehran Derby"
+ },
+ {
+  "id": "soweto",
+  "name": "Soweto derby",
+  "names": [
+   "Kaizer Chiefs",
+   "Orlando Pirates"
+  ],
+  "at": "fnb-stadium",
+  "why": "Kaizer Motaung was a star of Orlando Pirates who came home from a club in Atlanta and founded his own. The two first met on 24 January 1970.",
+  "ground": "FNB Stadium",
+  "city": "Johannesburg",
+  "country": "South Africa",
+  "lat": -26.23481,
+  "lng": 27.98238,
+  "source": "Soweto derby"
+ },
+ {
+  "id": "sydney",
+  "name": "Sydney derby",
+  "names": [
+   "Sydney FC",
+   "Western Sydney Wanderers"
+  ],
+  "at": "stadium-australia",
+  "why": "It is one of the youngest big derbies, first played on 20 October 2012. Alessandro Del Piero compared its noise with that of derbies in Europe.",
+  "ground": "Stadium Australia",
+  "city": "Sydney",
+  "country": "Australia",
+  "lat": -33.84722,
+  "lng": 151.06333,
+  "source": "Sydney Derby (A-Leagues)"
+ }
+]

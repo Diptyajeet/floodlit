@@ -1,0 +1,11 @@
+/** A crowd made from filtered noise, so there is no recording to license. It grows as the view comes closer to a match in play. */
+export interface Crowd { level(v: number): void; roar(): void; stop(): void; readonly now: number }
+export function startCrowd(): Crowd | null {
+  const Ctx = window.AudioContext; if (!Ctx) return null; const ac = new Ctx(), len = ac.sampleRate * 6, buf = ac.createBuffer(2, len, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); let low = 0; for (let i = 0; i < len; i++) { low = (low + 0.06 * (Math.random() * 2 - 1)) / 1.06; d[i] = low * 9; } const fade = ac.sampleRate / 2; for (let i = 0; i < fade; i++) { const k = i / fade; d[i] = d[i]! * k + d[len - fade + i]! * (1 - k); } }
+  const src = ac.createBufferSource(); src.buffer = buf; src.loop = true; src.loopEnd = 5.5; const body = ac.createBiquadFilter(); body.type = 'bandpass'; body.frequency.value = 520; body.Q.value = 0.55; const air = ac.createBiquadFilter(); air.type = 'lowpass'; air.frequency.value = 1500;
+  const swell = ac.createGain(), out = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain(); swell.gain.value = 0.8; out.gain.value = 0; lfo.frequency.value = 0.13; depth.gain.value = 0.22; lfo.connect(depth).connect(swell.gain); src.connect(body).connect(air).connect(swell).connect(out).connect(ac.destination); src.start(); lfo.start(); void ac.resume(); let now = 0;
+  return { get now() { return now; }, level: (v) => { now = Math.max(0, Math.min(1, v)); out.gain.setTargetAtTime(now * 0.5, ac.currentTime, 1.1); air.frequency.setTargetAtTime(700 + now * 1500, ac.currentTime, 1.1); }, roar: () => { const t = ac.currentTime; out.gain.cancelScheduledValues(t); out.gain.setTargetAtTime(Math.min(0.85, now * 0.5 + 0.35), t, 0.15); out.gain.setTargetAtTime(now * 0.5, t + 2.2, 1.6); }, stop: () => { out.gain.setTargetAtTime(0, ac.currentTime, 0.15); setTimeout(() => void ac.close(), 700); } };
+}
+/** 0 from far away or with nothing in play, 1 right above a big match. */
+export const crowdLevel = (ms: readonly { km: number; intensity: number }[], zoom: number) => Math.min(1, ms.reduce((n, m) => n + m.intensity * Math.exp(-m.km / (7000 / 2 ** Math.max(0, zoom - 1))), 0)) * Math.min(1, 0.25 + Math.max(0, zoom - 1) * 0.16);

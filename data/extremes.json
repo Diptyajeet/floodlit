@@ -1,0 +1,164 @@
+[
+ {
+  "group": "Highest",
+  "name": "Estadio Daniel Alcides Carrión",
+  "place": "Cerro de Pasco, Peru",
+  "id": "estadio-daniel-alcides-carrion",
+  "value": "4,338 m",
+  "text": "The highest stadium in the world, in the Andes. Visiting players struggle with the thin air.",
+  "lat": -10.68498,
+  "lng": -76.24803,
+  "source": "Estadio Daniel Alcides Carrión"
+ },
+ {
+  "group": "Highest",
+  "name": "Estadio Municipal de El Alto",
+  "place": "El Alto, Bolivia",
+  "id": "estadio-municipal-de-el-alto",
+  "value": "4,088 m",
+  "text": "It holds 23,000 people on the plain above La Paz, and is home to Always Ready.",
+  "lat": -16.47243,
+  "lng": -68.20169,
+  "source": "El Alto Municipal Stadium"
+ },
+ {
+  "group": "Highest",
+  "name": "Estadio Hernando Siles",
+  "place": "La Paz, Bolivia",
+  "id": "estadio-hernando-siles",
+  "value": "3,582 m",
+  "text": "The ground that FIFA tried to rule out of World Cup qualifying in 2007.",
+  "lat": -16.49944,
+  "lng": -68.12278,
+  "source": "Hernando Siles Stadium"
+ },
+ {
+  "group": "Highest",
+  "name": "Ottmar Hitzfeld Arena",
+  "place": "Gspon, Switzerland",
+  "value": "1,922 m",
+  "text": "The highest in Europe. An amateur village team plays here, on a mountainside, in a ground named after a famous coach.",
+  "lat": 46.2275,
+  "lng": 7.90222222,
+  "source": "Ottmar Hitzfeld Arena"
+ },
+ {
+  "group": "Largest",
+  "name": "Rungrado 1st of May Stadium",
+  "place": "Pyongyang, Korea DPR",
+  "id": "rungrado-1st-of-may-stadium",
+  "value": "114,000",
+  "text": "The second largest stadium in the world. The largest is a cricket ground. It opened on 1 May 1989 on an island in the river.",
+  "lat": 39.04972,
+  "lng": 125.77528,
+  "source": "Rungrado 1st of May Stadium"
+ },
+ {
+  "group": "Largest",
+  "name": "FNB Stadium",
+  "place": "Johannesburg, South Africa",
+  "id": "fnb-stadium",
+  "value": "94,736",
+  "text": "The largest in Africa, in the shape of a clay pot.",
+  "lat": -26.23481,
+  "lng": 27.98238,
+  "source": "FNB Stadium"
+ },
+ {
+  "group": "Largest",
+  "name": "Estadio El Cobre",
+  "place": "El Salvador, Chile",
+  "id": "estadio-el-cobre",
+  "value": "12,000",
+  "text": "Not large, until you look at the town. The stadium of this mining camp, built in 1980, has more seats than the town has people.",
+  "lat": -26.25194,
+  "lng": -69.62861,
+  "source": "Estadio El Cobre de El Salvador"
+ },
+ {
+  "group": "Oldest",
+  "name": "Sandygate Road",
+  "place": "Sheffield, England",
+  "id": "sandygate-road",
+  "value": "1860",
+  "text": "Guinness calls it the oldest football ground in the world. Hallam met Sheffield FC here on 26 December 1860, the first match between two clubs.",
+  "lat": 53.3764,
+  "lng": -1.53122,
+  "source": "Sandygate (stadium)"
+ },
+ {
+  "group": "Oldest",
+  "name": "Racecourse Ground",
+  "place": "Wrexham, Wales",
+  "id": "racecourse-ground",
+  "value": "1877",
+  "text": "The oldest international football stadium that still holds internationals. Wales played their first home match here in 1877.",
+  "lat": 53.05194,
+  "lng": -3.00361,
+  "source": "Racecourse Ground"
+ },
+ {
+  "group": "Oldest",
+  "name": "Bramall Lane",
+  "place": "Sheffield, England",
+  "id": "bramall-lane",
+  "value": "1889",
+  "text": "The oldest major stadium still used for professional football. Sheffield United have been here since 1889, and the first match under floodlights was played on this ground.",
+  "lat": 53.37028,
+  "lng": -1.47083,
+  "source": "Bramall Lane"
+ },
+ {
+  "group": "Far north",
+  "name": "Romssa Arena",
+  "place": "Tromsø, Norway",
+  "value": "69.6° N",
+  "text": "The most northern stadium to have held a UEFA match. For weeks in winter the sun does not rise here.",
+  "lat": 69.648954,
+  "lng": 18.934582,
+  "source": "Romssa Arena"
+ },
+ {
+  "group": "Strange settings",
+  "name": "Henningsvær Stadion",
+  "place": "Lofoten, Norway",
+  "value": "In the sea",
+  "text": "A pitch on a small island in Lofoten, with bare rock and the Atlantic on three sides.",
+  "lat": 68.148,
+  "lng": 14.2007,
+  "source": "Henningsvær Stadion"
+ },
+ {
+  "group": "Strange settings",
+  "name": "Estádio Municipal de Braga",
+  "place": "Braga, Portugal",
+  "id": "estadio-municipal-de-braga",
+  "value": "In a quarry",
+  "text": "Eduardo Souto de Moura carved it into a hillside for Euro 2004. People call it A Pedreira, the quarry. It helped to win its architect the Pritzker Prize.",
+  "lat": 41.5624,
+  "lng": -8.4308,
+  "source": "Estádio Municipal de Braga"
+ },
+ {
+  "group": "Strange settings",
+  "name": "Gospin dolac",
+  "place": "Imotski, Croatia",
+  "id": "stadion-gospin-dolac",
+  "value": "In a hollow",
+  "text": "A ground for 4,000 in a natural bowl of limestone, close to a lake and an old fortress. It took from 1976 to 1989 to build.",
+  "lat": 43.44937,
+  "lng": 17.2149,
+  "source": "Stadion Gospin dolac"
+ },
+ {
+  "group": "Strange settings",
+  "name": "Svangaskarð",
+  "place": "Toftir, Faroe Islands",
+  "id": "svangaskar",
+  "value": "6,000",
+  "text": "The first home of the Faroe Islands team, from 1991 until a stadium was built in the capital in 1999.",
+  "lat": 62.09972,
+  "lng": -6.73611,
+  "source": "Svangaskarð"
+ }
+]

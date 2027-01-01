@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { site } from '@/site.config';
-const PAGES = [['/matches', 'Matches'], ['/stadiums', 'Stadiums'], ['/how-it-works', 'How it works'], ['/about', 'About']] as const;
+const PAGES = [['/matches', 'Matches'], ['/stadiums', 'Stadiums'], ['/world-cups', 'World Cups'], ['/derbies', 'Derbies'], ['/extremes', 'Extremes'], ['/play', 'Guess the ground'], ['/my-club', 'My club'], ['/visited', 'Visited'], ['/how-it-works', 'How it works'], ['/about', 'About']] as const;
 export function Nav() {
   const path = usePathname(), menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => { if (menu.current) menu.current.open = false; }, [path]);

@@ -4,16 +4,16 @@ import { normal } from '@/lib/football/venue';
 export type Entry = [id: string, name: string, city: string, country: string, lat: number, lng: number, tier: 'A' | 'B' | 'C', capacity: number, clubs: string];
 let cache: Promise<{ e: Entry; t: string }[]> | null = null;
 export const loadSearch = () => (cache ??= fetch('/data/search.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((a: Entry[]) => a.map((e) => ({ e, t: ` ${normal(`${e[1]} ${e[2]} ${e[3]} ${e[8]}`)}` }))).catch((x) => { cache = null; throw x; }));
-export function Search({ onPick, placeholder = 'Club, stadium, city or country' }: { onPick(e: Entry): void; placeholder?: string }) {
+export function Search({ onPick, placeholder = 'Club, stadium, city or country', only }: { onPick(e: Entry): void; placeholder?: string; only?: ReadonlySet<string> }) {
   const [q, setQ] = useState(''), [all, setAll] = useState<{ e: Entry; t: string }[] | null>(null), [i, setI] = useState(0), [open, setOpen] = useState(false), [bad, setBad] = useState(false);
   const id = useId(), box = useRef<HTMLDivElement>(null);
   const ready = () => { void loadSearch().then((a) => { setAll(a); setBad(false); }).catch(() => setBad(true)); };
   const hits = useMemo(() => {
     const words = normal(q).split(' ').filter(Boolean); if (!all || normal(q).length < 2) return [];
     const r: { e: Entry; s: number }[] = [];
-    for (const { e, t } of all) { if (!words.every((w) => t.includes(w))) continue; r.push({ e, s: ({ A: 60, B: 30, C: 0 })[e[6]] + (words.every((w) => t.includes(` ${w}`)) ? 40 : 0) + (normal(e[1]).startsWith(words[0]!) ? 15 : 0) + Math.min(20, e[7] / 5000) }); }
+    for (const { e, t } of all) { if ((only && !only.has(e[0])) || !words.every((w) => t.includes(w))) continue; r.push({ e, s: ({ A: 60, B: 30, C: 0 })[e[6]] + (words.every((w) => t.includes(` ${w}`)) ? 40 : 0) + (normal(e[1]).startsWith(words[0]!) ? 15 : 0) + Math.min(20, e[7] / 5000) }); }
     return r.sort((a, b) => b.s - a.s).slice(0, 8).map((x) => x.e);
-  }, [q, all]);
+  }, [q, all, only]);
   useEffect(() => { setI(0); }, [q]);
   useEffect(() => { const out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); }; document.addEventListener('pointerdown', out); return () => document.removeEventListener('pointerdown', out); }, []);
   const pick = (e: Entry) => { onPick(e); setOpen(false); setQ(''); };

@@ -3,7 +3,6 @@ import type { Match } from '@/lib/football/types';
 import type { MatchView } from '@/lib/football/stadiumState';
 import { clock } from '@/lib/football/time';
 
-export const stateWord: Record<MatchView['state'], string> = { dark: 'Dark', today: 'Later', warming: 'Soon', live: 'Live', 'in-progress': 'Under way', 'half-time': 'Half-time', finished: 'Ended', 'no-result': 'No result yet', postponed: 'Off', 'time-tbc': 'Time open' };
 /** A tiny drawing of each state, so that colour is never the only sign. */
 export function StateMark({ state }: { state: MatchView['state'] }) {
   return <span className="mark" data-state={state} aria-hidden="true"><i /><i /><i /><i /></span>;

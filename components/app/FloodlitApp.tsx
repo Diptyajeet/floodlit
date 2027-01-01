@@ -11,7 +11,10 @@ import { DayBar } from './DayBar';
 import { MatchCard, type Ground } from './MatchCard';
 import { MatchList } from './MatchList';
 import { Search, type Entry } from './Search';
+import { CLUB_KEY, useStored } from '@/lib/useStored';
+import { crowdLevel, startCrowd, type Crowd } from './crowd';
 import { useClock } from './useClock';
+import { Wall } from './Wall';
 import { useFeed, type Mode } from './useFeed';
 
 export interface ClubInfo { n: string; l: string; g: string | null; at: [number, number]; city: string; c?: string[] }
@@ -21,15 +24,15 @@ const read = (k: string) => { try { return localStorage.getItem(k); } catch { re
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private browsing */ } };
 
 export function FloodlitApp({ lastDay }: { lastDay: string }) {
-  const [boot, setBoot] = useState<{ tz: string; mode: Mode; at: number | null; ground: string | null } | null>(null);
+  const [boot, setBoot] = useState<{ tz: string; mode: Mode; at: number | null; ground: string | null; away: boolean; wall: boolean } | null>(null);
   useEffect(() => {
     const q = new URLSearchParams(location.search), at = Date.parse(q.get('at') ?? ''), mode: Mode = q.get('mode') === 'replay' ? 'replay' : 'real';
-    setBoot({ tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', mode, at: Number.isFinite(at) ? at : mode === 'replay' ? REPLAY_START : null, ground: q.get('ground') });
+    setBoot({ tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', mode, at: Number.isFinite(at) ? at : mode === 'replay' ? REPLAY_START : null, ground: q.get('ground'), away: q.get('trip') === '1', wall: q.get('wall') === '1' });
   }, []);
   return boot ? <Ready {...boot} lastDay={lastDay} /> : <main className="stage" id="main"><h1 className="sr">Football being played around the world today</h1><p className="lead" role="status">Finding today’s matches…</p></main>;
 }
 
-function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, lastDay }: { tz: string; mode: Mode; at: number | null; ground: string | null; lastDay: string }) {
+function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wall: firstWall, lastDay }: { tz: string; mode: Mode; at: number | null; ground: string | null; away: boolean; wall: boolean; lastDay: string }) {
   const [mode, setMode] = useState<Mode>(firstMode);
   const t = useClock(firstAt); const real = t.real || Date.now(), at = t.chosen ?? real;
   const replay = mode === 'replay', day = dayKey(at, replay ? 'UTC' : tz), today = dayKey(real, tz);
@@ -40,7 +43,8 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, lastDay 
   const [panel, setPanel] = useState<'none' | 'list' | 'options'>('none');
   const [comp, setComp] = useState(''), [onlyLive, setOnlyLive] = useState(false), [equal, setEqual] = useState(false), [even, setEven] = useState(false), [arcs, setArcs] = useState(false), [turning, setTurning] = useState(false), [trip, setTrip] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null), small = useRef(new Map<string, Small>());
-  const [say, setSay] = useState('');
+  const [say, setSay] = useState(''), [wall, setWall] = useState(firstWall), [sound, setSound] = useState(false), [want, setWant] = useState(firstGround), [clubNext, setClubNext] = useState('');
+  const [club, , clubRead] = useStored<string | null>(CLUB_KEY, null), plainStart = !firstGround && firstAt === null && firstMode === 'real' && !firstWall;
 
   useEffect(() => { void fetch('/data/clubs.json').then((r) => r.json()).then(setClubs).catch(() => undefined); setEqual(read('floodlit.equal') === '1'); setEven(read('floodlit.even') === '1'); }, []);
 
@@ -101,13 +105,23 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, lastDay 
   // Open on the place where the most is happening, then turn slowly until the visitor takes over.
   const opened = useRef(false);
   useEffect(() => {
-    if (opened.current || glState !== 'ready' || !globe || !feed.loaded) return; opened.current = true;
+    if (opened.current || glState !== 'ready' || !globe || !feed.loaded || !clubRead) return; opened.current = true; if (club && plainStart) return;
     const top = groups.find((g) => ['live', 'half-time', 'in-progress', 'warming'].includes(g.view.state)) ?? groups[0], v = top?.matches[0]?.venue;
     if (v && !firstGround) globe.map.jumpTo({ center: [v.lng + 14, Math.max(-25, Math.min(34, v.lat * 0.72))] });
     if (!firstGround && read('floodlit.still') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { globe.setSpin(true); setTurning(true); }
-  }, [glState, globe, feed.loaded, groups, firstGround]);
+  }, [glState, globe, feed.loaded, groups, firstGround, club, clubRead, plainStart]);
+  // With a club chosen, open on its next match instead.
+  const clubDone = useRef(false);
+  useEffect(() => {
+    if (clubDone.current || !clubRead) return; clubDone.current = true; if (!club || !plainStart) return;
+    void fetch(`/api/club/${club}`).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((x: { matches: Match[] }) => {
+      const m = x.matches.find((y) => y.status !== 'postponed' && (y.kickoff ? Date.parse(y.kickoff) > Date.now() - 150 * 60_000 : y.date >= dayKey(Date.now(), y.venue.tz))); if (!m) return;
+      const start = m.kickoff ? Date.parse(m.kickoff) : zonedToUtc(m.date, '12:00', tz).getTime(); if (dayKey(start, tz) !== dayKey(Date.now(), tz)) t.choose(start);
+      setClubNext(`Next for your club: ${m.home.name} against ${m.away.name}`); setWant(groupKey(m));
+    }).catch(() => undefined);
+  }, [club, clubRead, plainStart, tz, t]);
   const did = useRef(false);
-  useEffect(() => { if (did.current || !firstGround || !globe || !feed.loaded) return; if (groups.some((g) => g.key === firstGround) || small.current.has(firstGround)) { did.current = true; open(firstGround, true); } }, [firstGround, globe, feed.loaded, groups, open, darkVersion]);
+  useEffect(() => { if (did.current || !want || (!globe && glState !== 'none') || !feed.loaded) return; if (groups.some((g) => g.key === want) || small.current.has(want)) { did.current = true; open(want, true); } }, [want, glState, globe, feed.loaded, groups, open, darkVersion]);
 
   const group = groups.find((g) => g.key === chosen), v = group?.matches[0]?.venue;
   const ground: Ground | null = v ? { id: v.stadiumId, name: v.name, city: v.stadiumId ? `${v.city}, ${v.country}` : `${v.city}, ${v.country}`, lat: v.lat, lng: v.lng, tz: v.tz, ...(v.capacity ? { capacity: v.capacity } : {}) } : extra;
@@ -121,13 +135,24 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, lastDay 
     globe.setArcs(ids.flatMap((m) => { const x = tripOf(m); return x && x.km > 5 ? [{ points: greatCircle(x.a, x.b), strong: m.id === trip }] : []; }));
   }, [globe, glState, trip, arcs, shown, tripOf]);
   const main = group?.view.match ?? null, tripInfo = main ? tripOf(main) : null;
+  const toggleTrip = () => { if (!main || !tripInfo) return; const on = trip !== main.id; setTrip(on ? main.id : null); if (on && globe) { const mid = greatCircle(tripInfo.a, tripInfo.b, 2)[1]!; globe.flyTo(mid.lat, mid.lng, Math.max(1.6, Math.min(6.5, 13.2 - Math.log2(Math.max(30, tripInfo.km))))); } };
+  const wantTrip = useRef(away); useEffect(() => { if (wantTrip.current && main && tripInfo && globe) { wantTrip.current = false; toggleTrip(); } });  
+  // While a day plays, the Earth turns to where the football is.
+  const middle = useMemo(() => { let x = 0, y = 0; for (const g of groups) { const w = { live: 1, 'half-time': 1, 'in-progress': 1, warming: 0.7 }[g.view.state as 'live'] ?? 0; const a = (g.matches[0]!.venue.lng * Math.PI) / 180; x += w * Math.cos(a); y += w * Math.sin(a); } return x || y ? Math.round((Math.atan2(y, x) * 180) / Math.PI) : null; }, [groups]);
+  useEffect(() => { globe?.setFollow(t.playing && !chosen && !wall ? middle : null); }, [globe, t.playing, chosen, wall, middle]);
+
+  /* ---------- crowd sound ---------- */
+  const crowd = useRef<Crowd | null>(null), groupsNow = useRef(groups); groupsNow.current = groups;
+  useEffect(() => { if (!sound) return; const c = startCrowd(); if (!c) { setSound(false); return; } crowd.current = c; (window as unknown as { __crowd?: Crowd }).__crowd = c; return () => { c.stop(); crowd.current = null; }; }, [sound]);
+  useEffect(() => { if (!sound || !globe) return; const set = () => { const at = globe.map.getCenter(); crowd.current?.level(crowdLevel(groupsNow.current.filter((g) => ['live', 'in-progress', 'half-time'].includes(g.view.state)).map((g) => ({ km: distanceKm(at, g.matches[0]!.venue), intensity: 0.4 + g.view.intensity * 0.6 })), globe.map.getZoom())); }; set(); const i = setInterval(set, 500); return () => clearInterval(i); }, [sound, globe]);
+  const cheering = groups.some((g) => g.view.goalFlash); useEffect(() => { if (cheering) crowd.current?.roar(); }, [cheering]);
 
   /* ---------- time ---------- */
   const setDay = (d: string) => { setChosen(null); setExtra(null); if (d === today) { t.choose(null); return; } const time = new Date(at); const local = clock24(time, tz); t.choose(zonedToUtc(d, local, tz).getTime()); };
   const play = () => { if (t.playing) { t.stop(); return; } setTrip(null); if (replay) { const from = at >= REPLAY_END - 60_000 ? REPLAY_START : at; t.start(from, REPLAY_END, (60 * (REPLAY_END - from)) / (REPLAY_END - REPLAY_START)); return; } const a = zonedToUtc(day, '00:00', tz).getTime(), b = zonedToUtc(addDays(day, 1), '00:00', tz).getTime() - 60_000; t.start(a, b, 60); };
   const goReplay = () => { setMode('replay'); setChosen(null); setExtra(null); setComp(''); setOnlyLive(false); t.choose(Date.parse('2026-09-19T14:20:00Z')); setPanel('none'); };
   const goNow = () => { setMode('real'); setChosen(null); setExtra(null); t.choose(null); };
-  useEffect(() => { const q = new URLSearchParams(); if (replay) q.set('mode', 'replay'); if (t.chosen !== null && !t.playing) q.set('at', new Date(t.chosen).toISOString().slice(0, 16) + 'Z'); if (chosen && !chosen.startsWith('city:')) q.set('ground', chosen); if (!t.playing) history.replaceState(null, '', q.size ? `?${q}` : location.pathname); }, [replay, t.chosen, t.playing, chosen]);
+  useEffect(() => { const q = new URLSearchParams(); if (replay) q.set('mode', 'replay'); if (wall) q.set('wall', '1'); if (t.chosen !== null && !t.playing) q.set('at', new Date(t.chosen).toISOString().slice(0, 16) + 'Z'); if (chosen && !chosen.startsWith('city:')) q.set('ground', chosen); if (!t.playing) history.replaceState(null, '', q.size ? `?${q}` : location.pathname); }, [replay, t.chosen, t.playing, chosen, wall]);
 
   /* ---------- spoken score changes ---------- */
   const before = useRef(new Map<string, string>());
@@ -140,12 +165,12 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, lastDay 
   const warn = !replay && feed.meta && feed.meta.provider !== 'none' && feed.meta.state !== 'ok' ? { 'bad-key': 'The score service refused our key. Fixtures still work.', 'rate-limited': 'The score service asked us to slow down. Scores may be older.', down: 'The score service is not answering. Showing the last known facts.', ok: '', 'no-key': '' }[feed.meta.state] : '';
 
   return (
-    <main className="stage" id="main" data-panel={panel} data-card={ground ? '' : undefined} data-gl={glState}>
+    <main className="stage" id="main" data-wall={wall || undefined} data-panel={panel} data-card={ground ? '' : undefined} data-gl={glState}>
       <div className="globe" ref={box} role="region" aria-label="Globe of stadiums. Every match is also in the match list." />
       <Labels globe={glState === 'ready' ? globe : null} groups={groups} chosen={chosen} onPick={(k) => open(k)} />
       <div className="lead">
         {replay ? <p className="tag">Replay</p> : ahead ? <p className="tag">Looking ahead</p> : null}
-        <h1>{head}</h1>{sub ? <p>{sub}</p> : null}{warn ? <p className="warn" role="status">{warn}</p> : null}
+        <h1>{head}</h1>{sub ? <p>{sub}</p> : null}{clubNext && !isNow ? <p>{clubNext}</p> : null}{warn ? <p className="warn" role="status">{warn}</p> : null}
         {glState === 'none' ? <p className="warn">This browser cannot draw the globe. Everything is in the list.</p> : null}
         <div className="tools">
           <button type="button" aria-expanded={panel === 'list'} onClick={() => setPanel(panel === 'list' ? 'none' : 'list')}>Match list</button>
@@ -161,13 +186,16 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, lastDay 
         <label className="check"><input type="checkbox" checked={arcs} onChange={(e) => setArcs(e.target.checked)} /><span>Show away trips<small>From the away club’s home to the ground</small></span></label>
         <label className="check"><input type="checkbox" checked={even} onChange={(e) => { setEven(e.target.checked); save('floodlit.even', e.target.checked ? '1' : '0'); }} /><span>Even light<small>No night side, easier to read</small></span></label>
         {glState === 'ready' ? <label className="check"><input type="checkbox" checked={turning} onChange={(e) => { setTurning(e.target.checked); globe?.setSpin(e.target.checked); save('floodlit.still', e.target.checked ? '0' : '1'); }} /><span>Turn the Earth slowly</span></label> : null}
+        {glState === 'ready' ? <label className="check"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /><span>Crowd sound<small>Made by your browser. Louder near matches in play</small></span></label> : null}
+        {glState === 'ready' ? <button type="button" className="ghost" onClick={() => { setPanel('none'); open(null); setWall(true); }}>Wall mode<small>Full screen, no controls</small></button> : null}
       </section> : null}
       {glState === 'ready' ? <div className="zoom"><button type="button" aria-label="Zoom in" onClick={() => globe?.zoomBy(1)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg></button><button type="button" aria-label="Zoom out" onClick={() => globe?.zoomBy(-1)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /></svg></button></div> : null}
       {panel === 'list' ? <section className="panel listing" aria-label="Match list"><header><h2>{replay ? 'Recorded matches' : longDate(day)}</h2><button type="button" className="icon" onClick={() => setPanel('none')} aria-label="Close the list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button></header>
         {shown.length ? <MatchList matches={shown} at={minuteAt} tz={tz} ahead={ahead} onPick={(m) => open(groupKey(m), true)} /> : <p className="note">{onlyLive ? 'Nothing is being played right now.' : feed.loaded ? 'No matches in our leagues on this day.' : 'Loading…'}</p>}</section> : null}
-      {ground ? <MatchCard ground={ground} matches={group?.matches ?? []} next={next} at={minuteAt} now={real} tz={tz} ahead={ahead} meta={feed.meta} replay={replay} colours={Object.fromEntries(Object.entries(clubs).flatMap(([k, c]) => (c.c ? [[k, c.c]] : [])))} trip={tripInfo && main && tripInfo.km > 5 ? { km: tripInfo.km, from: tripInfo.from, shown: trip === main.id } : null} onTrip={() => { if (!main || !tripInfo) return; const on = trip !== main.id; setTrip(on ? main.id : null); if (on && globe) { const mid = greatCircle(tripInfo.a, tripInfo.b, 2)[1]!; globe.flyTo(mid.lat, mid.lng, Math.max(1.6, Math.min(6.5, 13.2 - Math.log2(Math.max(30, tripInfo.km))))); } }} onClose={() => open(null)} /> : null}
+      {ground ? <MatchCard ground={ground} matches={group?.matches ?? []} next={next} at={minuteAt} now={real} tz={tz} ahead={ahead} meta={feed.meta} replay={replay} colours={Object.fromEntries(Object.entries(clubs).flatMap(([k, c]) => (c.c ? [[k, c.c]] : [])))} trip={tripInfo && main && tripInfo.km > 5 ? { km: tripInfo.km, from: tripInfo.from, shown: trip === main.id } : null} onTrip={toggleTrip} onClose={() => open(null)} /> : null}
       <div className="bottom"><DayBar day={replay ? '2026-09-19' : day} today={today} counts={counts} at={at} tz={tz} {...(replay ? { span: [REPLAY_START, REPLAY_END] as [number, number] } : {})} isNow={isNow} playing={t.playing} replay={replay} lastDay={lastDay} onDay={setDay} onTime={(x) => t.choose(x)} onNow={goNow} onPlay={play} />
       <p className="credit"><span>Earth: NASA.</span> <span>Map: <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></p></div>
+      {wall && globe && glState === 'ready' ? <Wall globe={globe} groups={groups} at={minuteAt} tz={tz} replay={replay} next={soon} onLeave={() => setWall(false)} /> : null}
       <p className="sr" aria-live="polite">{say}</p>
     </main>);
 }

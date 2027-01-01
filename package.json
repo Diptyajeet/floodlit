@@ -29,7 +29,8 @@
     "sharp": "^0.35.6",
     "tsx": "^4.23.18",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wawoff2": "^2.0.1"
   },
   "scripts": {
     "dev": "next dev -p 3417",

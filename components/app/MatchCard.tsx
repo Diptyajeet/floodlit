@@ -5,6 +5,7 @@ import { matchViewAt } from '@/lib/display';
 import { ago, clock, dayKey, shortDate } from '@/lib/football/time';
 import type { Match } from '@/lib/football/types';
 import type { FeedMeta } from '@/lib/providers/types';
+import { Share } from '@/components/ui/Share';
 import { StateMark } from './MatchRow';
 
 export interface Ground { id: string | null; name: string; city: string; lat: number; lng: number; tz?: string; capacity?: number }
@@ -50,7 +51,7 @@ export function MatchCard({ ground, matches, next, at, now, tz, ahead, meta, rep
       {v?.basis === 'city' ? <p className="note">Venue not confirmed. The match is placed at the city.</p> : null}
       {ground.tz ? <p className="sky">{skyLine(new Date(at), { ...ground, tz: ground.tz })}</p> : null}
       {trip ? <button type="button" className="trip" aria-pressed={trip.shown} onClick={onTrip}><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M3 13C12 1 28 1 37 13" /><circle cx="3" cy="13" r="2" /><circle cx="37" cy="13" r="2" /></svg><span>Away trip from {trip.from}: {Math.round(trip.km).toLocaleString('en-GB')} km</span></button> : null}
-      {ground.id ? <a className="button" href={`/stadium/${ground.id}`}>Open the stadium page</a> : null}
+      {ground.id || (matches[0] && !replay) ? <div className="actions">{ground.id ? <a className="button" href={`/stadium/${ground.id}`}>Open the stadium page</a> : null}{matches[0] && !replay ? <Share card={`/api/card/match/${encodeURIComponent(matches[0].id)}?day=${matches[0].date}`} link={`/?${new URLSearchParams({ at: `${(matches[0].kickoff ?? `${matches[0].date}T12:00`).slice(0, 16)}Z`, ...(ground.id ? { ground: ground.id } : {}) })}`} title={`${matches[0].home.name} against ${matches[0].away.name}`} /> : null}</div> : null}
       {matches[0] ? <p className="source">{sourceLine(matches[0], meta, now, replay)}</p> : null}
     </div>);
 }

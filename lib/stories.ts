@@ -7,7 +7,7 @@ const keys = z.string().regex(/^[a-z][a-z0-9]*( [a-z][a-z0-9]*)*$/);
 const text = z.string().min(3), claim = z.tuple([text, keys]);
 export const storySchema = z.strictObject({
   line: claim, opened: claim, capacity: z.tuple([z.number().int().positive(), text, keys]), surface: claim.optional(), names: z.array(claim).optional(), home: claim,
-  story: z.array(claim).min(2), nights: z.array(z.tuple([z.string().regex(/^\d{4}(-\d\d){0,2}$/), text, text, keys])).min(3).max(6), records: z.array(z.tuple([text, text, text, keys])).min(1),
+  story: z.array(claim).min(2), nights: z.array(z.tuple([z.string().regex(/^\d{4}(-\d\d){0,2}$/), text, text, keys])).min(3).max(6), records: z.array(z.tuple([text, z.string().min(1), text, keys])).min(1),
   fans: z.array(claim).optional(), hard: z.array(claim).optional(), future: z.array(claim).optional(), visit: z.url({ protocol: /^https$/ }).optional(),
   shape: z.strictObject({ tiers: z.number().int().min(1).max(4), roof: z.enum(['full', 'sides', 'main', 'none', 'closing']), form: z.enum(['bowl', 'box', 'oval', 'horseshoe']), track: z.boolean(), s: keys }),
   sources: z.record(z.string(), z.string()),

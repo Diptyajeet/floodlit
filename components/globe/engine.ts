@@ -7,6 +7,10 @@ export interface Light { id: string; lat: number; lng: number; state: LightState
 export interface ScreenPoint { x: number; y: number; visible: boolean }
 export interface GlobeOptions {
   container: HTMLElement; center: [number, number]; zoom: number; reducedMotion: boolean;
+  /** A small globe inside a page: no space kept free for panels, and the wheel scrolls the page. */
+  plain?: boolean;
+  /** Leave out the names of towns. */
+  nameless?: boolean;
   onPick(id: string | null): void; onHover(id: string | null): void; onMove(zoom: number, center: { lat: number; lng: number }): void; onReady(): void; onStill(): void; onLost(): void;
 }
 
@@ -59,16 +63,17 @@ export class Globe {
   private sun: [number, number, number] = [1, 0, 0]; private when = new Date();
   private even = false; private evenNow = 0; private motion: boolean; private spin = false; private tilesSeen = false;
   private lit: Light[] = []; private dark: Light[] = []; private dirty = true; private last = 0; private slow = 0; private ready = false; private gone = false;
-  private start = performance.now(); private card = false;
+  private start = performance.now(); private card = false; private follow: number | null = null;
 
   constructor(private readonly o: GlobeOptions) {
     this.motion = !o.reducedMotion;
     this.map = new GlMap({ container: o.container, style, center: o.center, zoom: o.zoom, minZoom: 0.6, maxZoom: 16, maxPitch: 0, dragRotate: false, pitchWithRotate: false, attributionControl: false, fadeDuration: 0, pixelRatio: Math.min(window.devicePixelRatio || 1, 2), canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' } });
+    if (o.plain) this.map.scrollZoom.disable();
     this.map.touchZoomRotate.disableRotation(); this.map.keyboard.disableRotation();
     this.pad();
     this.map.on('error', () => { /* A missing tile is not fatal: the Earth picture stays in place. */ });
     this.map.on('sourcedata', (e) => { if (e.sourceId === 'map' && e.tile) this.tilesSeen = true; });
-    this.map.on('load', () => { this.map.addLayer(this.earthLayer(), 'towns'); this.map.addLayer(this.lightLayer()); });
+    this.map.on('load', () => { this.map.addLayer(this.earthLayer(), 'towns'); this.map.addLayer(this.lightLayer()); if (o.nameless) this.map.removeLayer('towns'); });
     this.map.on('move', () => this.o.onMove(this.map.getZoom(), this.map.getCenter()));
     this.map.on('click', (e) => this.o.onPick(this.at(e.point.x, e.point.y)));
     this.map.on('mousemove', (e) => { const id = this.at(e.point.x, e.point.y); this.map.getCanvas().style.cursor = id ? 'pointer' : ''; this.o.onHover(id); });
@@ -84,9 +89,11 @@ export class Globe {
   setDark(l: Light[]) { this.dark = l; this.dirty = true; this.map.triggerRepaint(); }
   setTime(d: Date) { this.when = d; const s = subsolarPoint(d); this.sun = [Math.cos(s.lat * RAD) * Math.cos(s.lng * RAD), Math.cos(s.lat * RAD) * Math.sin(s.lng * RAD), Math.sin(s.lat * RAD)]; this.dirty = true; this.map.triggerRepaint(); }
   setEven(v: boolean) { this.even = v; this.dirty = true; this.map.triggerRepaint(); }
+  /** While a day is played, turn gently towards the longitude where the football is. */
+  setFollow(lng: number | null) { this.follow = this.motion ? lng : null; this.map.triggerRepaint(); }
   setSpin(v: boolean) { this.spin = v && this.motion; this.last = 0; this.map.triggerRepaint(); }
   /** Keep the middle of the globe clear of the day bar. */
-  pad(card = this.card) { this.card = card; const w = this.o.container.clientWidth, h = this.o.container.clientHeight; this.map.setPadding(w > 800 ? { top: 0, bottom: h > 560 ? 120 : 70, left: 0, right: card ? 300 : 0 } : card ? { top: 110, bottom: h * 0.5, left: 0, right: 0 } : { top: 170, bottom: 110, left: 0, right: 0 }); }
+  pad(card = this.card) { this.card = card; if (this.o.plain) return; const w = this.o.container.clientWidth, h = this.o.container.clientHeight; this.map.setPadding(w > 800 ? { top: 0, bottom: h > 560 ? 120 : 70, left: 0, right: card ? 300 : 0 } : card ? { top: 110, bottom: h * 0.5, left: 0, right: 0 } : { top: 170, bottom: 110, left: 0, right: 0 }); }
   zoomBy(d: number) { if (this.spin) this.o.onStill(); this.spin = false; if (this.motion) this.map.easeTo({ zoom: this.map.getZoom() + d, duration: 260 }); else this.map.jumpTo({ zoom: this.map.getZoom() + d }); }
   get spinning() { return this.spin; }
   flyTo(lat: number, lng: number, zoom?: number, offset: [number, number] = [0, 0]) {
@@ -123,10 +130,11 @@ export class Globe {
   private tick() {
     if (this.gone) return; const t = performance.now(), dt = this.last ? t - this.last : 16; this.last = t;
     if (this.spin && dt < 200) { const c = this.map.getCenter(); this.map.jumpTo({ center: [c.lng - dt * 0.0008, c.lat] }); }
+    else if (this.follow !== null && dt < 200) { const c = this.map.getCenter(), gap = ((((this.follow - c.lng) % 360) + 540) % 360) - 180; if (Math.abs(gap) > 0.5) this.map.jumpTo({ center: [c.lng + gap * Math.min(1, dt * 0.0011), c.lat] }); }
     // Lower the resolution when frames keep dropping.
     if (this.ready && dt > 42 && dt < 400) this.slow++; else if (dt < 24) this.slow = Math.max(0, this.slow - 1);
     if (this.slow > 90 && this.map.getPixelRatio() > 1) { this.map.setPixelRatio(1); this.slow = -400; }
-    const moving = this.spin || (this.motion && this.lit.some((l) => l.state === 'live' || l.goal)) || Math.abs(this.evenNow - Number(this.even)) > 0.01;
+    const moving = this.spin || this.follow !== null || (this.motion && this.lit.some((l) => l.state === 'live' || l.goal)) || Math.abs(this.evenNow - Number(this.even)) > 0.01;
     if (moving && !document.hidden) this.map.triggerRepaint();
   }
 

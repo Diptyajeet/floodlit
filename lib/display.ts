@@ -37,3 +37,4 @@ export function headline(groups: readonly Group[], count: number, o: { today: bo
   if (!count) return o.today ? 'No matches in our leagues today' : `No matches on ${o.dayLabel}`;
   return o.today ? `${plural(count, 'match', 'matches')} today` : `${plural(count, 'match', 'matches')} on ${o.dayLabel}`;
 }
+export const stateWord: Record<StadiumView['state'], string> = { dark: 'Dark', today: 'Later', warming: 'Soon', live: 'Live', 'in-progress': 'Under way', 'half-time': 'Half-time', finished: 'Ended', 'no-result': 'No result yet', postponed: 'Off', 'time-tbc': 'Time open' };
