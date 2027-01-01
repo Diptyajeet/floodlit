@@ -1,64 +1,161 @@
 # Floodlit
 
-A living globe of world football. Stadiums light up where football is being played, under the real day and night of the Earth. Click a ground that is lit to see who is playing. Click a dark one and read its story.
+**A living globe of world football.** Stadiums light up where football is being played, under the real day and night of the Earth. Open a lit ground to see who is playing, or a dark one to read its story.
 
-![The globe during a recorded Saturday](docs/globe.webp)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![React 19](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-WebGL-396cb2)
+![Tested with Vitest and Playwright](https://img.shields.io/badge/Tested_with-Vitest_%2B_Playwright-2ea44f)
 
-| Stadium page | Step inside | Phone |
-|---|---|---|
-| ![La Bombonera](docs/stadium.webp) | ![Inside Camp Nou](docs/inside.webp) | ![Phone](docs/phone.webp) |
+![The globe during the replay of Saturday 19 September 2026, with 26 matches in play](docs/globe.webp)
 
-## What is in it
+[Features](#features) · [Getting started](#getting-started) · [Configuration](#configuration) · [Architecture](#architecture) · [Testing](#testing) · [Limitations](#known-limitations) · [Credits](#data-and-credits)
 
-- **Globe**: 7,540 stadiums in 211 countries and territories, real sunlight, and fixtures for 17 leagues.
-- **Match card, match list, search, filters, day bar**: every one also works without a globe.
-- **Replay**: a real recorded Saturday, 19 September 2026. Always labelled as a replay.
-- **40 stadium stories**, with a source beside every fact.
-- **Atlas**: 23 men's World Cups, 24 derbies, 15 extreme grounds.
-- **My club** with a calendar file, away trips, a log of visited grounds, a daily guessing game, a 3D view, share cards, crowd sound and a wall mode.
+## Features
 
-## Run it
+**Explore the globe**
+- 7,540 stadiums in 211 countries and territories, with sunlight worked out from the real position of the sun
+- Fixtures for 17 leagues, including the Premier League, La Liga, the Brasileirão and the Indian Super League
+- Search, filters, match cards and a day bar for moving through time
+- Replay of a real recorded Saturday, always labelled as a replay
+- A full match list, so everything can be used without the globe
 
-You need Node 22.12 or newer.
+**Read about the grounds**
+- 40 stadium stories, with a source beside each fact
+- An atlas of 23 men's World Cups, 24 derbies and 15 extreme grounds
+- A 3D view from inside the stadium
 
-```
+**Make it yours**
+- Follow a club, download its fixtures as a calendar file and see its away trips
+- Keep a log of the grounds you have visited
+- Play a daily game: guess the ground
+- Share cards, crowd sound and a wall mode for big screens
+
+| Stadium page | Step inside | On a phone |
+|:---:|:---:|:---:|
+| ![Stadium page for La Bombonera](docs/stadium.webp) | ![3D view from inside Camp Nou](docs/inside.webp) | ![Floodlit on a phone](docs/phone.webp) |
+
+## Getting started
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
+```bash
+git clone https://github.com/Diptyajeet/floodlit.git
+cd floodlit
 npm install
 npm run dev
 ```
 
-Open http://localhost:3417. It works without any key. To switch on live scores, copy `.env.example` to `.env.local` and type a free key from [football-data.org](https://www.football-data.org/client/register) into it.
+Open <http://localhost:3417>. No API key is needed: fixtures, stories and the replay all work without one.
 
-| Command | What it does |
-|---|---|
-| `npm run build`, then `npm start` | The production version, on port 3417 |
-| `npm run check` | Types, lint, fixtures, build, unit tests and browser tests. Needs `npx playwright install` once. |
-| `npm run fixtures:check` | Looks for mistakes in the fixture files |
-| `npm run stories:check` | Compares each number, date and name with the saved source texts. Needs `data/raw`, which the scripts in `pipeline/` download. |
+## Configuration
 
-If the shared Playwright Firefox does not start, install one inside the project: set `PLAYWRIGHT_BROWSERS_PATH` to `logs/browsers`, run `npx playwright install firefox`, then unset it. Or point `FLOODLIT_FIREFOX` at another copy.
+Live scores are optional. To turn them on, copy `.env.example` to `.env.local`, add a free key from [football-data.org](https://www.football-data.org/client/register) and restart.
 
-## How it fits together
+| Variable | Required | Purpose |
+|---|---|---|
+| `FOOTBALL_DATA_KEY` | No | Turns on scores from football-data.org. Used only on the server. |
+| `FOOTBALL_DATA_PLAN` | No | Set to `livescores` if the key has that paid plan. |
+| `NEXT_PUBLIC_SITE_URL` | When deployed | The public address, used by the sitemap and share images. |
+
+`.env.local` is ignored by Git. [DEPLOY.md](DEPLOY.md) explains how to put the site online with Vercel.
+
+## Architecture
 
 ```mermaid
 flowchart LR
-  OF[openfootball and ISL files] --> P
-  FD[football-data.org, with a key] --> B[Call budget] --> P
-  RE[Recorded Saturday] --> C
-  P[Provider service, cached] --> API[/api/fixtures and /api/live/]
-  API --> C[Browser]
-  C --> S[stadiumState: one pure function]
-  S --> G[Globe]
-  S --> L[List and card]
-  PL[pipeline/] --> D[(Stadiums, stories, atlas)] --> C
+  subgraph Sources
+    OF["Fixture files<br/>openfootball, ISL"]
+    FD["football-data.org<br/>optional key"]
+  end
+  subgraph Server
+    B["Call budget"] --> P["Provider service<br/>shared cache"]
+    P --> API["/api/fixtures<br/>/api/live"]
+  end
+  subgraph Browser
+    S["stadiumState<br/>one pure function"] --> G["Globe"]
+    S --> L["Match list and card"]
+  end
+  OF --> P
+  FD --> B
+  API --> S
+  RE["Recorded Saturday"] --> S
 ```
 
-- `lib/football/stadiumState.ts` decides what a ground looks like. The globe, the list and the card all use it, so they cannot disagree.
-- `lib/providers/` holds the sources. The key stays on the server.
-- `components/globe/` draws the Earth with MapLibre and its own shaders. `lib/astro/sun.ts` works out the sunlight.
-- `pipeline/` builds the data files. `data/SOURCES.md` lists each source and its terms.
+**Design decisions**
 
-**One rule runs through it all:** a fixture turns the lights on, but only real score data shows a score. The clock alone never makes a match "live" or "finished".
+- **No guessed scores.** A fixture can turn the lights on, but only real score data can show a score. The clock alone never marks a match as live or finished.
+- **One source of truth.** A single pure function, `stadiumState`, decides what every ground looks like, so the globe, list and card cannot disagree.
+- **Careful with the data provider.** Visitors share cached answers, each server uses at most half of the provider's call limit, and the last good answer is kept if the provider fails.
+- **Checked content.** Stories and atlas entries were compared by a script with the saved text of the sources they name.
 
-## Credits
+**Project structure**
 
-Made by Diptyajeet. Non-commercial, and not linked to any club, league or federation. Data and pictures: openfootball, football-data.org, Wikidata, Wikipedia (CC BY-SA 4.0), GeoNames (CC BY 4.0), Natural Earth, NASA Earth Observatory, OpenFreeMap, OpenMapTiles and OpenStreetMap contributors (ODbL). Typefaces: Barlow Condensed and Inter (SIL Open Font License). Details are on the About page and in `data/SOURCES.md`.
+| Path | Contents |
+|---|---|
+| `app/` | Pages and API routes (Next.js App Router) |
+| `components/` | Globe and shaders, match interface, stadium pages |
+| `lib/football/` | Match states, time and venue rules |
+| `lib/providers/` | Data sources, cache and call budget |
+| `lib/astro/` | Position of the sun |
+| `data/` | Stadiums, clubs, fixtures and stories, with [their sources](data/SOURCES.md) |
+| `pipeline/` | Scripts that build and check the data |
+| `tests/` | Unit and browser tests |
+
+## Testing
+
+```bash
+npx playwright install   # once, for the browser tests
+npm run check
+```
+
+`npm run check` runs every check below except `stories:check`.
+
+| Command | What it does |
+|---|---|
+| `npx tsc --noEmit` | Type checks |
+| `npm run lint` | ESLint |
+| `npm run build` | Production build. `npm start` then serves it on port 3417. |
+| `npm test` | Unit tests, which also search the build for leaked keys. Build first. |
+| `npm run test:e2e` | Browser tests in Chromium, Firefox, WebKit and at phone size. Build first. |
+| `npm run fixtures:check` | Looks for mistakes in the fixture files |
+| `npm run stories:check` | Compares stories with their saved sources. Needs `data/raw`, which the pipeline scripts download. |
+
+If Playwright's shared Firefox does not start, install a copy inside the project: set `PLAYWRIGHT_BROWSERS_PATH` to `logs/browsers`, run `npx playwright install firefox`, then unset it. You can also point `FLOODLIT_FIREFOX` at another copy.
+
+Measured on one development computer on 1 January 2027, with one Lighthouse run per page on the phone setting:
+
+| Measure | Result |
+|---|---|
+| Globe with 300 lit stadiums | 16.7 ms median frame, about 60 frames a second |
+| Lighthouse performance | 97–100 on text pages, 76–82 on pages with a globe |
+| Lighthouse accessibility | 100 on all 8 pages measured |
+
+## Known limitations
+
+- The football-data.org connection has been tested with made-up answers, not yet with a real key.
+- Without a key, recorded results stop around 20 September 2026. Later matches say "Result not available yet".
+- Most fixtures in the second phase of the Indian Super League rest on one published list.
+- Women's competitions are not covered, because no suitable free fixture source was found.
+
+[BLOCKED.md](BLOCKED.md) has the full list, and [DECISIONS.md](DECISIONS.md) records why things were built this way.
+
+## Data and credits
+
+Floodlit is non-commercial and is not linked to any club, league or federation.
+
+- **Football:** [openfootball](https://github.com/openfootball), [football-data.org](https://www.football-data.org)
+- **Places and facts:** [Wikidata](https://www.wikidata.org), [Wikipedia](https://www.wikipedia.org) (CC BY-SA 4.0), [GeoNames](https://www.geonames.org) (CC BY 4.0), [Natural Earth](https://www.naturalearthdata.com)
+- **Maps and images:** NASA Earth Observatory, [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://openmaptiles.org), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
+- **Typefaces:** Barlow Condensed and Inter (SIL Open Font License)
+
+Sources and terms are listed in full in [data/SOURCES.md](data/SOURCES.md).
+
+## Licence
+
+No licence has been chosen for the code yet, so all rights are reserved. Third-party data and typefaces keep their own licences.
+
+## Author
+
+Made by [Diptyajeet](https://github.com/Diptyajeet).

@@ -1,20 +1,15 @@
 # Putting Floodlit online
 
-Nothing has been published. These are the steps for when you want to.
+The code is on GitHub. The site is not online. These are the steps for when you want it to be.
 
 **Before you start**
 - OpenFreeMap, which draws the close-up map, says that whoever builds it into a site must be 18 or older. Check that this fits you, or ask an adult to be the operator.
 - Vercel's free plan is for non-commercial sites. Floodlit is one, as long as it has no ads or sales.
 - football-data.org's terms page could not be opened on 1 January 2027. Read their current terms before showing their data to the public.
 
-**1. Put the code on GitHub**
-1. Create an empty repository at https://github.com/new, without a README.
-2. In this folder, run these, with your own address in the first one:
-   ```
-   git remote add origin https://github.com/YOUR-NAME/floodlit.git
-   git push -u origin build/floodlit
-   ```
-3. On GitHub, make `build/floodlit` the default branch, or merge it into `main`.
+**1. The code on GitHub**
+
+Done: https://github.com/Diptyajeet/floodlit, branch `main`. Send later changes with `git push`.
 
 **2. Deploy on Vercel**
 1. Open https://vercel.com/new and import the repository. Vercel finds Next.js by itself; change no build setting.
