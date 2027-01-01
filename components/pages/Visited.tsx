@@ -20,6 +20,7 @@ export function VisitedLog() {
 }
 /** The button on a stadium page. */
 export function BeenHere({ id, n, c, k, at }: { id: string; n: string; c: string; k: string; at: [number, number] }) {
-  const [v, setV, ready] = useStored<Visited>(VISITED_KEY, {}), on = !!v[id]; if (!ready) return null;
-  return <button type="button" className="ghost" aria-pressed={on} onClick={() => { const x = { ...v }; if (on) delete x[id]; else x[id] = { n, c, k, at, d: new Date().toISOString().slice(0, 10) }; setV(x); }}>{on ? 'Visited' : 'I have been here'}</button>;
+  const [v, setV, ready] = useStored<Visited>(VISITED_KEY, {}), on = !!v[id];
+  // Drawn from the start, so that it never pushes another button away from under a finger.
+  return <button type="button" className="ghost" disabled={!ready} aria-pressed={on} onClick={() => { const x = { ...v }; if (on) delete x[id]; else x[id] = { n, c, k, at, d: new Date().toISOString().slice(0, 10) }; setV(x); }}>{on ? 'Visited' : 'I have been here'}</button>;
 }
