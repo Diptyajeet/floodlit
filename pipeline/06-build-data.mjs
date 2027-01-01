@@ -132,3 +132,5 @@ const n = (t) => recs.filter((r) => r.tier === t).length;
 console.log('stadiums', recs.length, 'A', n('A'), 'B', n('B'), 'C', n('C'), 'dropped', JSON.stringify(drop)); console.log('clubs', clubs.size, 'fixtures', fixtures.length, 'lookup', Object.keys(lookup).length, 'cells', Object.keys(cells).length);
 console.log([...clubs.values()].map((c) => `${c.name}@${c.stadiumId}`).join('; '));
 console.log(recs.filter((r) => r.tier === 'A').map((r) => `${r.id}|${r.name}|${r.city}|${r.country}|${r.capacity}@${r.capacityDate ?? '?'}|${r.opened}|${r.clubs}`).join('\n'));
+const spot = new Map(recs.map((r) => [r.id, r]));
+fs.writeFileSync('public/data/clubs.json', JSON.stringify(Object.fromEntries([...clubs.values()].map((c) => { const g = c.stadiumId ? spot.get(c.stadiumId) : { ...c.city, id: null, city: c.city.name }; return [c.id, { n: c.name, l: c.league, g: g.id, at: [g.lat, g.lng], city: g.city ?? g.country, ...(c.colours ? { c: c.colours } : {}) }]; }))));

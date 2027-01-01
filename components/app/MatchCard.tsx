@@ -1,0 +1,56 @@
+'use client';
+import { useEffect, useRef } from 'react';
+import { skyLine } from '@/lib/astro/sun';
+import { matchViewAt } from '@/lib/display';
+import { ago, clock, dayKey, shortDate } from '@/lib/football/time';
+import type { Match } from '@/lib/football/types';
+import type { FeedMeta } from '@/lib/providers/types';
+import { StateMark } from './MatchRow';
+
+export interface Ground { id: string | null; name: string; city: string; lat: number; lng: number; tz?: string; capacity?: number }
+const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`;
+
+export function sourceLine(m: Match, meta: FeedMeta | null, now: number, replay: boolean): string {
+  if (replay) return `Replay of a recorded match from 19 September 2026.${m.score || !m.hasLiveData || ['scheduled', 'finished'].includes(m.status) ? '' : ' Goal times were not recorded for this one, so the score comes at full time.'}`;
+  if (m.source === 'football-data') return `Scores from football-data.org. ${meta?.delayed ? 'Scores on the free plan are delayed.' : ''} Updated ${ago(m.updatedAt, now)}.`.replace('  ', ' ');
+  const checked = m.updatedAt.slice(0, 10), old = (now - Date.parse(checked)) / 86_400_000 > 14;
+  return `Fixture list checked on ${shortDate(checked)}.${old ? ' That is over 14 days ago, so dates may have moved.' : ''}`;
+}
+
+export function Fixture({ m, at, tz, ahead, colours }: { m: Match; at: number; tz: string; ahead: boolean; colours: Record<string, string[]> }) {
+  const v = matchViewAt(m, new Date(at), tz, ahead);
+  const side = (t: Match['home'], where: string, n?: number) => (
+    <div className="side"><span className="bars" aria-hidden="true">{(colours[t.id] ?? []).slice(0, 2).map((c) => <i key={c} style={{ background: c }} />)}</span>
+      <span className="team">{t.name}<small>{where}{t.position ? ` · ${ordinal(t.position)} in the table` : ''}</small></span>
+      {n !== undefined ? <span className="digits">{n}</span> : null}</div>);
+  return (
+    <article className="fixture" data-state={v.state}>
+      <p className="status"><StateMark state={v.state} /><strong>{v.label}</strong>{m.rivalry ? <em>{m.rivalry}</em> : null}</p>
+      <div className="sides" data-goal={v.goalFlash || undefined}>{side(m.home, m.venue.neutral ? 'Neutral ground' : 'Home', v.score ? v.sides?.home : undefined)}{side(m.away, m.venue.neutral ? 'Neutral ground' : 'Away', v.score ? v.sides?.away : undefined)}</div>
+      {m.penalties && v.score ? <p className="note">{m.penalties.home}–{m.penalties.away} on penalties</p> : null}
+      <dl className="facts">
+        <div><dt>Kick-off</dt><dd>{m.kickoff ? <>{clock(m.kickoff, tz)} your time<br /><span>{clock(m.kickoff, m.venue.tz)} at the ground{dayKey(m.kickoff, tz) !== dayKey(m.kickoff, m.venue.tz) ? `, ${shortDate(dayKey(m.kickoff, m.venue.tz))}` : ''}</span></> : <>Time to be confirmed<br /><span>{shortDate(m.date)}. The date may still move.</span></>}</dd></div>
+        <div><dt>Competition</dt><dd>{m.competition.name}<br /><span>{m.round ?? m.competition.country}</span></dd></div>
+      </dl>
+    </article>);
+}
+
+export function MatchCard({ ground, matches, next, at, now, tz, ahead, meta, replay, colours, trip, onClose, onTrip }: {
+  ground: Ground; matches: Match[]; next: Match | null; at: number; now: number; tz: string; ahead: boolean; meta: FeedMeta | null; replay: boolean; colours: Record<string, string[]>;
+  trip: { km: number; from: string; shown: boolean } | null; onClose(): void; onTrip(): void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.focus({ preventScroll: true }); }, [ground.id, ground.name]);
+  const v = matches[0]?.venue;
+  return (
+    <div className="card" role="dialog" aria-modal="false" aria-labelledby="card-title" tabIndex={-1} ref={ref} onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
+      <header><div><h2 id="card-title">{ground.name}</h2><p>{ground.city}{ground.capacity ? ` · holds ${ground.capacity.toLocaleString('en-GB')}` : ''}</p></div><button type="button" className="icon" onClick={onClose} aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button></header>
+      {matches.length ? matches.map((m) => <Fixture key={m.id} m={m} at={at} tz={tz} ahead={ahead} colours={colours} />) : <p className="status"><StateMark state="dark" /><strong>No match on this day</strong></p>}
+      {!matches.length && next ? <p className="note">Next here in our fixture lists: {next.home.name} against {next.away.name}, {shortDate(next.kickoff ? dayKey(next.kickoff, tz) : next.date)}{next.kickoff ? ` at ${clock(next.kickoff, tz)}` : ', time to be confirmed'}.</p> : null}
+      {v?.basis === 'city' ? <p className="note">Venue not confirmed. The match is placed at the city.</p> : null}
+      {ground.tz ? <p className="sky">{skyLine(new Date(at), { ...ground, tz: ground.tz })}</p> : null}
+      {trip ? <button type="button" className="trip" aria-pressed={trip.shown} onClick={onTrip}><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M3 13C12 1 28 1 37 13" /><circle cx="3" cy="13" r="2" /><circle cx="37" cy="13" r="2" /></svg><span>Away trip from {trip.from}: {Math.round(trip.km).toLocaleString('en-GB')} km</span></button> : null}
+      {ground.id ? <a className="button" href={`/stadium/${ground.id}`}>Open the stadium page</a> : null}
+      {matches[0] ? <p className="source">{sourceLine(matches[0], meta, now, replay)}</p> : null}
+    </div>);
+}

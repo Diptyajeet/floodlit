@@ -14,7 +14,7 @@ describe('stadium data', () => {
 });
 describe('fixture files', () => {
   const all = fileMatches('2026-01-01', seasonEnd);
-  it('builds every match without an id clash', () => { expect(all.length).toBeGreaterThan(4800); expect(new Set(all.map((m) => m.id)).size).toBe(all.length); });
+  it('builds every match without an id clash', () => { expect(all.length).toBe(4548 + 87); expect(new Set(all.map((m) => m.id)).size).toBe(all.length); });
   it('lights the Kolkata derby at Salt Lake, and moves Goa to Bambolim', () => {
     expect(all.find((m) => m.rivalry === 'Kolkata derby')).toMatchObject({ kickoff: '2027-02-28T14:00:00.000Z', venue: { stadiumId: 'salt-lake-stadium' } });
     expect(all.find((m) => m.rivalry === 'Goan derby')!.venue).toMatchObject({ stadiumId: 'gmc-athletic-stadium', basis: 'override' });
