@@ -1,4 +1,4 @@
-const UA = { 'User-Agent': 'floodlit-build/0.1 (non-commercial open data project)' };
+const UA = { 'User-Agent': 'open-data-build/0.1 (non-commercial)' };
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** One polite request at a time, waiting as long as the server asks. */
 export async function api(host, p) {

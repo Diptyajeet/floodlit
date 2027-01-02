@@ -19,3 +19,8 @@
 - **Stadium models are built by rules from facts already in the project.** No ground gets details that we have no source for.
 - **On phones and with data saving on, the 3D model waits for a button**, so that the page stays light.
 - **Flying down shows the map's own building shapes.** The large building at the ground's position is coloured gold and raised by 9 m so that it stands out.
+- **Badges instead of crests.** Club crests are trademarks, and the brief rules them out. Each club gets a plain shield in its colours with its initials.
+- **Flags come from flag-icons**, copied in, not added as a package. Chinese Taipei has none, because the set holds a different flag from the one its team plays under.
+- **"National team" on a ground:** the 13 grounds whose sourced story says so are called its home. For ordinary grounds Wikidata is the only source, and its list mixes past, women's and youth teams, so the page says "used by".
+- **The refresh commits under the name of the newest commit**, so that the owner stays the only author. A league that fails a check keeps its data, and the run is marked as failed so that GitHub tells the owner.
+- **New seasons are not automatic.** New clubs need a checked ground, so the file names in `pipeline/leagues.mjs` are changed by hand.

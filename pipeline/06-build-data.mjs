@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import tzlookup from 'tz-lookup';
 import { LEAGUES } from './leagues.mjs';
-import { parseFootballTxt } from './football-txt.mjs';
+import { leagueRows } from './rows.mjs';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const qid = (v) => v.value.split('/').pop();
 const point = (v) => { const m = /Point\((-?[\d.]+) (-?[\d.]+)\)/.exec(v?.value ?? ''); return m ? [Number(m[1]), Number(m[2])] : null; };
@@ -86,6 +86,7 @@ for (const s of list) {
 
 /* ---------- clubs and fixtures ---------- */
 const hex = {}; for (const r of read('data/raw/wikidata/colours.json').results.bindings) (hex[qid(r.club)] ??= new Set()).add('#' + r.hex.value.toLowerCase());
+const MORE = read('pipeline/club-colours.json'); // made by step 16
 const shortName = (t) => t.replace(/\s*\([^)]*\)$/, '').replace(/^(A\.?F\.?C\.?|F\.?C\.?|S\.?C\.?|C\.?D\.?|C\.?F\.?|C\.?S\.?|G\.?D\.?|S\.?S\.?C\.?|S\.?S\.?|U\.?S\.?|A\.?C\.?F\.?|CA|RC|RCD|K\.?R\.?C\.?|K\.?V\.?C?\.?|R\.?S\.?C\.?|S\.?V\.?|S\.?K\.?|BSC|KAA|G\.?S\.?|A\.?E\.?|F\.?K\.?|E\.?C\.?|C\.?R\.?|S\.?E\.?) (?=\S{4,})/, '').replace(/ (A\.?F\.?C\.?|F\.?C\.?|S\.?C\.?|C\.?F\.?|S\.?K\.?|F\.?K\.?|J\.?K\.?|K\.?V\.?|K\.?S\.?V\.?|S\.?C\.?P\.?|V\.?V\.?|F\.?R\.?|S\.?A\.?D\.?|E\.?C\.?|A\.?C\.?|N\.?F\.?C\.?|FBPA|SFK|S\.F\.K\.|1909|1913|1907)$/, '').trim();
 const KEEP = { Q15789: 'Bayern Munich', Q631: 'Inter Milan', Q1543: 'AC Milan', Q2739: 'Roma', Q7156: 'Barcelona', Q131499: 'Benfica', Q128446: 'Porto', Q75729: 'Sporting CP', Q8682: 'Real Madrid', Q8701: 'Atlético Madrid', Q483020: 'Paris Saint-Germain', Q16243716: 'Bengaluru FC', Q16839398: 'FC Goa', Q24185095: 'Punjab FC', Q16838244: 'Odisha FC', Q17594408: 'Chennaiyin FC', Q1051013: 'Paris FC', Q66816187: 'Sporting Club Delhi', Q60762002: 'Mohun Bagan SG', Q1089889: 'Churchill Brothers', Q19451: 'Bolton Wanderers', Q2609: 'Lazio', Q24904: 'ADO Den Haag', Q19593: 'Celtic', Q131203: 'AEK', Q201584: 'AEK Athens', Q82622: 'AZ' };
 const clubs = new Map(), idOfName = new Map();
@@ -95,20 +96,18 @@ for (const c of [...Object.values(clubsQ), ...Object.entries(fixes).filter(([n])
   if (clubs.has(id) && clubs.get(id).qid !== c.qid) throw new Error(`Two clubs share the id ${id}`);
   const ground = byQ.get(H.home[c.qid]); const city = CITY[c.qid];
   if (!ground && !city) console.log('no place for', c.name, c.qid, H.home[c.qid]);
-  clubs.set(id, { id, qid: c.qid, name, fullName: c.name, league: c.league, stadiumId: ground?.id ?? null, ...(hex[c.qid] ? { colours: [...hex[c.qid]].slice(0, 2) } : {}), ...(city ? { city: { name: city[0], country: city[1], lat: city[2], lng: city[3], tz: tzlookup(city[2], city[3]) } } : {}) });
+  clubs.set(id, { id, qid: c.qid, name, fullName: c.name, league: c.league, stadiumId: ground?.id ?? null, ...(hex[c.qid] || MORE[id] ? { colours: hex[c.qid] ? [...hex[c.qid]].slice(0, 2) : MORE[id].colours } : {}), ...(city ? { city: { name: city[0], country: city[1], lat: city[2], lng: city[3], tz: tzlookup(city[2], city[3]) } } : {}) });
   if (ground) { ground.clubs.push(name); ground.home = true; }
   idOfName.set(`${c.league}|${c.name}`, id);
 }
 for (const [rec, wd] of out) if (!rec.home) rec.clubs = wd.sort((a, b) => b.leagues.size - a.leagues.size).slice(0, 3).map((c) => c.name); else rec.clubs = [...new Set(rec.clubs)];
 const fixtures = [];
 for (const l of LEAGUES) {
-  const { matches, unknown, undated } = parseFootballTxt(fs.readFileSync(`data/raw/of/${l.id}.txt`, 'utf8'));
+  const { rows, unknown, undated, strangers } = leagueRows(l.id, fs.readFileSync(`data/raw/of/${l.id}.txt`, 'utf8'), (n) => idOfName.get(`${l.id}|${n}`));
   if (unknown.length) throw new Error(`${l.id}: lines not understood: ${unknown.slice(0, 3).join(' / ')}`);
+  if (strangers.length) throw new Error(`Unknown clubs in ${l.id}: ${strangers.join(', ')}`);
   if (undated.length) console.log(l.id, undated.length, 'matches without a published date, left out');
-  for (const m of matches) {
-    const h = idOfName.get(`${l.id}|${m.home}`), a = idOfName.get(`${l.id}|${m.away}`); if (!h || !a) throw new Error(`Unknown club ${l.id} ${m.home} / ${m.away}`);
-    fixtures.push([l.id, m.round?.replace(/^(\d+)\. Round$/, 'Round $1').replace(/^(?:Regular Season|1st Phase) - /, 'Round ') ?? '', m.date, m.time ?? '', h, a, m.ft ?? null, m.ht ?? null, m.goals ? m.goals.map((g) => [g.side === 'home' ? 0 : 1, g.m, g.x]) : null, m.postponed ? 'P' : m.cancelled ? 'C' : '']);
-  }
+  fixtures.push(...rows);
 }
 /* ---------- a name index for clubs we only meet through a provider, such as Champions League entrants ---------- */
 const STOP = new Set('fc cf sc ac afc club de the futbol football clube sv ss us cd ud rc sk fk sad esporte'.split(' '));
@@ -124,8 +123,8 @@ fs.writeFileSync('data/stadiums.json', lines(recs)); fs.writeFileSync('data/club
 fs.writeFileSync('data/club-lookup.json', JSON.stringify(lookup));
 fs.writeFileSync('data/fixtures/openfootball.json', `{"checkedOn":"${fs.statSync('data/raw/of/en1.txt').mtime.toISOString().slice(0, 10)}","matches":${lines(fixtures)}}`);
 fs.writeFileSync('public/data/search.json', JSON.stringify(recs.map((r) => [r.id, r.name, r.city ?? '', r.country, r.lat, r.lng, r.tier, r.capacity ?? 0, [...r.clubs, ...(r.aliases ?? [])].join('; ')])));
-fs.writeFileSync('public/data/grounds.json', JSON.stringify(recs.filter((r) => r.tier !== 'C').map((r) => [r.id, r.name, r.city ?? '', r.lat, r.lng, r.tier, r.capacity ?? 0])));
-const cells = {}; for (const r of recs) if (r.tier === 'C') (cells[`${Math.floor(r.lng / 10) * 10}_${Math.floor(r.lat / 10) * 10}`] ??= []).push([r.id, r.name, r.city ?? '', r.lat, r.lng, r.tier, r.capacity ?? 0]);
+fs.writeFileSync('public/data/grounds.json', JSON.stringify(recs.filter((r) => r.tier !== 'C').map((r) => [r.id, r.name, r.city ?? '', r.lat, r.lng, r.tier, r.capacity ?? 0, r.country])));
+const cells = {}; for (const r of recs) if (r.tier === 'C') (cells[`${Math.floor(r.lng / 10) * 10}_${Math.floor(r.lat / 10) * 10}`] ??= []).push([r.id, r.name, r.city ?? '', r.lat, r.lng, r.tier, r.capacity ?? 0, r.country]);
 for (const [k, v] of Object.entries(cells)) fs.writeFileSync(`public/data/cells/${k}.json`, JSON.stringify(v));
 fs.writeFileSync('public/data/cells/index.json', JSON.stringify(Object.keys(cells).sort()));
 const n = (t) => recs.filter((r) => r.tier === t).length;

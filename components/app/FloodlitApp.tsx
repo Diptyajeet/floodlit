@@ -16,9 +16,11 @@ import { crowdLevel, startCrowd, type Crowd } from './crowd';
 import { useClock } from './useClock';
 import { Wall } from './Wall';
 import { useFeed, type Mode } from './useFeed';
+import { useClubs } from '@/components/pages/ClubPicker';
 
 export interface ClubInfo { n: string; l: string; g: string | null; at: [number, number]; city: string; c?: string[] }
-type Small = [id: string, name: string, city: string, lat: number, lng: number, tier: 'A' | 'B' | 'C', capacity: number];
+type Small = [id: string, name: string, city: string, lat: number, lng: number, tier: 'A' | 'B' | 'C', capacity: number, country?: string];
+const NO_CLUBS: Record<string, ClubInfo> = {};
 const REPLAY_START = Date.parse('2026-09-19T11:00:00Z'), REPLAY_END = Date.parse('2026-09-20T01:00:00Z');
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const save = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private browsing */ } };
@@ -37,7 +39,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   const t = useClock(firstAt); const real = t.real || Date.now(), at = t.chosen ?? real;
   const replay = mode === 'replay', day = dayKey(at, replay ? 'UTC' : tz), today = dayKey(real, tz);
   const feed = useFeed(mode, day, real, at);
-  const [clubs, setClubs] = useState<Record<string, ClubInfo>>({});
+  const clubs = useClubs() ?? NO_CLUBS, colours = useMemo(() => Object.fromEntries(Object.entries(clubs).flatMap(([k, c]) => (c.c ? [[k, c.c]] : []))) as Record<string, string[]>, [clubs]);
   const [globe, setGlobe] = useState<Globe | null>(null), [glState, setGlState] = useState<'loading' | 'ready' | 'none'>('loading');
   const [chosen, setChosen] = useState<string | null>(null), [extra, setExtra] = useState<Ground | null>(null);
   const [panel, setPanel] = useState<'none' | 'list' | 'options'>('none');
@@ -46,7 +48,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   const [say, setSay] = useState(''), [wall, setWall] = useState(firstWall), [sound, setSound] = useState(false), [want, setWant] = useState(firstGround), [clubNext, setClubNext] = useState('');
   const [club, , clubRead] = useStored<string | null>(CLUB_KEY, null), plainStart = !firstGround && firstAt === null && firstMode === 'real' && !firstWall;
 
-  useEffect(() => { void fetch('/data/clubs.json').then((r) => r.json()).then(setClubs).catch(() => undefined); setEqual(read('floodlit.equal') === '1'); setEven(read('floodlit.even') === '1'); setClouds(read('floodlit.clouds') !== '0'); }, []);
+  useEffect(() => { setEqual(read('floodlit.equal') === '1'); setEven(read('floodlit.even') === '1'); setClouds(read('floodlit.clouds') !== '0'); }, []);
 
   const ahead = !replay && t.chosen !== null && at > real + 60_000;
   const minuteAt = replay || t.playing ? at : Math.floor(at / 5000) * 5000;
@@ -96,13 +98,13 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   /* ---------- choosing ---------- */
   const open = useCallback((key: string | null, fly = false) => {
     setTrip(null); setLow(false); setChosen(key); globe?.pad(!!key); if (!key) { setExtra(null); return; }
-    const g = groupsRef.current.find((x) => x.key === key), s = small.current.get(key); if (!g && s) setExtra({ id: s[0], name: s[1], city: s[2], lat: s[3], lng: s[4], ...(s[6] ? { capacity: s[6] } : {}) }); else setExtra(null);
+    const g = groupsRef.current.find((x) => x.key === key), s = small.current.get(key); if (!g && s) setExtra({ id: s[0], name: s[1], city: s[2], lat: s[3], lng: s[4], ...(s[6] ? { capacity: s[6] } : {}), ...(s[7] ? { country: s[7] } : {}) }); else setExtra(null);
     if (window.innerWidth < 900) setPanel('none');
     const p = g?.matches[0]?.venue ?? (s ? { lat: s[3], lng: s[4] } : null); if (p && globe) { globe.setSpin(false); if (fly) globe.flyTo(p.lat, p.lng, Math.max(globe.map.getZoom(), 4.2)); }
   }, [globe]);
   const groupsRef = useRef(groups); groupsRef.current = groups;
   const pickRef = useRef<(id: string | null) => void>(() => undefined); pickRef.current = (id) => open(id);
-  const pickEntry = useCallback((e: Entry) => { small.current.set(e[0], [e[0], e[1], e[2] || e[3], e[4], e[5], e[6], e[7]]); setComp(''); setOnlyLive(false); open(e[0], true); }, [open]);
+  const pickEntry = useCallback((e: Entry) => { small.current.set(e[0], [e[0], e[1], e[2] || e[3], e[4], e[5], e[6], e[7], e[3]]); setComp(''); setOnlyLive(false); open(e[0], true); }, [open]);
   // Down to the streets around a ground, and back up again.
   const fall = (p: Ground) => { if (!globe) return; setTrip(null); if (low) globe.flyTo(p.lat, p.lng, 4.6); else globe.descend(p.lat, p.lng); setLow(!low); };
   const last = useRef('');
@@ -129,7 +131,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   useEffect(() => { if (did.current || !want || (!globe && glState !== 'none') || !feed.loaded) return; if (groups.some((g) => g.key === want) || small.current.has(want)) { did.current = true; open(want, true); } }, [want, glState, globe, feed.loaded, groups, open, darkVersion]);
 
   const group = groups.find((g) => g.key === chosen), v = group?.matches[0]?.venue;
-  const ground: Ground | null = v ? { id: v.stadiumId, name: v.name, city: v.stadiumId ? `${v.city}, ${v.country}` : `${v.city}, ${v.country}`, lat: v.lat, lng: v.lng, tz: v.tz, ...(v.capacity ? { capacity: v.capacity } : {}) } : extra;
+  const ground: Ground | null = v ? { id: v.stadiumId, name: v.name, city: v.stadiumId ? `${v.city}, ${v.country}` : `${v.city}, ${v.country}`, lat: v.lat, lng: v.lng, tz: v.tz, country: v.country, ...(v.capacity ? { capacity: v.capacity } : {}) } : extra && { ...extra, clubs: Object.values(clubs).filter((c) => c.g && c.g === extra.id).map((c) => ({ name: c.n, ...(c.c ? { colours: c.c } : {}) })) };
   const next = useMemo(() => (chosen && !group ? feed.matches.filter((m) => groupKey(m) === chosen && (m.kickoff ? Date.parse(m.kickoff) > at : m.date > day)).sort((a, b) => (a.kickoff ?? a.date).localeCompare(b.kickoff ?? b.date))[0] ?? null : null), [chosen, group, feed.matches, at, day]);
 
   /* ---------- away trips ---------- */
@@ -172,7 +174,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   return (
     <main className="stage" id="main" data-wall={wall || undefined} data-panel={panel} data-card={ground ? '' : undefined} data-gl={glState}>
       <div className="globe" ref={box} role="region" aria-label="Globe of stadiums. Every match is also in the match list." />
-      <Labels globe={glState === 'ready' ? globe : null} groups={groups} chosen={chosen} onPick={(k) => open(k)} />
+      <Labels colours={colours} globe={glState === 'ready' ? globe : null} groups={groups} chosen={chosen} onPick={(k) => open(k)} />
       <div className="lead">
         {replay ? <p className="tag">Replay</p> : ahead ? <p className="tag">Looking ahead</p> : null}
         <h1>{head}</h1>{sub ? <p>{sub}</p> : null}{clubNext && !isNow ? <p>{clubNext}</p> : null}{warn ? <p className="warn" role="status">{warn}</p> : null}
@@ -199,7 +201,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
       {glState === 'ready' ? <div className="zoom"><button type="button" aria-label="Zoom in" onClick={() => globe?.zoomBy(1)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg></button><button type="button" aria-label="Zoom out" onClick={() => globe?.zoomBy(-1)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /></svg></button></div> : null}
       {panel === 'list' ? <section className="panel listing" aria-label="Match list"><header><h2>{replay ? 'Recorded matches' : longDate(day)}</h2><button type="button" className="icon" onClick={() => setPanel('none')} aria-label="Close the list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button></header>
         {shown.length ? <MatchList matches={shown} at={minuteAt} tz={tz} ahead={ahead} onPick={(m) => open(groupKey(m), true)} /> : <p className="note">{!feed.loaded ? (feed.failed ? 'Matches could not load. Trying again by itself.' : 'Loading…') : onlyLive ? 'Nothing is being played right now.' : 'No matches in our leagues on this day.'}</p>}</section> : null}
-      {ground ? <MatchCard ground={ground} matches={group?.matches ?? []} next={next} at={minuteAt} now={real} tz={tz} ahead={ahead} meta={feed.meta} replay={replay} colours={Object.fromEntries(Object.entries(clubs).flatMap(([k, c]) => (c.c ? [[k, c.c]] : [])))} trip={tripInfo && main && tripInfo.km > 5 ? { km: tripInfo.km, from: tripInfo.from, shown: trip === main.id } : null} onTrip={toggleTrip} fall={glState === 'ready' && v?.basis !== 'city' ? { low, go: () => fall(ground) } : null} onClose={() => open(null)} /> : null}
+      {ground ? <MatchCard ground={ground} matches={group?.matches ?? []} next={next} at={minuteAt} now={real} tz={tz} ahead={ahead} meta={feed.meta} replay={replay} colours={colours} trip={tripInfo && main && tripInfo.km > 5 ? { km: tripInfo.km, from: tripInfo.from, shown: trip === main.id } : null} onTrip={toggleTrip} fall={glState === 'ready' && v?.basis !== 'city' ? { low, go: () => fall(ground) } : null} onClose={() => open(null)} /> : null}
       <div className="bottom"><DayBar day={replay ? '2026-09-19' : day} today={today} counts={counts} at={at} tz={tz} {...(replay ? { span: [REPLAY_START, REPLAY_END] as [number, number] } : {})} isNow={isNow} playing={t.playing} replay={replay} lastDay={lastDay} onDay={setDay} onTime={(x) => t.choose(x)} onNow={goNow} onPlay={play} />
       <p className="credit"><span>Earth: NASA.</span> <span>Map: <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></p></div>
       {wall && globe && glState === 'ready' ? <Wall globe={globe} groups={groups} at={minuteAt} tz={tz} replay={replay} next={soon} onLeave={() => setWall(false)} /> : null}

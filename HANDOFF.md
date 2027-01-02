@@ -28,7 +28,7 @@ See `BLOCKED.md`. In short: live scores have not been seen with a real key, ther
 
 ## 5. Weak points, and facts worth a human check
 - **Indian Super League, second phase:** most matches rest on one published list. 11 were confirmed by a second.
-- **Recorded results stop around 20 September 2026.** Later past matches say "Result not available yet" until a key is added.
+- **Results for most leagues stop around 20 September 2026**, because the open source has published none since. The refresh runs twice a week and takes them when they appear.
 - **Stories lean on Wikipedia.** Check first: the Rose Bowl capacity (sources say 89,702 or 81,258), the Accra disaster's number of victims (126 or 127), and La Bombonera's record crowd, which has no date.
 - **Capacities of ordinary grounds** come from Wikidata, and some are old.
 - **The World Cup pages cover the men's tournaments only.**

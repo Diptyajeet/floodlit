@@ -2,8 +2,9 @@
 import { useEffect, useRef } from 'react';
 import type { Group } from '@/lib/display';
 import type { Globe } from './engine';
+import { Badge } from '@/components/ui/Emblem';
 /** Names and scores beside the most important lit grounds. Positions are written straight to the page for smoothness. */
-export function Labels({ globe, groups, chosen, onPick }: { globe: Globe | null; groups: Group[]; chosen: string | null; onPick(key: string): void }) {
+export function Labels({ colours, globe, groups, chosen, onPick }: { colours: Record<string, string[]>; globe: Globe | null; groups: Group[]; chosen: string | null; onPick(key: string): void }) {
   const root = useRef<HTMLDivElement>(null);
   // Matches in play come first, then the biggest of the day.
   const rank = (g: Group) => (['live', 'half-time'].includes(g.view.state) ? 200 : g.view.state === 'in-progress' || g.view.state === 'warming' ? 100 : 0) + g.total;
@@ -34,8 +35,9 @@ export function Labels({ globe, groups, chosen, onPick }: { globe: Globe | null;
     };
     globe.map.on('render', place); place(); return () => { globe.map.off('render', place); };
   }, [globe]);
+  const mark = (t: { id: string; name: string }) => <Badge mini name={t.name} {...(colours[t.id] ? { colours: colours[t.id]! } : {})} />;
   return <div className="labels" ref={root}>{list.map((g) => {
     const m = g.view.match ?? g.matches[0]!, v = g.view;
     return <button type="button" key={g.key} data-key={g.key} data-state={v.state} data-chosen={g.key === chosen || undefined} data-goal={v.goalFlash || undefined} style={{ visibility: 'hidden' }} onClick={() => onPick(g.key)}>
-      <b>{m.home.name}{v.score && v.sides ? <i>{v.sides.home}</i> : null}</b><b>{m.away.name}{v.score && v.sides ? <i>{v.sides.away}</i> : null}</b><small>{v.state === 'in-progress' && !v.label.startsWith('Kicks') ? 'Kicked off, no live score' : v.label}{g.matches.length > 1 ? ` · ${g.matches.length} matches here` : ''}</small></button>; })}</div>;
+      <b><span>{mark(m.home)}{m.home.name}</span>{v.score && v.sides ? <i>{v.sides.home}</i> : null}</b><b><span>{mark(m.away)}{m.away.name}</span>{v.score && v.sides ? <i>{v.sides.away}</i> : null}</b><small>{v.state === 'in-progress' && !v.label.startsWith('Kicks') ? 'Kicked off, no live score' : v.label}{g.matches.length > 1 ? ` · ${g.matches.length} matches here` : ''}</small></button>; })}</div>;
 }

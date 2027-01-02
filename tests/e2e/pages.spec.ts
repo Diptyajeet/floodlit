@@ -11,3 +11,7 @@ test('no dead links inside the site', async ({ page, request, isMobile }) => {
   await page.goto('/stadiums'); for (const h of (await page.locator('.grounds a, .countries a').evaluateAll((a) => a.map((x) => x.getAttribute('href')!))).filter((_, i) => i < 40 || i % 60 === 0)) seen.add(h);
   const bad: string[] = [], all = [...seen].filter(Boolean); for (let i = 0; i < all.length; i += 8) await Promise.all(all.slice(i, i + 8).map(async (h) => { const r = await request.get(h); if (!r.ok()) bad.push(`${h} ${r.status()}`); })); expect(bad).toEqual([]); expect(all.length).toBeGreaterThan(50);
 });
+test('a stadium page shows who plays there', async ({ page }) => {
+  await page.goto('/stadium/san-siro'); const list = page.locator('.ground-head .emblems li'); await expect(list).toHaveCount(3); await expect(list.nth(0)).toContainText('AC Milan'); await expect(list.nth(2).locator('img')).toHaveJSProperty('complete', true); expect(await list.nth(2).locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+  await page.goto('/stadium/wembley-stadium'); await expect(list).toHaveText(['England national team']);
+});

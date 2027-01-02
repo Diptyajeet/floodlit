@@ -20,6 +20,7 @@
 - A realistic Earth with mountains, sun on the sea, city lights, a glowing atmosphere and real clouds from one day
 - 7,540 stadiums in 211 countries and territories, with sunlight worked out from the real position of the sun
 - Fixtures for 17 leagues, including the Premier League, La Liga, the Brasileirão and the Indian Super League
+- Club badges in each club's own colours, and national flags, on the globe, in the lists and inside the 3D stadiums
 - Search, filters, match cards and a day bar for moving through time
 - Replay of a real recorded Saturday, always labelled as a replay
 - Fly down from space to the real streets around a ground, or let it surprise you with one
@@ -89,6 +90,10 @@ flowchart LR
   RE["Recorded Saturday"] --> S
 ```
 
+**Fresh fixtures**
+
+Every Monday and Thursday a [GitHub Action](.github/workflows/refresh-fixtures.yml) fetches the newest openfootball files. Each league is checked alone: one that loses results, names an unknown club or cannot be read keeps its old data. A change is published only after the type checks, build and unit tests pass.
+
 **Design decisions**
 
 - **No guessed scores.** A fixture can turn the lights on, but only real score data can show a score. The clock alone never marks a match as live or finished.
@@ -126,6 +131,7 @@ npm run check
 | `npm test` | Unit tests, which also search the build for leaked keys. Build first. |
 | `npm run test:e2e` | Browser tests in Chromium, Firefox, WebKit and at phone size. Build first. |
 | `npm run fixtures:check` | Looks for mistakes in the fixture files |
+| `npm run fixtures:refresh` | Fetches newer fixtures and results, and refuses a league that looks wrong. Add `-- --dry` to only see the report. |
 | `npm run stories:check` | Compares stories with their saved sources. Needs `data/raw`, which the pipeline scripts download. |
 
 If Playwright's shared Firefox does not start, install a copy inside the project: set `PLAYWRIGHT_BROWSERS_PATH` to `logs/browsers`, run `npx playwright install firefox`, then unset it. You can also point `FLOODLIT_FIREFOX` at another copy.
@@ -142,7 +148,7 @@ Measured on one development computer on 1 January 2027, with one Lighthouse run 
 
 - The football-data.org connection has been tested with made-up answers, not yet with a real key.
 - The live site runs without a key for now, so it shows fixtures but no live scores.
-- Without a key, recorded results stop around 20 September 2026. Later matches say "Result not available yet".
+- Without a key, results come from openfootball, which had none later than 20 September 2026 for most leagues on 2 January 2027. Later matches say "Result not available yet" until it publishes them.
 - Most fixtures in the second phase of the Indian Super League rest on one published list.
 - Women's competitions are not covered, because no suitable free fixture source was found.
 
@@ -153,6 +159,7 @@ Measured on one development computer on 1 January 2027, with one Lighthouse run 
 Floodlit is non-commercial and is not linked to any club, league or federation.
 
 - **Football:** [openfootball](https://github.com/openfootball), [football-data.org](https://www.football-data.org)
+- **Flags:** [flag-icons](https://github.com/lipis/flag-icons) (MIT)
 - **Places and facts:** [Wikidata](https://www.wikidata.org), [Wikipedia](https://www.wikipedia.org) (CC BY-SA 4.0), [GeoNames](https://www.geonames.org) (CC BY 4.0), [Natural Earth](https://www.naturalearthdata.com)
 - **Maps and images:** NASA Earth Observatory, [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://openmaptiles.org), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
 - **Typefaces:** Barlow Condensed and Inter (SIL Open Font License)

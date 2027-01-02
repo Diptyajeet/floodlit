@@ -1,10 +1,11 @@
 // A stadium built from facts: capacity, tiers, roof, outline and track. An illustration, not a replica.
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { CHIEF, initials, paintOf, SHIELD, type ClubMark, type GroundMark } from '@/lib/emblem';
 import type { Shape } from './Plan';
 
 export interface Stadium { scene: T.Scene; night(v: boolean): void; renderer: T.WebGLRenderer; outline(k: number, d: number): [number, number]; a0: number; b0: number; depth: number; flat: number; rings: { d0: number; y0: number; d1: number; y1: number }[]; top: [number, number]; roofTop: number; radius: number; seats: Record<'main' | 'goal' | 'top' | 'side' | 'centre', [[number, number, number], [number, number, number]]>; destroy(): void }
-export interface StadiumOptions { capacity: number; shape: Shape; colours?: string[]; /** Fewer people and softer shadows, for phones. */ light?: boolean }
+export interface StadiumOptions { capacity: number; shape: Shape; colours?: string[]; /** Who plays here: shown on the screens and on flags around the roof. */ mark?: GroundMark; /** Fewer people and softer shadows, for phones. */ light?: boolean }
 
 const TAU = Math.PI * 2, SEG = 192;
 /** A rounded rectangle between a box and an oval, at an angle. */
@@ -59,6 +60,24 @@ const landTexture = (a: number, b: number) => paint(2048, 2048, (g, w) => {
 });
 const boardTexture = () => paint(2048, 64, (g, w, h) => { g.fillStyle = '#07110e'; g.fillRect(0, 0, w, h); g.font = '600 44px "Barlow Condensed", Arial Narrow, sans-serif'; g.textBaseline = 'middle'; for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#fff0c9' : '#7fe0a8'; g.fillText('FLOODLIT', i * 256 + 44, h / 2 + 2); } }, true);
 const screenTexture = () => paint(1024, 512, (g, w, h) => { const q = g.createLinearGradient(0, 0, w, h); q.addColorStop(0, '#0d2a20'); q.addColorStop(1, '#07110e'); g.fillStyle = q; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff0c9'; g.lineWidth = 8; g.beginPath(); g.ellipse(w / 2, 175, 120, 78, 0, 0, TAU); g.moveTo(w / 2, 97); g.lineTo(w / 2, 253); g.stroke(); g.fillStyle = '#fff0c9'; for (const [x, y] of [[-150, -85], [150, -85], [-150, 85], [150, 85]] as const) { g.beginPath(); g.arc(w / 2 + x, 175 + y, 22, 0, TAU); g.fill(); } g.font = '700 140px "Barlow Condensed", Arial Narrow, sans-serif'; g.textAlign = 'center'; g.fillText('FLOODLIT', w / 2, 420); });
+/** The club's shield, drawn with the same lines as on the page. */
+function drawBadge(g: CanvasRenderingContext2D, c: ClubMark, x: number, y: number, h: number) {
+  const p = paintOf(c.colours), t = initials(c.name), k = h / 46; g.save(); g.translate(x - 20 * k, y - 24 * k); g.scale(k, k); const s = new Path2D(SHIELD); g.fillStyle = p.field; g.fill(s); g.fillStyle = p.chief; g.fill(new Path2D(CHIEF)); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.3; g.stroke(s);
+  g.fillStyle = p.ink; g.font = `700 ${t.length > 2 ? 15.5 : 18}px "Barlow Condensed", Arial Narrow, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillText(t, 20, 30); g.restore();
+}
+/** A name on one or two lines, as large as it fits. */
+function drawName(g: CanvasRenderingContext2D, name: string, x: number, y: number, w: number, big: number) {
+  const words = name.split(' '), half = Math.ceil(words.length / 2), lines = name.length > 11 && words.length > 1 ? [words.slice(0, half).join(' '), words.slice(half).join(' ')] : [name]; let size = big; g.textAlign = 'left'; g.textBaseline = 'middle';
+  const font = () => { g.font = `700 ${size}px "Barlow Condensed", Arial Narrow, sans-serif`; }; font(); while (size > 40 && lines.some((l) => g.measureText(l).width > w)) { size -= 6; font(); } lines.forEach((l, i) => g.fillText(l, x, y + (i - (lines.length - 1) / 2) * size * 1.02));
+}
+/** The big screen with the home side. */
+const sideTexture = (c: ClubMark | null, flag: HTMLImageElement | null, country: string) => paint(1024, 512, (g, w, h) => { const q = g.createLinearGradient(0, 0, w, h); q.addColorStop(0, '#12251f'); q.addColorStop(1, '#060d0b'); g.fillStyle = q; g.fillRect(0, 0, w, h); if (c) drawBadge(g, c, 215, h / 2, 400); else if (flag) g.drawImage(flag, 50, 128, 342, 256); g.fillStyle = '#fff6df'; drawName(g, c?.name ?? country, c ? 420 : 440, h / 2, c ? 570 : 540, 170); });
+const clubFlag = (c: ClubMark) => paint(480, 320, (g, w, h) => { const p = paintOf(c.colours); g.fillStyle = p.field; g.fillRect(0, 0, w, h); g.fillStyle = p.chief; g.fillRect(0, 0, w, 44); g.fillRect(0, h - 44, w, 44); drawBadge(g, c, w / 2, h / 2, 236); });
+const nationFlag = (flag: HTMLImageElement) => paint(480, 360, (g, w, h) => g.drawImage(flag, 0, 0, w, h));
+/** Cloth in a light wind, fixed to its pole on the left. */
+const cloth3 = (w: number, h: number) => { const g = new T.PlaneGeometry(w, h, 14, 4), p = g.attributes.position!; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / w + 0.5; p.setZ(i, Math.sin(u * 7.2 + p.getY(i) * 0.22) * 0.62 * u); p.setY(i, p.getY(i) - u * u * h * 0.1); } g.translate(w / 2, 0, 0); g.computeVertexNormals(); return g; };
+/** A picture from our own site, or nothing if it cannot be had. */
+const picture = (src: string) => new Promise<HTMLImageElement | null>((ok) => { const i = new Image(), t = setTimeout(() => ok(null), 4000), end = (x: HTMLImageElement | null) => { clearTimeout(t); ok(x); }; i.onload = () => end(i); i.onerror = () => end(null); i.src = src; });
 const glowTexture = () => paint(128, 128, (g) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.12, 'rgba(255,248,226,.75)'); q.addColorStop(0.4, 'rgba(255,238,196,.18)'); q.addColorStop(1, 'rgba(255,232,180,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); });
 
 /** Paving outside the gates, in world metres: one picture covers 12 m. */
@@ -98,6 +117,7 @@ export async function buildStadium(renderer: T.WebGLRenderer, o: StadiumOptions)
   const add = (g: T.BufferGeometry, m: T.Material, cast = true, take = true) => { const x = new T.Mesh(keep(g), m); x.castShadow = cast; x.receiveShadow = take; scene.add(x); return x; };
   const std = (p: T.MeshStandardMaterialParameters) => keep(new T.MeshStandardMaterial({ roughness: 0.9, metalness: 0, side: T.DoubleSide, ...p }));
 
+  const nation = o.mark?.flag ? await picture(o.mark.flag) : null, sides = o.mark?.clubs ?? [];
   await rest();
   /* ---- materials ---- */
   const main = o.colours?.[0] ?? '#3f6f8f', second = o.colours?.[1] ?? '#e8ebe6', dim = (c: string, k: number) => { const x = new T.Color(c), h = { h: 0, s: 0, l: 0 }; x.getHSL(h); return `#${new T.Color().setHSL(h.h, h.s * 0.72, Math.max(0.16, Math.min(0.72, h.l * k))).getHexString()}`; };
@@ -106,7 +126,8 @@ export async function buildStadium(renderer: T.WebGLRenderer, o: StadiumOptions)
   const night = { facade: keep(facadeTexture(true)) }, facade = std({ map: keep(facadeTexture(false)), emissiveMap: night.facade, emissive: '#ffffff', emissiveIntensity: 0, roughness: 0.35, metalness: 0.25 });
   const roofMat = std({ color: '#dfe5e6', map: keep(roofTexture()), roughness: 0.5, metalness: 0.25 }), clear = std({ color: '#bcd3dc', roughness: 0.2, metalness: 0.1, transparent: true, opacity: 0.42, depthWrite: false }), skinMat = std({ color: '#f5f7f5', roughness: 0.7, transparent: true, opacity: 0.62 });
   const board = std({ map: keep(boardTexture()), emissiveMap: null, emissive: '#ffffff', emissiveIntensity: 0.25, roughness: 0.5 }); board.emissiveMap = board.map;
-  const screen = std({ map: keep(screenTexture()), emissive: '#ffffff', emissiveIntensity: 0.6, roughness: 0.4 }); screen.emissiveMap = screen.map;
+  // Two clubs at one ground get a screen each.
+  const pictures = sides.length ? sides.slice(0, 2).map((c) => keep(sideTexture(c, null, ''))) : [keep(nation ? sideTexture(null, nation, o.mark!.country) : screenTexture())], screens = pictures.map((map) => std({ map, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.6, roughness: 0.4 }));
   const lampMat = keep(new T.MeshBasicMaterial({ color: '#fff6dd' }));
 
   await rest();
@@ -177,7 +198,11 @@ export async function buildStadium(renderer: T.WebGLRenderer, o: StadiumOptions)
   const boards = (w: number, x: number, z: number, turn: number) => { const g = new T.BoxGeometry(w, 0.95, 0.16), uv = g.attributes.uv!; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * (w / 46)); const m = add(g, board); m.position.set(x, 0.5, z); m.rotation.y = turn; };
   boards(100, 0, -38.6, 0); boards(66, -57.6, 0, Math.PI / 2); boards(66, 57.6, 0, -Math.PI / 2); if (flat > 40) { boards(42, -28, 38.6, Math.PI); boards(42, 28, 38.6, Math.PI); }
   for (const x of [-13, 13]) { const z = Math.min(b0 - 2.2, 41), g = add(new T.CylinderGeometry(1.5, 1.5, 9, 18, 1, true, Math.PI * 0.5, Math.PI * 0.62), std({ color: '#cfe0e6', roughness: 0.15, metalness: 0.2, transparent: true, opacity: 0.55 })); g.rotation.z = Math.PI / 2; g.position.set(x, 0.35, z); const b = add(new T.BoxGeometry(8.6, 0.45, 0.6), std({ color: dim(main, 0.9) })); b.position.set(x, 0.45, z + 0.5); }
-  for (const s of [-1, 1]) { const [x] = at(s > 0 ? 0 : SEG / 2, dTop + 1), h = full ? yr - 3.5 : yTop + 7.5, m = add(new T.BoxGeometry(0.8, 8, 16), [darkSteel, darkSteel, darkSteel, darkSteel, darkSteel, darkSteel] as unknown as T.Material); (m as T.Mesh).material = darkSteel; m.position.set(x, h, 0); const f = add(new T.PlaneGeometry(15.2, 7.4), screen, false, false); f.position.set(x - s * 0.45, h, 0); f.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; if (!full) for (const z of [-6, 6]) { const p = add(new T.BoxGeometry(0.5, h - yTop, 0.5), darkSteel); p.position.set(x, (h + yTop) / 2 - 2, z); } }
+  for (const s of [-1, 1]) { const [x] = at(s > 0 ? 0 : SEG / 2, dTop + 1), h = full ? yr - 3.5 : yTop + 7.5, m = add(new T.BoxGeometry(0.8, 8, 16), [darkSteel, darkSteel, darkSteel, darkSteel, darkSteel, darkSteel] as unknown as T.Material); (m as T.Mesh).material = darkSteel; m.position.set(x, h, 0); const f = add(new T.PlaneGeometry(15.2, 7.4), screens[s > 0 ? 0 : screens.length - 1]!, false, false); f.position.set(x - s * 0.45, h, 0); f.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2; if (!full) for (const z of [-6, 6]) { const p = add(new T.BoxGeometry(0.5, h - yTop, 0.5), darkSteel); p.position.set(x, (h + yTop) / 2 - 2, z); } }
+
+  /* ---- flags around the top: the clubs and the country in turn ---- */
+  const flags = [...sides.slice(0, 3).map((c) => keep(clubFlag(c))), ...(nation ? [keep(nationFlag(nation))] : [])].map((map) => std({ map, emissiveMap: map, emissive: '#ffffff', emissiveIntensity: 0.12, roughness: 0.85 }));
+  if (flags.length) { const sheet = keep(cloth3(10.5, 7)), foot = Math.max(8, yTop + 1.2), tip = (full || some ? yr : yTop) + 15, count = flags.length === 3 ? 18 : 16, spots = every(count).map((k) => at(k + SEG / count / 2, dTop + 6.6)); many(new T.CylinderGeometry(0.16, 0.26, 1, 8), steel, spots.map(([x, z]) => ({ p: [x, (foot + tip) / 2, z] as [number, number, number], s: [1, tip - foot, 1] as [number, number, number] }))); spots.forEach(([x, z], i) => { const m = new T.Mesh(sheet, flags[i % flags.length]!); m.position.set(x, tip - 3.8, z); m.rotation.y = 0.5 + Math.sin(i * 2.4) * 0.12; m.castShadow = true; scene.add(m); }); }
 
   await rest();
   /* ---- people: simple shapes far away, rounded ones near the places where a visitor sits ---- */
@@ -216,7 +241,7 @@ export async function buildStadium(renderer: T.WebGLRenderer, o: StadiumOptions)
   const pm = new T.PMREMGenerator(renderer), envs: (T.WebGLRenderTarget | null)[] = [null, null], room = (dark: boolean) => { const i = Number(dark); if (!envs[i]) { const s = new T.Scene(), dome = new T.Mesh(new T.SphereGeometry(50, 24, 12), new T.ShaderMaterial({ side: T.BackSide, uniforms: { a: { value: new T.Color(dark ? '#0a1222' : '#3f78b8') }, b: { value: new T.Color(dark ? '#1a2434' : '#cfdfec') }, g: { value: new T.Color(dark ? '#0b0f0d' : '#5d6654') } }, vertexShader: 'varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'varying vec3 p; uniform vec3 a, b, g; void main(){ gl_FragColor = vec4(p.y > 0.0 ? mix(b, a, pow(p.y, 0.55)) : mix(b, g, min(1.0, -p.y * 9.0)), 1.0); }' })); s.add(dome); envs[i] = pm.fromScene(s, 0.02); dome.geometry.dispose(); (dome.material as T.Material).dispose(); } return envs[i]!.texture; };
   const setNight = (v: boolean) => {
     scene.environment = room(v); scene.environmentIntensity = v ? 0.55 : 0.5; sky.visible = !v; stars.visible = v; glows.visible = pools.visible = v; scene.background = new T.Color(v ? '#0a1322' : '#b9d0e2'); scene.fog = new T.Fog(v ? '#0e1828' : '#c3d5e3', radius * 3.2, radius * 9);
-    hemi.intensity = v ? 0.55 : 0.95; hemi.color.set(v ? '#8fa6c8' : '#cfe3f7'); sun.intensity = v ? 0.35 : 3.1; sun.color.set(v ? '#9fb6e0' : '#fff0d6'); beams.forEach((b) => { b.intensity = v ? 1.25 : 0; }); lampMat.color.set(v ? '#fffaf0' : '#dfe4e0'); facade.emissiveIntensity = v ? 1.15 : 0; board.emissiveIntensity = v ? 1.1 : 0.3; screen.emissiveIntensity = v ? 1.2 : 0.7; skinMat.emissive.set('#000'); renderer.toneMappingExposure = v ? 1.05 : 0.62; renderer.shadowMap.needsUpdate = true;
+    hemi.intensity = v ? 0.55 : 0.95; hemi.color.set(v ? '#8fa6c8' : '#cfe3f7'); sun.intensity = v ? 0.35 : 3.1; sun.color.set(v ? '#9fb6e0' : '#fff0d6'); beams.forEach((b) => { b.intensity = v ? 1.25 : 0; }); lampMat.color.set(v ? '#fffaf0' : '#dfe4e0'); facade.emissiveIntensity = v ? 1.15 : 0; board.emissiveIntensity = v ? 1.1 : 0.3; screens.forEach((x) => { x.emissiveIntensity = v ? 1.2 : 0.7; }); flags.forEach((x) => { x.emissiveIntensity = v ? 0.55 : 0.12; }); skinMat.emissive.set('#000'); renderer.toneMappingExposure = v ? 1.05 : 0.62; renderer.shadowMap.needsUpdate = true;
   };
   return { scene, renderer, night: setNight, outline: at, a0, b0, depth, flat, rings, top: [dTop, yTop], roofTop: full || some ? yr + 4 : yTop + 30, radius, seats: seatsAt, destroy: () => { bin.forEach((x) => x.dispose()); envs.forEach((e) => e?.dispose()); pm.dispose(); } };
 }

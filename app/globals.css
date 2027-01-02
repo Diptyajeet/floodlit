@@ -180,3 +180,9 @@ button,.button,.ghost,:is(.trip,.fly),.row,.icon{transition:background-color .2s
 ::view-transition-group(top){z-index:5}::view-transition-old(.page-turn){animation:fade-out .16s ease-in both}::view-transition-new(.page-turn){animation:fade-in .28s .06s ease-out both,from-below .42s .06s var(--ease) both}::view-transition-group(.ground-grow){animation-duration:.52s;animation-timing-function:var(--ease)}
 @keyframes fade-out{to{opacity:0}}@keyframes fade-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* ---- club badges and national flags ---- */
+.badge{width:34px;height:auto;flex:none;display:block}.badge text{stroke:none;font-family:var(--face);font-weight:700}.badge.mini{display:inline-block;width:.74em;margin-right:.36em;vertical-align:-.1em}
+.flag{display:inline-block;width:20px;height:15px;margin-right:7px;border-radius:2.5px;object-fit:cover;vertical-align:-2px;box-shadow:0 0 0 1px rgb(255 255 255/.2)}
+.emblems{display:flex;flex-wrap:wrap;gap:10px 22px;margin:16px 0 0;padding:0;list-style:none}.emblems li{display:flex;align-items:center;gap:10px;font:600 20px/1.1 var(--face)}.emblems .flag{width:40px;height:30px;margin:0;border-radius:4px}.card .emblems{margin-top:14px}
+.labels b>span{overflow:hidden;text-overflow:ellipsis}
+.grounds a{position:relative}.pins{position:absolute;top:14px;right:14px;display:flex;gap:4px;filter:drop-shadow(0 3px 8px rgb(0 0 0/.5))}.pins .badge{width:30px}

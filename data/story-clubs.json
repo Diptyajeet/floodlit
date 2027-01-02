@@ -1,0 +1,14 @@
+{
+  "azadi-stadium": [{ "name": "Esteghlal", "colours": ["#0000ff", "#ffffff"] }, { "name": "Persepolis", "colours": ["#dd0000", "#ffffff"] }],
+  "cairo-international-stadium": [{ "name": "Al Ahly" }, { "name": "Zamalek" }],
+  "estadio-azteca": [{ "name": "Club América", "colours": ["#fcff84", "#00275d"] }],
+  "estadio-hernando-siles": [{ "name": "Bolívar" }, { "name": "The Strongest" }],
+  "estadio-monumental": [{ "name": "River Plate", "colours": ["#ffffff", "#e00000"] }],
+  "fnb-stadium": [{ "name": "Kaizer Chiefs", "colours": ["#ffbc00", "#000000"] }],
+  "la-bombonera": [{ "name": "Boca Juniors", "colours": ["#073d7a", "#f3b424"] }],
+  "red-star-stadium": [{ "name": "Red Star Belgrade" }],
+  "saitama-stadium-2002": [{ "name": "Urawa Red Diamonds", "colours": ["#e91133", "#ffffff"] }],
+  "seoul-world-cup-stadium": [{ "name": "FC Seoul" }],
+  "stade-mohammed-v": [{ "name": "Raja Casablanca", "colours": ["#008000", "#ffffff"] }, { "name": "Wydad Casablanca", "colours": ["#e00000", "#ffffff"] }],
+  "accra-sports-stadium": [{ "name": "Hearts of Oak", "colours": ["#ffd700", "#0000ff"] }, { "name": "Great Olympics" }]
+}

@@ -6,10 +6,12 @@ import { matchViewAt } from '@/lib/display';
 import { ago, clock, dayKey, shortDate } from '@/lib/football/time';
 import type { Match } from '@/lib/football/types';
 import type { FeedMeta } from '@/lib/providers/types';
+import { Badge, Flag } from '@/components/ui/Emblem';
+import { flagOf, type ClubMark } from '@/lib/emblem';
 import { Share } from '@/components/ui/Share';
 import { StateMark } from './MatchRow';
 
-export interface Ground { id: string | null; name: string; city: string; lat: number; lng: number; tz?: string; capacity?: number }
+export interface Ground { id: string | null; name: string; city: string; lat: number; lng: number; tz?: string; capacity?: number; /** Country, for the flag. */ country?: string; /** Home clubs, shown when there is no match. */ clubs?: ClubMark[] }
 const ordinal = (n: number) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')}`;
 
 export function sourceLine(m: Match, meta: FeedMeta | null, now: number, replay: boolean): string {
@@ -22,7 +24,7 @@ export function sourceLine(m: Match, meta: FeedMeta | null, now: number, replay:
 export function Fixture({ m, at, tz, ahead, colours }: { m: Match; at: number; tz: string; ahead: boolean; colours: Record<string, string[]> }) {
   const v = matchViewAt(m, new Date(at), tz, ahead);
   const side = (t: Match['home'], where: string, n?: number) => (
-    <div className="side"><span className="bars" aria-hidden="true">{(colours[t.id] ?? []).slice(0, 2).map((c) => <i key={c} style={{ background: c }} />)}</span>
+    <div className="side"><Badge name={t.name} {...(colours[t.id] ? { colours: colours[t.id]! } : {})} />
       <span className="team">{t.name}<small>{where}{t.position ? ` · ${ordinal(t.position)} in the table` : ''}</small></span>
       {n !== undefined ? <span className="digits">{n}</span> : null}</div>);
   return (
@@ -46,8 +48,8 @@ export function MatchCard({ ground, matches, next, at, now, tz, ahead, meta, rep
   const v = matches[0]?.venue;
   return (
     <div className="card" role="dialog" aria-modal="false" aria-labelledby="card-title" tabIndex={-1} ref={ref} onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
-      <header><div><h2 id="card-title">{ground.name}</h2><p>{ground.city}{ground.capacity ? ` · holds ${ground.capacity.toLocaleString('en-GB')}` : ''}</p></div><button type="button" className="icon" onClick={onClose} aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button></header>
-      {matches.length ? matches.map((m) => <Fixture key={m.id} m={m} at={at} tz={tz} ahead={ahead} colours={colours} />) : <p className="status"><StateMark state="dark" /><strong>No match on this day</strong></p>}
+      <header><div><h2 id="card-title">{ground.name}</h2><p><Flag src={flagOf(ground.country)} />{ground.city}{ground.capacity ? ` · holds ${ground.capacity.toLocaleString('en-GB')}` : ''}</p></div><button type="button" className="icon" onClick={onClose} aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button></header>
+      {matches.length ? matches.map((m) => <Fixture key={m.id} m={m} at={at} tz={tz} ahead={ahead} colours={colours} />) : <>{ground.clubs?.length ? <ul className="emblems">{ground.clubs.map((c) => <li key={c.name}><Badge {...c} /><span>{c.name}</span></li>)}</ul> : null}<p className="status"><StateMark state="dark" /><strong>No match on this day</strong></p></>}
       {!matches.length && next ? <p className="note">Next here in our fixture lists: {next.home.name} against {next.away.name}, {shortDate(next.kickoff ? dayKey(next.kickoff, tz) : next.date)}{next.kickoff ? ` at ${clock(next.kickoff, tz)}` : ', time to be confirmed'}.</p> : null}
       {v?.basis === 'city' ? <p className="note">Venue not confirmed. The match is placed at the city.</p> : null}
       {ground.tz ? <p className="sky">{skyLine(new Date(at), { ...ground, tz: ground.tz })}</p> : null}
