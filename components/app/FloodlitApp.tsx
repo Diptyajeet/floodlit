@@ -17,6 +17,7 @@ import { useClock } from './useClock';
 import { Wall } from './Wall';
 import { useFeed, type Mode } from './useFeed';
 import { useClubs } from '@/components/pages/ClubPicker';
+import { setAddress } from '@/lib/address';
 
 export interface ClubInfo { n: string; l: string; g: string | null; at: [number, number]; city: string; c?: string[] }
 type Small = [id: string, name: string, city: string, lat: number, lng: number, tier: 'A' | 'B' | 'C', capacity: number, country?: string];
@@ -159,7 +160,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   const play = () => { if (t.playing) { t.stop(); return; } setTrip(null); if (replay) { const from = at >= REPLAY_END - 60_000 ? REPLAY_START : at; t.start(from, REPLAY_END, (60 * (REPLAY_END - from)) / (REPLAY_END - REPLAY_START)); return; } const a = zonedToUtc(day, '00:00', tz).getTime(), b = zonedToUtc(addDays(day, 1), '00:00', tz).getTime() - 60_000; t.start(a, b, 60); };
   const goReplay = () => { setMode('replay'); setChosen(null); setExtra(null); setComp(''); setOnlyLive(false); t.choose(Date.parse('2026-09-19T14:20:00Z')); setPanel('none'); };
   const goNow = () => { setMode('real'); setChosen(null); setExtra(null); t.choose(null); };
-  useEffect(() => { const q = new URLSearchParams(); if (replay) q.set('mode', 'replay'); if (wall) q.set('wall', '1'); if (t.chosen !== null && !t.playing) q.set('at', new Date(t.chosen).toISOString().slice(0, 16) + 'Z'); if (chosen && !chosen.startsWith('city:')) q.set('ground', chosen); if (!t.playing) history.replaceState(null, '', q.size ? `?${q}` : location.pathname); }, [replay, t.chosen, t.playing, chosen, wall]);
+  useEffect(() => { const q = new URLSearchParams(); if (replay) q.set('mode', 'replay'); if (wall) q.set('wall', '1'); if (t.chosen !== null && !t.playing) q.set('at', new Date(t.chosen).toISOString().slice(0, 16) + 'Z'); if (chosen && !chosen.startsWith('city:')) q.set('ground', chosen); if (!t.playing) setAddress(q.size ? `?${q}` : location.pathname); }, [replay, t.chosen, t.playing, chosen, wall]);
 
   /* ---------- spoken score changes ---------- */
   const before = useRef(new Map<string, string>());

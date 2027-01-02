@@ -7,6 +7,7 @@ import { addDays, clock, dayKey, longDate, shortDate } from '@/lib/football/time
 import { matchesForDay } from '@/lib/football/stadiumState';
 import { distanceKm } from '@/lib/geo';
 import { useClubs } from './ClubPicker';
+import { setAddress } from '@/lib/address';
 export function Matches({ lastDay }: { lastDay: string }) {
   const [b, setB] = useState<{ tz: string; day: string } | null>(null);
   useEffect(() => { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', d = new URLSearchParams(location.search).get('day'); setB({ tz, day: d && /^\d{4}-\d\d-\d\d$/.test(d) ? d : dayKey(Date.now(), tz) }); }, []);
@@ -18,7 +19,7 @@ function Ready({ tz, first, lastDay }: { tz: string; first: string; lastDay: str
   const feed = useFeed('real', day, now, now), ahead = false;
   const all = useMemo(() => matchesForDay(feed.matches, day, tz, new Date(now)), [feed.matches, day, tz, now]), comps = useMemo(() => [...new Map(all.map((m) => [m.competition.id, m.competition])).values()].sort((a, b) => a.name.localeCompare(b.name)), [all]);
   const shown = comp && comps.some((c) => c.id === comp) ? all.filter((m) => m.competition.id === comp) : all;
-  const go = (d: string) => { setDay(d); history.replaceState(null, '', d === today ? '/matches' : `/matches?day=${d}`); };
+  const go = (d: string) => { setDay(d); setAddress(d === today ? '/matches' : `/matches?day=${d}`); };
   const end = addDays(today, 7), trips = useMemo(() => { if (!clubs) return []; return feed.matches.filter((m) => { const d = m.kickoff ? dayKey(m.kickoff, tz) : m.date; return d >= today && d < end && !['postponed', 'cancelled'].includes(m.status); }).flatMap((m) => { const a = clubs[m.away.id]; return a ? [{ m, from: a.city, km: distanceKm({ lat: a.at[0], lng: a.at[1] }, m.venue) }] : []; }).sort((a, b) => b.km - a.km).slice(0, 6); }, [clubs, feed.matches, today, end, tz]);
   const old = feed.matches.find((m) => m.source !== 'football-data')?.updatedAt.slice(0, 10);
   return <>

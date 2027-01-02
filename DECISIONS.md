@@ -27,3 +27,4 @@
 - **OpenLigaDB added for three leagues.** On 2 January 2027 its final scores, dates and kick-off times matched openfootball in all 159 matches that both had played. Its half-time scores did not (15 of 150 were empty ones written as 0-0), so they are not used.
 - **openfootball's score wins** when the two differ, and the refresh report says so. More than three differences refuse the league.
 - **A round where every match has one and the same time** is a placeholder in OpenLigaDB, so our own date stays, with "time to be confirmed" where we have no time.
+- **Address changes go through `lib/address.ts`.** A plain `history.replaceState(null, ...)` makes the Next.js router re-render the page, and a key pressed just after a click was sometimes lost.

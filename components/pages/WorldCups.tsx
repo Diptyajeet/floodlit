@@ -2,11 +2,12 @@
 import { Go } from '@/components/ui/Go';
 import { useEffect, useRef, useState } from 'react';
 import { PlaceGlobe } from '@/components/places/PlaceGlobe';
+import { setAddress } from '@/lib/address';
 export interface Cup { year: number; hosts: string; teams: number; matches: number | null; goals: number | null; venues: { name: string; id?: string; city?: string; lat: number; lng: number; final?: boolean }[]; final: { a: string; b: string; score: number[]; details: string; ground: string; city: string; crowd: string } | null; line: string; source: string; url: string }
 export function WorldCups({ cups }: { cups: Cup[] }) {
   const [i, setI] = useState(cups.length - 1), [on, setOn] = useState<string | null>(null), strip = useRef<HTMLDivElement>(null), c = cups[i]!;
   useEffect(() => { const y = Number(location.hash.slice(1)), n = cups.findIndex((x) => x.year === y); if (n >= 0) setI(n); }, [cups]);
-  const go = (n: number) => { if (n < 0 || n >= cups.length) return; setI(n); setOn(null); history.replaceState(null, '', `#${cups[n]!.year}`); };
+  const go = (n: number) => { if (n < 0 || n >= cups.length) return; setI(n); setOn(null); setAddress(`#${cups[n]!.year}`); };
   useEffect(() => { const s = strip.current, el = s?.querySelector<HTMLElement>('[aria-pressed="true"]'); if (s && el) s.scrollTo({ left: el.offsetLeft - s.clientWidth / 2 + el.clientWidth / 2 }); }, [i]);
   const key = (v: Cup['venues'][number]) => `${c.year}-${v.name}-${v.lat}`, f = c.final;
   return <><div className="years" ref={strip} role="group" aria-label="Choose a tournament" onKeyDown={(e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = i + d; if (n < 0 || n >= cups.length) return; go(n); (e.currentTarget.children[n] as HTMLElement).focus(); }}>{cups.map((x, n) => <button type="button" key={x.year} aria-pressed={n === i} tabIndex={n === i ? 0 : -1} onClick={() => go(n)}>{x.year}</button>)}</div>
