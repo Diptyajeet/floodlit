@@ -1,4 +1,5 @@
 'use client';
+import { Go } from '@/components/ui/Go';
 import type { Match } from '@/lib/football/types';
 import type { MatchView } from '@/lib/football/stadiumState';
 import { clock } from '@/lib/football/time';
@@ -16,5 +17,5 @@ export function MatchRow({ m, v, tz, onPick }: { m: Match; v: MatchView; tz: str
     <span className="row-where"><span>{m.venue.name}{m.venue.stadiumId ? `, ${m.venue.city}` : ` (${m.venue.city})`}</span><span>{v.label}{m.rivalry ? ` · ${m.rivalry}` : ''}</span></span>
   </>);
   if (onPick) return <button type="button" className="row" onClick={() => onPick(m)}>{body}</button>;
-  return m.venue.stadiumId ? <a className="row" href={`/stadium/${m.venue.stadiumId}`}>{body}</a> : <div className="row">{body}</div>;
+  return m.venue.stadiumId ? <Go className="row" href={`/stadium/${m.venue.stadiumId}`}>{body}</Go> : <div className="row">{body}</div>;
 }

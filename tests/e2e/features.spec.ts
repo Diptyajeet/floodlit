@@ -24,3 +24,16 @@ test('the buttons on a stadium page stay where they are while it loads', async (
   await page.goto('/stadium/camp-nou'); const been = page.getByRole('button', { name: 'I have been here' }); await expect(been).toBeEnabled(); expect(Math.abs((await left(page)) - start)).toBeLessThan(3);
   await been.click(); await page.reload(); await expect(page.getByRole('button', { name: 'Visited', exact: true })).toBeEnabled(); expect(Math.abs((await left(page)) - start)).toBeLessThan(3);
 });
+
+test('the stadium page shows a model that turns and has a night', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'needs a graphics card'); await page.goto('/stadium/old-trafford'); const model = page.locator('.model'), before = await model.boundingBox();
+  await expect(model).toHaveAttribute('data-state', 'ready', { timeout: 25_000 }); await expect(model.locator('canvas')).toBeVisible(); expect(await model.boundingBox()).toEqual(before);
+  const night = model.getByRole('button'), was = await night.textContent(); await night.click(); await expect(night).not.toHaveText(was!); await page.getByRole('application', { name: /3D model/ }).press('ArrowLeft');
+});
+test('links inside the site change the page without a reload', async ({ page }) => {
+  await page.goto('/stadiums'); await page.evaluate(() => { (window as unknown as { kept: boolean }).kept = true; }); await page.locator('.grounds a').first().click(); await expect(page).toHaveURL(/\/stadium\//); await expect(page.locator('h1')).toBeVisible(); expect(await page.evaluate(() => (window as unknown as { kept?: boolean }).kept)).toBe(true);
+});
+test('the drawing comes back when the browser takes the graphics card away', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'needs a graphics card'); await page.goto('/stadium/old-trafford'); const model = page.locator('.model'); await expect(model).toHaveAttribute('data-state', 'ready', { timeout: 25_000 });
+  await model.locator('canvas').evaluate((c: HTMLCanvasElement) => c.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext()); await expect(model).toHaveAttribute('data-state', 'none'); await expect(model.locator('.plan')).toHaveCSS('opacity', '1');
+});

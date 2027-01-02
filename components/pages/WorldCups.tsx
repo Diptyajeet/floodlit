@@ -1,4 +1,5 @@
 'use client';
+import { Go } from '@/components/ui/Go';
 import { useEffect, useRef, useState } from 'react';
 import { PlaceGlobe } from '@/components/places/PlaceGlobe';
 export interface Cup { year: number; hosts: string; teams: number; matches: number | null; goals: number | null; venues: { name: string; id?: string; city?: string; lat: number; lng: number; final?: boolean }[]; final: { a: string; b: string; score: number[]; details: string; ground: string; city: string; crowd: string } | null; line: string; source: string; url: string }
@@ -13,6 +14,6 @@ export function WorldCups({ cups }: { cups: Cup[] }) {
       <div aria-live="polite"><h2 className="cup-title">{c.hosts} {c.year}</h2><p className="cup-line">{c.line}</p>
         {f ? <div className="cup-final"><p className="note">The final</p><p className="result"><span>{f.a}</span><b>{f.score[0]}–{f.score[1]}</b><span>{f.b}</span></p><p className="note">{f.details ? `${f.details}. ` : ''}{f.ground}, {f.city}{f.crowd ? `, before ${f.crowd} people` : ''}.</p></div> : null}
         <dl className="stats">{([['Teams', c.teams], ['Matches', c.matches], ['Goals', c.goals], ['Stadiums', c.venues.length]] as const).map(([k, v]) => v ? <div key={k}><dt>{k}</dt><dd>{v}</dd></div> : null)}</dl>
-        <h3>Stadiums</h3><ul className="venues">{[...c.venues].sort((a, b) => Number(!!b.final) - Number(!!a.final)).map((v) => <li key={key(v)}><button type="button" onClick={() => setOn(key(v))} aria-pressed={on === key(v)}>{v.name}</button><span>{[v.city, v.final ? (f ? 'the final' : 'the deciding match') : null].filter(Boolean).join(', ')}</span>{v.id ? <a href={`/stadium/${v.id}`} aria-label={`Stadium page of ${v.name}`}>Page</a> : null}</li>)}</ul>
+        <h3>Stadiums</h3><ul className="venues">{[...c.venues].sort((a, b) => Number(!!b.final) - Number(!!a.final)).map((v) => <li key={key(v)}><button type="button" onClick={() => setOn(key(v))} aria-pressed={on === key(v)}>{v.name}</button><span>{[v.city, v.final ? (f ? 'the final' : 'the deciding match') : null].filter(Boolean).join(', ')}</span>{v.id ? <Go href={`/stadium/${v.id}`} aria-label={`Stadium page of ${v.name}`}>Page</Go> : null}</li>)}</ul>
         <p className="source">Names are those used today. Source: <a href={c.url} rel="noopener">{c.source}, Wikipedia</a>.</p></div></div></>;
 }

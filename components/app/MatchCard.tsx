@@ -1,4 +1,5 @@
 'use client';
+import { Go } from '@/components/ui/Go';
 import { useEffect, useRef } from 'react';
 import { skyLine } from '@/lib/astro/sun';
 import { matchViewAt } from '@/lib/display';
@@ -36,9 +37,9 @@ export function Fixture({ m, at, tz, ahead, colours }: { m: Match; at: number; t
     </article>);
 }
 
-export function MatchCard({ ground, matches, next, at, now, tz, ahead, meta, replay, colours, trip, onClose, onTrip }: {
+export function MatchCard({ ground, matches, next, at, now, tz, ahead, meta, replay, colours, trip, fall, onClose, onTrip }: {
   ground: Ground; matches: Match[]; next: Match | null; at: number; now: number; tz: string; ahead: boolean; meta: FeedMeta | null; replay: boolean; colours: Record<string, string[]>;
-  trip: { km: number; from: string; shown: boolean } | null; onClose(): void; onTrip(): void;
+  trip: { km: number; from: string; shown: boolean } | null; fall: { low: boolean; go(): void } | null; onClose(): void; onTrip(): void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { ref.current?.focus({ preventScroll: true }); }, [ground.id, ground.name]);
@@ -51,7 +52,8 @@ export function MatchCard({ ground, matches, next, at, now, tz, ahead, meta, rep
       {v?.basis === 'city' ? <p className="note">Venue not confirmed. The match is placed at the city.</p> : null}
       {ground.tz ? <p className="sky">{skyLine(new Date(at), { ...ground, tz: ground.tz })}</p> : null}
       {trip ? <button type="button" className="trip" aria-pressed={trip.shown} onClick={onTrip}><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M3 13C12 1 28 1 37 13" /><circle cx="3" cy="13" r="2" /><circle cx="37" cy="13" r="2" /></svg><span>Away trip from {trip.from}: {Math.round(trip.km).toLocaleString('en-GB')} km</span></button> : null}
-      {ground.id || (matches[0] && !replay) ? <div className="actions">{ground.id ? <a className="button" href={`/stadium/${ground.id}`}>Open the stadium page</a> : null}{matches[0] && !replay ? <Share card={`/api/card/match/${encodeURIComponent(matches[0].id)}?day=${matches[0].date}`} link={`/?${new URLSearchParams({ at: `${(matches[0].kickoff ?? `${matches[0].date}T12:00`).slice(0, 16)}Z`, ...(ground.id ? { ground: ground.id } : {}) })}`} title={`${matches[0].home.name} against ${matches[0].away.name}`} /> : null}</div> : null}
+      {fall ? <button type="button" className="fly" aria-pressed={fall.low} onClick={fall.go}><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M4 14V7l5-3v10M12 14V2h6v12M21 14V8h5v6M29 14V5l6 2v7M1 14h38" /></svg><span>{fall.low ? 'Back up to the globe' : 'Fly down to the real streets'}</span></button> : null}
+      {ground.id || (matches[0] && !replay) ? <div className="actions">{ground.id ? <Go className="button" href={`/stadium/${ground.id}`}>Open the stadium page</Go> : null}{matches[0] && !replay ? <Share card={`/api/card/match/${encodeURIComponent(matches[0].id)}?day=${matches[0].date}`} link={`/?${new URLSearchParams({ at: `${(matches[0].kickoff ?? `${matches[0].date}T12:00`).slice(0, 16)}Z`, ...(ground.id ? { ground: ground.id } : {}) })}`} title={`${matches[0].home.name} against ${matches[0].away.name}`} /> : null}</div> : null}
       {matches[0] ? <p className="source">{sourceLine(matches[0], meta, now, replay)}</p> : null}
     </div>);
 }

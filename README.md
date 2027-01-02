@@ -17,22 +17,26 @@
 ## Features
 
 **Explore the globe**
+- A realistic Earth with mountains, sun on the sea, city lights, a glowing atmosphere and real clouds from one day
 - 7,540 stadiums in 211 countries and territories, with sunlight worked out from the real position of the sun
 - Fixtures for 17 leagues, including the Premier League, La Liga, the Brasileirão and the Indian Super League
 - Search, filters, match cards and a day bar for moving through time
 - Replay of a real recorded Saturday, always labelled as a replay
+- Fly down from space to the real streets around a ground, or let it surprise you with one
 - A full match list, so everything can be used without the globe
 
 **Read about the grounds**
 - 40 stadium stories, with a source beside each fact
 - An atlas of 23 men's World Cups, 24 derbies and 15 extreme grounds
-- A 3D view from inside the stadium
+- A 3D model of each of them by day and by night, with views from the air, the stands and the pitch
 
 **Make it yours**
 - Follow a club, download its fixtures as a calendar file and see its away trips
 - Keep a log of the grounds you have visited
 - Play a daily game: guess the ground
 - Share cards, crowd sound and a wall mode for big screens
+
+![The real streets around the Maracanã, with the stadium in gold](docs/streets.webp)
 
 | Stadium page | Step inside | On a phone |
 |:---:|:---:|:---:|

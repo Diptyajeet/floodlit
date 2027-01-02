@@ -18,29 +18,85 @@ export const earthFragment = `#version 300 es
 precision highp float;
 in vec2 v_ll;
 out vec4 o;
-uniform sampler2D u_day, u_night;
-uniform vec3 u_sun;
-uniform float u_alpha, u_even;
+uniform sampler2D u_day, u_night, u_relief, u_clouds;
+uniform vec3 u_sun, u_cam;
+uniform float u_alpha, u_even, u_detail, u_cloud, u_drift;
+vec3 film(vec3 x) { return clamp(x * (2.51 * x + 0.03) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
 void main() {
   vec2 r = radians(v_ll);
-  vec3 n = vec3(cos(r.y) * cos(r.x), cos(r.y) * sin(r.x), sin(r.y));
+  float cl = cos(r.y), sl = sin(r.y), cg = cos(r.x), sg = sin(r.x);
+  vec3 n = vec3(cl * cg, cl * sg, sl), east = vec3(-sg, cg, 0.0), north = vec3(-sl * cg, -sl * sg, cl);
+  vec3 view = normalize(u_cam - n);
   float s = dot(n, u_sun); // sine of the sun's height
-  vec2 uv = vec2((v_ll.x + 180.0) / 360.0, (90.0 - v_ll.y) / 180.0);
+  vec2 uv = vec2((v_ll.x + 180.0) / 360.0, (90.0 - v_ll.y) / 180.0), e = vec2(1.0 / 2900.0, 1.0 / 1450.0);
   vec3 day = texture(u_day, uv).rgb;
   float lum = dot(day, vec3(0.299, 0.587, 0.114));
-  // Sunlit ground stays calm: a little less colour and contrast than the photograph.
-  vec3 lit = mix(vec3(lum), day, 0.78) * (0.60 + 0.34 * clamp(s, 0.0, 1.0)) + vec3(0.012, 0.022, 0.024);
-  vec3 city = texture(u_night, uv).rgb;
-  float c = max(city.r, max(city.g, city.b));
-  // Night ground is the day picture in deep green shadow, so countries can still be found, with real city lights on top.
-  vec3 shadow = vec3(lum) * vec3(0.105, 0.15, 0.145) + vec3(0.008, 0.016, 0.017);
-  vec3 dark = shadow + vec3(0.78, 0.66, 0.48) * smoothstep(0.16, 0.95, c) * 0.62;
-  float night = 1.0 - smoothstep(-0.2079, 0.0, s); // 0 at the horizon, 1 when the sun is 12 degrees below
-  vec3 col = mix(lit, dark, night);
-  col += vec3(0.16, 0.075, 0.02) * exp(-pow((s + 0.045) / 0.06, 2.0)) * (0.35 + lum);
-  vec3 even = mix(vec3(lum), day, 0.7) * 0.72 + vec3(0.02, 0.03, 0.03);
+  // Terrain: the slope of the height picture tilts the ground, so mountains catch the light and throw shade.
+  float h = texture(u_relief, uv).r;
+  float wet = (1.0 - smoothstep(0.03, 0.13, h)) * u_detail;
+  vec2 slope = vec2(texture(u_relief, uv + vec2(e.x, 0.0)).r - texture(u_relief, uv - vec2(e.x, 0.0)).r, texture(u_relief, uv - vec2(0.0, e.y)).r - texture(u_relief, uv + vec2(0.0, e.y)).r);
+  slope *= u_detail * smoothstep(0.1, 0.2, h) * 2.3;
+  vec3 bump = normalize(n - east * slope.x - north * slope.y);
+  // Clouds of one real day, drifting slowly, with a shadow on the side away from the sun.
+  vec2 cuv = uv + vec2(u_drift, 0.0), away = vec2(dot(u_sun, east), -dot(u_sun, north)) * vec2(0.0016, 0.0032);
+  float cloud = texture(u_clouds, cuv).r * u_cloud, under = texture(u_clouds, cuv + away).r * u_cloud;
+  float sunUp = smoothstep(-0.06, 0.30, s), rough = clamp(dot(bump, u_sun), 0.0, 1.0);
+  // The photograph is display colour: work in light, then bring it back.
+  vec3 base = pow(mix(vec3(lum), day, 1.0), vec3(2.0));
+  base = mix(base, vec3(lum * lum) * vec3(0.30, 0.55, 0.75) + base * vec3(0.20, 0.34, 0.36) + vec3(0.001, 0.005, 0.012), wet);
+  vec3 warm = mix(vec3(1.0, 0.62, 0.36), vec3(1.0, 0.975, 0.93), smoothstep(0.0, 0.35, s));
+  vec3 lit = base * (vec3(0.10, 0.13, 0.17) * sunUp + warm * (0.12 * sunUp + 1.55 * rough * sunUp)) * (1.0 - 0.55 * under);
+  vec3 mid = normalize(view + u_sun); float shine = max(dot(n, mid), 0.0);
+  lit += warm * wet * sunUp * (pow(shine, 180.0) * 0.42 + pow(shine, 22.0) * 0.085) * (1.0 - under);
+  lit = mix(lit, warm * (0.10 + 0.80 * clamp(s * 1.25, 0.0, 1.0)) * sunUp + vec3(0.02, 0.026, 0.035) * sunUp, cloud * 0.90);
+  vec3 col = pow(film(lit * 1.02), vec3(0.476));
+  // Night: the same land in deep shadow, so countries can still be found, with real city lights on top.
+  vec3 city = texture(u_night, uv).rgb; float c = max(city.r, max(city.g, city.b));
+  vec3 dark = mix(vec3(lum) * vec3(0.15, 0.18, 0.21) + vec3(0.012, 0.016, 0.02), vec3(lum) * vec3(0.03, 0.05, 0.08), wet) * (1.0 + 1.6 * (dot(bump, normalize(n + east * 0.5 + north * 0.5)) - dot(n, normalize(n + east * 0.5 + north * 0.5)))) + vec3(0.006, 0.010, 0.019);
+  float town = smoothstep(0.14, 0.9, c); dark += (vec3(1.0, 0.72, 0.38) * town + vec3(0.35, 0.30, 0.24) * town * town) * 0.78 * (1.0 - 0.6 * cloud);
+  dark = mix(dark, vec3(0.075, 0.09, 0.115), cloud * 0.5);
+  float night = 1.0 - smoothstep(-0.2079, 0.02, s); // 1 when the sun is 12 degrees below the horizon
+  col = mix(col, dark, night);
+  // Air: thin in the middle, blue and thick towards the edge, orange where the sun is low.
+  float edge = 1.0 - clamp(dot(n, view), 0.0, 1.0), air = pow(edge, 2.6), dusk = exp(-pow((s + 0.03) / 0.10, 2.0));
+  vec3 sky = mix(vec3(0.34, 0.60, 0.95) * smoothstep(-0.18, 0.35, s), vec3(1.0, 0.50, 0.22), dusk * 0.55);
+  col += sky * air * (0.52 * smoothstep(-0.3, 0.2, s) + 0.05) + vec3(0.16, 0.07, 0.02) * dusk * 0.45 * (0.35 + lum);
+  float side = dot(bump, normalize(n * 0.9 - east * 0.55 + north * 0.65)) / dot(n, normalize(n * 0.9 - east * 0.55 + north * 0.65));
+  vec3 even = (mix(vec3(lum), day, 0.9) * 0.86 + vec3(0.02, 0.03, 0.04)) * mix(1.0, side, 0.85) + vec3(0.10, 0.2, 0.34) * air;
   col = mix(col, even, u_even);
   o = vec4(col, 1.0) * u_alpha;
+}`;
+
+/** Space: everything around the Earth. Stars, and the glow of the air where a line of sight passes just above the ground. */
+export const spaceVertex = `#version 300 es
+layout(location=0) in vec2 a_pos;
+out vec2 v_p;
+void main() { v_p = a_pos; gl_Position = vec4(a_pos, 0.0, 1.0); }`;
+
+export const spaceFragment = `#version 300 es
+precision highp float;
+in vec2 v_p;
+out vec4 o;
+uniform mat4 u_back;
+uniform vec3 u_cam, u_sun;
+uniform float u_even, u_px;
+float hash(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float stars(vec3 d, float cells, float rare) {
+  vec3 q = d * cells, id = floor(q); float k = hash(id); if (k < rare) return 0.0;
+  vec3 at = vec3(hash(id + 7.1), hash(id + 3.7), hash(id + 9.3)) * 0.6 + 0.2;
+  float far = length(cross(at + id, d)), size = cells * u_px * (0.5 + 0.7 * hash(id + 1.3));
+  return (1.0 - smoothstep(size * 0.4, size * 1.3, far)) * (0.25 + 0.75 * pow(hash(id + 5.5), 3.0));
+}
+void main() {
+  vec4 f = u_back * vec4(v_p, 1.0, 1.0); vec3 d = normalize(f.xyz / f.w - u_cam);
+  float t = -dot(u_cam, d); vec3 p = u_cam + t * d; float high = length(p) - 1.0;
+  vec3 col = vec3(0.008, 0.013, 0.022) + vec3(0.92, 0.95, 1.0) * (stars(d, 90.0, 0.9) + stars(d, 46.0, 0.965)) * 0.8 * smoothstep(0.01, 0.12, high);
+  if (t > 0.0) {
+    float s = dot(normalize(p), u_sun), up = mix(smoothstep(-0.32, 0.30, s), 0.7, u_even), dusk = exp(-pow((s + 0.06) / 0.14, 2.0)) * (1.0 - u_even), a = max(high, 0.0);
+    vec3 tint = mix(vec3(0.26, 0.55, 1.0), vec3(1.0, 0.50, 0.24), dusk * 0.5);
+    col += tint * (exp(-a * 75.0) * 0.66 + exp(-a * 17.0) * 0.15) * (up * 0.95 + 0.05);
+  }
+  o = vec4(col, 1.0);
 }`;
 
 /** Every stadium. One square per ground, drawn from above: a pitch, its stand and four floodlight towers. */
@@ -58,12 +114,13 @@ flat out vec4 v_look;
 flat out vec4 v_more;
 void main() {
   float shown = smoothstep(a_more.w - 0.35, a_more.w + 0.05, u_zoom);
+  shown *= 1.0 - smoothstep(13.9, 14.9, u_zoom); // in the streets the real building takes over
   vec4 c = projectTile(a_at);
   float grow = 1.0 + 0.16 * max(0.0, u_zoom - 2.0);
   // A match in play is a small spark from any distance. Its full drawing comes at its own zoom level.
   bool playing = a_look.y > 1.5 && a_look.y < 5.5;
   float px = a_look.x * min(grow, 2.6) * (playing ? 0.42 + 0.58 * shown : 0.5 + 0.5 * shown);
-  if (playing) shown = max(shown, 0.9);
+  if (playing) shown = max(shown, 0.9 * (1.0 - smoothstep(13.9, 14.9, u_zoom)));
   float reach = a_look.y < 0.5 ? 1.6 : 4.2;
   v_p = a_corner * reach;
   v_look = a_look; v_look.x = px;

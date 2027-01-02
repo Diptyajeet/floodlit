@@ -41,12 +41,12 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   const [globe, setGlobe] = useState<Globe | null>(null), [glState, setGlState] = useState<'loading' | 'ready' | 'none'>('loading');
   const [chosen, setChosen] = useState<string | null>(null), [extra, setExtra] = useState<Ground | null>(null);
   const [panel, setPanel] = useState<'none' | 'list' | 'options'>('none');
-  const [comp, setComp] = useState(''), [onlyLive, setOnlyLive] = useState(false), [equal, setEqual] = useState(false), [even, setEven] = useState(false), [arcs, setArcs] = useState(false), [turning, setTurning] = useState(false), [trip, setTrip] = useState<string | null>(null);
+  const [comp, setComp] = useState(''), [onlyLive, setOnlyLive] = useState(false), [equal, setEqual] = useState(false), [even, setEven] = useState(false), [clouds, setClouds] = useState(true), [low, setLow] = useState(false), [arcs, setArcs] = useState(false), [turning, setTurning] = useState(false), [trip, setTrip] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null), small = useRef(new Map<string, Small>());
   const [say, setSay] = useState(''), [wall, setWall] = useState(firstWall), [sound, setSound] = useState(false), [want, setWant] = useState(firstGround), [clubNext, setClubNext] = useState('');
   const [club, , clubRead] = useStored<string | null>(CLUB_KEY, null), plainStart = !firstGround && firstAt === null && firstMode === 'real' && !firstWall;
 
-  useEffect(() => { void fetch('/data/clubs.json').then((r) => r.json()).then(setClubs).catch(() => undefined); setEqual(read('floodlit.equal') === '1'); setEven(read('floodlit.even') === '1'); }, []);
+  useEffect(() => { void fetch('/data/clubs.json').then((r) => r.json()).then(setClubs).catch(() => undefined); setEqual(read('floodlit.equal') === '1'); setEven(read('floodlit.even') === '1'); setClouds(read('floodlit.clouds') !== '0'); }, []);
 
   const ahead = !replay && t.chosen !== null && at > real + 60_000;
   const minuteAt = replay || t.playing ? at : Math.floor(at / 5000) * 5000;
@@ -75,6 +75,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
 
   useEffect(() => { globe?.setTime(new Date(at)); }, [globe, Math.floor(at / (t.playing ? 20_000 : 60_000))]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { globe?.setEven(even); }, [globe, even]);
+  useEffect(() => { globe?.setClouds(clouds); }, [globe, clouds]);
   const lights = useMemo<Light[]>(() => {
     const l = groups.map((g) => { const v = g.matches[0]!.venue; return { id: g.key, lat: v.lat, lng: v.lng, state: g.view.state, intensity: g.view.intensity, size: g.size, minZoom: g.minZoom, goal: g.view.goalFlash, chosen: g.key === chosen }; });
     if (extra && !groups.some((g) => g.key === extra.id)) l.push({ id: extra.id ?? '', lat: extra.lat, lng: extra.lng, state: 'dark', intensity: 0, size: 8, minZoom: 0, goal: false, chosen: true });
@@ -94,7 +95,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
 
   /* ---------- choosing ---------- */
   const open = useCallback((key: string | null, fly = false) => {
-    setTrip(null); setChosen(key); globe?.pad(!!key); if (!key) { setExtra(null); return; }
+    setTrip(null); setLow(false); setChosen(key); globe?.pad(!!key); if (!key) { setExtra(null); return; }
     const g = groupsRef.current.find((x) => x.key === key), s = small.current.get(key); if (!g && s) setExtra({ id: s[0], name: s[1], city: s[2], lat: s[3], lng: s[4], ...(s[6] ? { capacity: s[6] } : {}) }); else setExtra(null);
     if (window.innerWidth < 900) setPanel('none');
     const p = g?.matches[0]?.venue ?? (s ? { lat: s[3], lng: s[4] } : null); if (p && globe) { globe.setSpin(false); if (fly) globe.flyTo(p.lat, p.lng, Math.max(globe.map.getZoom(), 4.2)); }
@@ -102,12 +103,16 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
   const groupsRef = useRef(groups); groupsRef.current = groups;
   const pickRef = useRef<(id: string | null) => void>(() => undefined); pickRef.current = (id) => open(id);
   const pickEntry = useCallback((e: Entry) => { small.current.set(e[0], [e[0], e[1], e[2] || e[3], e[4], e[5], e[6], e[7]]); setComp(''); setOnlyLive(false); open(e[0], true); }, [open]);
+  // Down to the streets around a ground, and back up again.
+  const fall = (p: Ground) => { if (!globe) return; setTrip(null); if (low) globe.flyTo(p.lat, p.lng, 4.6); else globe.descend(p.lat, p.lng); setLow(!low); };
+  const last = useRef('');
+  const surprise = () => { const all = [...small.current.values()].filter((s) => s[5] === 'A' && s[0] !== last.current), s = all[Math.floor(Math.random() * all.length)]; if (!s) return; last.current = s[0]; setComp(''); setOnlyLive(false); open(s[0], true); };
   // Open on the place where the most is happening, then turn slowly until the visitor takes over.
   const opened = useRef(false);
   useEffect(() => {
     if (opened.current || glState !== 'ready' || !globe || !feed.loaded || !clubRead) return; opened.current = true; if (club && plainStart) return;
     const top = groups.find((g) => ['live', 'half-time', 'in-progress', 'warming'].includes(g.view.state)) ?? groups[0], v = top?.matches[0]?.venue;
-    if (v && !firstGround) globe.map.jumpTo({ center: [v.lng + 14, Math.max(-25, Math.min(34, v.lat * 0.72))] });
+    if (v && !firstGround) globe.arrive(v.lng + 14, Math.max(-25, Math.min(34, v.lat * 0.72)));
     if (!firstGround && read('floodlit.still') !== '1' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { globe.setSpin(true); setTurning(true); }
   }, [glState, globe, feed.loaded, groups, firstGround, club, clubRead, plainStart]);
   // With a club chosen, open on its next match instead.
@@ -176,6 +181,7 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
           <button type="button" aria-expanded={panel === 'list'} onClick={() => setPanel(panel === 'list' ? 'none' : 'list')}>Match list</button>
           <button type="button" aria-expanded={panel === 'options'} onClick={() => setPanel(panel === 'options' ? 'none' : 'options')}>Filters{comp || onlyLive ? ' on' : ''}</button>
           <button type="button" onClick={replay ? goNow : goReplay}>{replay ? 'Leave replay' : 'Watch a replay'}</button>
+          {glState === 'ready' ? <button type="button" onClick={surprise}>Surprise me</button> : null}
         </div>
       </div>
       <Search onPick={pickEntry} />
@@ -186,13 +192,14 @@ function Ready({ tz, mode: firstMode, at: firstAt, ground: firstGround, away, wa
         <label className="check"><input type="checkbox" checked={arcs} onChange={(e) => setArcs(e.target.checked)} /><span>Show away trips<small>From the away club’s home to the ground</small></span></label>
         <label className="check"><input type="checkbox" checked={even} onChange={(e) => { setEven(e.target.checked); save('floodlit.even', e.target.checked ? '1' : '0'); }} /><span>Even light<small>No night side, easier to read</small></span></label>
         {glState === 'ready' ? <label className="check"><input type="checkbox" checked={turning} onChange={(e) => { setTurning(e.target.checked); globe?.setSpin(e.target.checked); save('floodlit.still', e.target.checked ? '0' : '1'); }} /><span>Turn the Earth slowly</span></label> : null}
+        {glState === 'ready' ? <label className="check"><input type="checkbox" checked={clouds} onChange={(e) => { setClouds(e.target.checked); save('floodlit.clouds', e.target.checked ? '1' : '0'); }} /><span>Clouds<small>A NASA picture of 19 September 2026, not today’s weather</small></span></label> : null}
         {glState === 'ready' ? <label className="check"><input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} /><span>Crowd sound<small>Made by your browser. Louder near matches in play</small></span></label> : null}
         {glState === 'ready' ? <button type="button" className="ghost" onClick={() => { setPanel('none'); open(null); setWall(true); }}>Wall mode<small>Full screen, no controls</small></button> : null}
       </section> : null}
       {glState === 'ready' ? <div className="zoom"><button type="button" aria-label="Zoom in" onClick={() => globe?.zoomBy(1)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" /></svg></button><button type="button" aria-label="Zoom out" onClick={() => globe?.zoomBy(-1)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" /></svg></button></div> : null}
       {panel === 'list' ? <section className="panel listing" aria-label="Match list"><header><h2>{replay ? 'Recorded matches' : longDate(day)}</h2><button type="button" className="icon" onClick={() => setPanel('none')} aria-label="Close the list"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg></button></header>
         {shown.length ? <MatchList matches={shown} at={minuteAt} tz={tz} ahead={ahead} onPick={(m) => open(groupKey(m), true)} /> : <p className="note">{!feed.loaded ? (feed.failed ? 'Matches could not load. Trying again by itself.' : 'Loading…') : onlyLive ? 'Nothing is being played right now.' : 'No matches in our leagues on this day.'}</p>}</section> : null}
-      {ground ? <MatchCard ground={ground} matches={group?.matches ?? []} next={next} at={minuteAt} now={real} tz={tz} ahead={ahead} meta={feed.meta} replay={replay} colours={Object.fromEntries(Object.entries(clubs).flatMap(([k, c]) => (c.c ? [[k, c.c]] : [])))} trip={tripInfo && main && tripInfo.km > 5 ? { km: tripInfo.km, from: tripInfo.from, shown: trip === main.id } : null} onTrip={toggleTrip} onClose={() => open(null)} /> : null}
+      {ground ? <MatchCard ground={ground} matches={group?.matches ?? []} next={next} at={minuteAt} now={real} tz={tz} ahead={ahead} meta={feed.meta} replay={replay} colours={Object.fromEntries(Object.entries(clubs).flatMap(([k, c]) => (c.c ? [[k, c.c]] : [])))} trip={tripInfo && main && tripInfo.km > 5 ? { km: tripInfo.km, from: tripInfo.from, shown: trip === main.id } : null} onTrip={toggleTrip} fall={glState === 'ready' && v?.basis !== 'city' ? { low, go: () => fall(ground) } : null} onClose={() => open(null)} /> : null}
       <div className="bottom"><DayBar day={replay ? '2026-09-19' : day} today={today} counts={counts} at={at} tz={tz} {...(replay ? { span: [REPLAY_START, REPLAY_END] as [number, number] } : {})} isNow={isNow} playing={t.playing} replay={replay} lastDay={lastDay} onDay={setDay} onTime={(x) => t.choose(x)} onNow={goNow} onPlay={play} />
       <p className="credit"><span>Earth: NASA.</span> <span>Map: <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></p></div>
       {wall && globe && glState === 'ready' ? <Wall globe={globe} groups={groups} at={minuteAt} tz={tz} replay={replay} next={soon} onLeave={() => setWall(false)} /> : null}

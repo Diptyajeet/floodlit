@@ -22,3 +22,14 @@ test('crowd sound is off until asked for, and grows near a match', async ({ page
   await page.goto('/?mode=replay&at=2026-09-19T14:40:00Z'); await ready(page); const level = () => page.evaluate(() => (window as unknown as { __crowd?: { now: number } }).__crowd?.now ?? null); expect(await level()).toBeNull(); await page.getByRole('button', { name: /Filters/ }).click(); await page.getByLabel(/Crowd sound/).check(); await expect.poll(level).not.toBeNull();
   const move = (z: number) => page.evaluate((zoom) => (window as unknown as { __globe: { flyTo(a: number, b: number, c: number): void; map: { jumpTo(o: object): void } } }).__globe.map.jumpTo({ center: [-1.5, 53], zoom }), z); await move(1.2); await page.waitForTimeout(700); const far = (await level())!; await move(6); await expect.poll(level).toBeGreaterThan(far);
 });
+
+test('fly down to the streets and back up', async ({ page }) => {
+  await page.goto('/?ground=anfield'); await ready(page); const view = () => page.evaluate(() => { const m = (window as unknown as { __globe: { map: { getZoom(): number; getPitch(): number } } }).__globe.map; return [m.getZoom(), m.getPitch()] as const; });
+  await page.getByRole('button', { name: 'Fly down to the real streets' }).click(); await expect.poll(async () => (await view())[0], { timeout: 15_000 }).toBeGreaterThan(15); expect((await view())[1]).toBeGreaterThan(40);
+  await page.getByRole('button', { name: 'Back up to the globe' }).click(); await expect.poll(async () => (await view())[0], { timeout: 15_000 }).toBeLessThan(5); expect((await view())[1]).toBe(0);
+});
+test('surprise me opens a ground, and clouds can be turned off for good', async ({ page }) => {
+  await page.goto('/'); await ready(page); await expect.poll(async () => { await page.getByRole('button', { name: 'Surprise me' }).click(); return page.getByRole('link', { name: 'Open the stadium page' }).count(); }).toBe(1);
+  await page.getByRole('button', { name: 'Close', exact: true }).click(); await page.getByRole('button', { name: /Filters/ }).click(); const clouds = page.getByRole('checkbox', { name: /Clouds/ }); await expect(clouds).toBeChecked(); await clouds.uncheck();
+  await page.reload(); await ready(page); await page.getByRole('button', { name: /Filters/ }).click(); await expect(page.getByRole('checkbox', { name: /Clouds/ })).not.toBeChecked();
+});

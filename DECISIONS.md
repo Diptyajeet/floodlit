@@ -15,3 +15,7 @@
 - **Rules for the React Compiler are off in ESLint**, because the compiler is not used. The ordinary hook rules are errors.
 - **Small globes start after the page has settled and have no night texture**, which makes the atlas pages faster.
 - **1950 has no final** in the World Cup pages, because that tournament ended with a group.
+- **The clouds are one real day, not live weather.** They come from the same Saturday as the replay. The filters and How it works both say so.
+- **Stadium models are built by rules from facts already in the project.** No ground gets details that we have no source for.
+- **On phones and with data saving on, the 3D model waits for a button**, so that the page stays light.
+- **Flying down shows the map's own building shapes.** The large building at the ground's position is coloured gold and raised by 9 m so that it stands out.

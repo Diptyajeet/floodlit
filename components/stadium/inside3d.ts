@@ -1,58 +1,39 @@
-// A stadium shaped from four facts: capacity, tiers, roof and outline. An illustration, not a replica.
+// Shows the stadium model from the air or from a seat. It draws only when something moves.
 import * as T from 'three';
-import type { Shape } from './Plan';
-export type Seat = 'main' | 'goal' | 'top' | 'side' | 'centre';
-export interface Inside { view(s: Seat): void; night(v: boolean): void; look(dx: number, dy: number): void; destroy(): void }
-const sp = (a: number, n: number): [number, number] => { const c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.abs(c) ** (2 / n), Math.sign(s) * Math.abs(s) ** (2 / n)]; };
-const SEG = 160;
-function pitchTexture() {
-  const c = document.createElement('canvas'); c.width = 1260; c.height = 816; const g = c.getContext('2d')!, k = 12;
-  for (let i = 0; i < 14; i++) { g.fillStyle = i % 2 ? '#2f7a45' : '#35854c'; g.fillRect((i * c.width) / 14, 0, c.width / 14 + 1, c.height); }
-  g.strokeStyle = '#f2f4ee'; g.lineWidth = 2.2; const r = (x: number, y: number, w: number, h: number) => g.strokeRect(x * k, y * k, w * k, h * k); r(0.1, 0.1, 104.8, 67.8); g.beginPath(); g.moveTo(52.5 * k, 0); g.lineTo(52.5 * k, 816); g.stroke(); g.beginPath(); g.arc(52.5 * k, 34 * k, 9.15 * k, 0, 7); g.stroke();
-  for (const x of [0, 88.5]) r(x, 13.84, 16.5, 40.32); for (const x of [0, 99.5]) r(x, 24.84, 5.5, 18.32); for (const [x, a] of [[11, -0.925], [94, Math.PI - 0.925]] as const) { g.beginPath(); g.arc(x * k, 34 * k, 9.15 * k, a, a + 1.85); g.stroke(); g.fillStyle = '#f2f4ee'; g.beginPath(); g.arc(x * k, 34 * k, 3, 0, 7); g.fill(); }
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-function crowdTexture() {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d')!; g.fillStyle = '#26332d'; g.fillRect(0, 0, 512, 128); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, tones = ['#c9c4b4', '#8d9a92', '#5d6b64', '#a98f6a', '#73564a', '#39453f', '#e6e1d0', '#4c6375'];
-  for (let y = 0; y < 16; y++) { g.fillStyle = '#1b2621'; g.fillRect(0, y * 8 + 7, 512, 1); for (let x = 0; x < 85; x++) { if (rnd() < 0.1) continue; g.fillStyle = tones[Math.floor(rnd() * tones.length)]!; g.fillRect(x * 6 + 1, y * 8 + 2, 3.6, 5); g.fillStyle = '#b08a6c'; g.fillRect(x * 6 + 1.8, y * 8, 2, 2.4); } }
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t;
-}
-export function buildInside(box: HTMLElement, capacity: number, shape: Shape, o: { night: boolean; reduced: boolean }): Inside {
-  const n = { bowl: 3.2, box: 9, oval: 2.15, horseshoe: 2.4 }[shape.form], gap = shape.track ? 24 : 8, depth = 14 + Math.sqrt(capacity) * 0.215, a0 = 54 + gap, b0 = 35.5 + gap * (shape.track ? 0.95 : 1), flat = shape.form === 'horseshoe' ? 34 + gap : Infinity;
-  const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.domElement.setAttribute('aria-hidden', 'true'); box.appendChild(renderer.domElement);
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(62, 1, 0.1, 1500), sky = new T.HemisphereLight('#cfe3f5', '#40523f', 1), sun = new T.DirectionalLight('#fff3d8', 1); sun.position.set(120, 200, 80); scene.add(sky, sun);
-  const ground = new T.Mesh(new T.CircleGeometry(700, 48), new T.MeshLambertMaterial({ color: '#2a322d' })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.25; scene.add(ground);
-  const grass = new T.Mesh(new T.PlaneGeometry(130, 88), new T.MeshLambertMaterial({ color: '#2c7041' })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.02;
-  const pitch = new T.Mesh(new T.PlaneGeometry(105, 68), new T.MeshLambertMaterial({ map: pitchTexture() })); pitch.rotation.x = -Math.PI / 2; pitch.position.y = 0.02; scene.add(grass, pitch);
-  const at = (i: number, d: number): [number, number] => { const [c, s] = sp((i / SEG) * Math.PI * 2, n); return [c * (a0 + d), Math.min(s * (b0 + d * 0.94), flat + d * 0.12)]; };
-  const strip = (d0: number, y0: number, d1: number, y1: number, mat: T.Material, rows = 0) => {
-    const p: number[] = [], uv: number[] = [], ix: number[] = []; let run = 0;
-    for (let i = 0; i <= SEG; i++) { const [x0, z0] = at(i, d0), [x1, z1] = at(i, d1); if (i) { const q = at(i - 1, (d0 + d1) / 2), r = at(i, (d0 + d1) / 2); run += Math.hypot(r[0] - q[0], r[1] - q[1]); } p.push(x0, y0, z0, x1, y1, z1); uv.push(run / 44, 0, run / 44, rows / 16); if (i < SEG) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 2, i * 2 + 1, i * 2 + 3); }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); const m = new T.Mesh(g, mat); scene.add(m); return m;
+import { buildStadium, type StadiumOptions } from './build3d';
+export type Seat = 'air' | 'main' | 'goal' | 'top' | 'side' | 'centre';
+export interface Inside { view(s: Seat): void; night(v: boolean): void; look(dx: number, dy: number): void; zoom(k: number): void; destroy(): void }
+export interface ViewOptions extends StadiumOptions { night: boolean; reduced: boolean; start?: Seat; /** Turn a little when the picture first appears. */ sweep?: boolean; /** The browser took the graphics card away. */ onLost?(): void }
+const RAD = Math.PI / 180, clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v)), ease = (k: number) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
+export async function buildInside(box: HTMLElement, o: ViewOptions): Promise<Inside> {
+  // Browsers may take the graphics card away at any moment. Ours listens first, so that the page can go back to the drawing.
+  const canvas = document.createElement('canvas'); let lost = false, gone = () => { lost = true; }; canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); e.stopImmediatePropagation(); gone(); });
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }), release = () => gl?.getExtension('WEBGL_lose_context')?.loseContext(); if (!gl || gl.isContextLost() || !gl.getShaderPrecisionFormat(gl.VERTEX_SHADER, gl.HIGH_FLOAT)) throw new Error('No WebGL');
+  const renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: true }); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, o.light ? 1.5 : 2)); renderer.domElement.setAttribute('aria-hidden', 'true');
+  let m; try { m = await buildStadium(renderer, o); m.night(o.night); if (!lost) await renderer.compileAsync(m.scene, new T.PerspectiveCamera()); if (lost) throw new Error('WebGL was lost'); } catch (e) { renderer.dispose(); release(); throw e; } box.appendChild(renderer.domElement);
+  const cam = new T.PerspectiveCamera(50, 1, 0.3, 5000), { seats } = m;
+  const far = (m.radius * 2.95), orbit = { a: -56 * RAD, e: 27 * RAD, r: far }, goal = { ...orbit }, aim = { yaw: 0, tilt: 0 }, want = { yaw: 0, tilt: 0 }; let mode: Seat = o.start ?? 'main', move: { p: T.Vector3; q: T.Quaternion; fov: number; t: number; ms: number } | null = null, sweep = 0, raf = 0, dead = false, last = 0, narrow = false;
+  const pos = new T.Vector3(), rot = new T.Quaternion(), turn = new T.Euler(0, 0, 0, 'YXZ'), probe = new T.PerspectiveCamera();
+  const fov = () => (mode === 'air' ? (narrow ? 50 : 36) : narrow ? 78 : 62);
+  const stand = () => { if (mode === 'air') { pos.set(Math.sin(orbit.a) * Math.cos(orbit.e), Math.sin(orbit.e), Math.cos(orbit.a) * Math.cos(orbit.e)).multiplyScalar(orbit.r); pos.y += 4; probe.position.copy(pos); probe.lookAt(0, m.top[1] * 0.22, 0); rot.copy(probe.quaternion); } else { pos.set(...seats[mode][0]); rot.setFromEuler(turn.set(aim.tilt, aim.yaw, 0)); } };
+  const face = (s: Seat) => { mode = s; if (s === 'air') return; const [p, q] = seats[s], v = new T.Vector3(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize(); aim.yaw = want.yaw = Math.atan2(-v.x, -v.z); aim.tilt = want.tilt = Math.asin(v.y); };
+  const draw = (t: number) => {
+    raf = 0; if (dead) return; const dt = last ? Math.min(60, t - last) : 16; last = t; const k = o.reduced ? 1 : 1 - Math.exp(-dt * 0.011); let busy = false;
+    const near = <K extends string>(x: Record<K, number>, y: Record<K, number>, key: K) => { const d = y[key] - x[key]; if (Math.abs(d) < 1e-4) x[key] = y[key]; else { x[key] += d * k; busy = true; } };
+    if (sweep) { const q = Math.min(1, (t - sweep) / 3800); goal.a = orbit.a = (-56 - 70 * (1 - (1 - (1 - q) ** 3))) * RAD; if (q >= 1) sweep = 0; busy = true; }
+    near(orbit, goal, 'a'); near(orbit, goal, 'e'); near(orbit, goal, 'r'); near(aim, want, 'yaw'); near(aim, want, 'tilt'); stand();
+    if (move) { const q = Math.min(1, (t - move.t) / move.ms), e = ease(q); cam.position.lerpVectors(move.p, pos, e); cam.position.y += Math.sin(Math.PI * e) * (move.ms > 1200 ? m.roofTop * 0.9 : 7); cam.quaternion.slerpQuaternions(move.q, rot, e); cam.fov = move.fov + (fov() - move.fov) * e; if (q >= 1) move = null; busy = true; } else { cam.position.copy(pos); cam.quaternion.copy(rot); cam.fov = fov(); }
+    cam.updateProjectionMatrix(); renderer.render(m.scene, cam); if (busy) ask(); else last = 0;
   };
-  if (shape.track) { const t = new T.Shape(), h = new T.Path(); for (let i = 0; i <= SEG; i++) { const [c, s] = sp((i / SEG) * Math.PI * 2, 2.6), f = i ? 'lineTo' : 'moveTo'; t[f](c * (a0 - 1.5), s * (b0 - 1.5)); h[f](c * (a0 - 11), s * (b0 - 11)); } t.holes.push(h); const m = new T.Mesh(new T.ShapeGeometry(t), new T.MeshLambertMaterial({ color: '#9a4b35' })); m.rotation.x = -Math.PI / 2; scene.add(m); }
-  const crowd = new T.MeshLambertMaterial({ map: crowdTexture(), side: T.DoubleSide }), wall = new T.MeshLambertMaterial({ color: '#8d958f', side: T.DoubleSide }), dark = new T.MeshLambertMaterial({ color: '#3a443f', side: T.DoubleSide });
-  let y = 1.1, d = 0; strip(0, 0, 0, y, wall); const step = depth / shape.tiers, tops: [number, number][] = [];
-  for (let k = 0; k < shape.tiers; k++) { const slope = 0.42 + k * 0.17, d1 = d + step * 0.94, y1 = y + step * 0.94 * slope; strip(d, y, d1, y1, crowd, Math.round(step / 0.85)); tops.push([d1, y1]); if (k < shape.tiers - 1) { strip(d1, y1, d1, y1 + 3.4, wall); d = d1 - step * 0.1; y = y1 + 3.4; strip(d1, y1 + 3.4, d, y, dark); } }
-  const [dTop, yTop] = tops.at(-1)!; strip(dTop, yTop, dTop + 3, yTop, wall); strip(dTop + 3, yTop + 1.2, dTop + 3, -0.2, dark);
-  const roof = new T.MeshLambertMaterial({ color: '#dfe3dc', side: T.DoubleSide, transparent: true, opacity: 0.94 }), yr = yTop + 9;
-  if (shape.roof === 'full' || shape.roof === 'closing') { strip(depth * (shape.roof === 'closing' ? 0.12 : 0.34), yr + 2, dTop + 5, yr, roof); for (let i = 0; i < SEG; i += 8) { const [x, z] = at(i, dTop + 3), m = new T.Mesh(new T.BoxGeometry(0.7, 9.4, 0.7), dark); m.position.set(x, yTop + 4.6, z); scene.add(m); } }
-  if (shape.roof === 'sides' || shape.roof === 'main') for (const s of shape.roof === 'sides' ? [-1, 1] : [-1]) { const m = new T.Mesh(new T.BoxGeometry((a0 + depth) * 1.4, 0.8, depth * 0.66), roof), z = Math.min(b0 + dTop * 0.94 - depth * 0.24, flat + 6); m.position.set(0, yr, s * z); m.rotation.x = s * 0.06; scene.add(m); for (let i = -4; i <= 4; i++) { const p = new T.Mesh(new T.BoxGeometry(0.7, 9.4, 0.7), dark); p.position.set((i / 4) * (a0 + depth) * 0.66, yTop + 4.4, s * Math.min(b0 + (dTop + 2) * 0.94, flat + dTop * 0.12 + 2)); scene.add(p); } }
-  const white = new T.MeshLambertMaterial({ color: '#f4f5f0' });
-  for (const s of [-1, 1]) { for (const z of [-3.66, 3.66]) { const p = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 2.44), white); p.position.set(s * 52.5, 1.22, z); scene.add(p); } const b = new T.Mesh(new T.CylinderGeometry(0.07, 0.07, 7.4), white); b.rotation.x = Math.PI / 2; b.position.set(s * 52.5, 2.44, 0); scene.add(b); const net = new T.Mesh(new T.BoxGeometry(2, 2.4, 7.3, 4, 5, 14), new T.MeshBasicMaterial({ color: '#dfe3dc', wireframe: true, transparent: true, opacity: 0.22 })); net.position.set(s * 53.5, 1.2, 0); scene.add(net); }
-  // Masts at the corners, or lamps along the inner edge of a full roof.
-  const lampMat = new T.MeshBasicMaterial({ color: '#fff6dd' }), lamps: T.Mesh[] = [], beams: T.SpotLight[] = [], ring = shape.roof === 'full' || shape.roof === 'closing';
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * (a0 + depth * 0.82), z = sz * Math.min(b0 + depth * 0.8, flat + 12), h = yTop + (ring ? 8 : 20); if (!ring) { const m = new T.Mesh(new T.CylinderGeometry(0.5, 1, h), dark); m.position.set(x, h / 2, z); scene.add(m); const l = new T.Mesh(new T.BoxGeometry(7, 4.4, 0.6), lampMat); l.position.set(x, h + 1.6, z); l.lookAt(0, 0, 0); scene.add(l); lamps.push(l); } const b = new T.SpotLight('#fff4dc', 0, 0, 1.05, 0.7, 0); b.position.set(x, h + 2, z); b.target.position.set(sx * 18, 0, 0); scene.add(b, b.target); beams.push(b); }
-  if (ring) for (let i = 0; i < SEG; i += 5) { const [x, z] = at(i, depth * (shape.roof === 'closing' ? 0.16 : 0.38)), l = new T.Mesh(new T.BoxGeometry(2.6, 0.5, 1), lampMat); l.position.set(x, yr + 1, z); l.lookAt(0, yr + 1, 0); scene.add(l); lamps.push(l); }
-  const mid = tops[0]!, hi = tops.at(-1)!, seats: Record<Seat, [number[], number[]]> = {
-    main: [[0, mid[1] * 0.3 + 2.6, -(b0 + mid[0] * 0.14 * 0.94)], [0, 3, 14]], goal: [[a0 + mid[0] * 0.12, mid[1] * 0.26 + 2.4, 0], [0, 2, 0]], top: (() => { const i = Math.round(SEG * 0.63), [x, z] = at(i, hi[0] * 0.97); return [[x, hi[1] + 1.2, z], [8, 0, 6]]; })(), side: [[-20, 1.6, -36.5], [18, 1.4, 6]], centre: [[0, 1.7, 0], [a0, mid[1] * 0.6, -b0 * 0.25]] };
-  let yaw = 0, tilt = 0, from: { p: T.Vector3; yaw: number; tilt: number; t: number } | null = null, goal = { p: new T.Vector3(), yaw: 0, tilt: 0 }, raf = 0, dead = false;
-  const aim = (s: Seat) => { const [p, q] = seats[s], v = new T.Vector3(q[0]! - p[0]!, q[1]! - p[1]!, q[2]! - p[2]!).normalize(); return { p: new T.Vector3(p[0], p[1], p[2]), yaw: Math.atan2(-v.x, -v.z), tilt: Math.asin(v.y) }; };
-  const draw = (t = performance.now()) => { raf = 0; if (dead) return; if (from) { const k = Math.min(1, (t - from.t) / 900), e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2, turn = ((((goal.yaw - from.yaw) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; cam.position.lerpVectors(from.p, goal.p, e); cam.position.y += Math.sin(Math.PI * e) * 8; yaw = from.yaw + turn * e; tilt = from.tilt + (goal.tilt - from.tilt) * e; if (k >= 1) from = null; } cam.rotation.set(tilt, yaw, 0, 'YXZ'); renderer.render(scene, cam); if (from) ask(); };
   const ask = () => { if (!raf && !dead) raf = requestAnimationFrame(draw); };
-  const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h); cam.aspect = w / h; cam.fov = w < h ? 78 : 62; cam.updateProjectionMatrix(); ask(); }, ro = new ResizeObserver(size); ro.observe(box);
-  const start = aim('main'); cam.position.copy(start.p); yaw = start.yaw; tilt = start.tilt;
-  const night = (v: boolean) => { scene.background = new T.Color(v ? '#060b12' : '#8fb4cf'); scene.fog = new T.Fog(v ? '#060b12' : '#8fb4cf', 260, 800); sky.intensity = v ? 0.55 : 1.7; sun.intensity = v ? 0 : 1.9; beams.forEach((b) => { b.intensity = v ? 1.15 : 0; }); lampMat.color.set(v ? '#fff6dd' : '#aeb4ae'); ask(); }; night(o.night); size();
-  return { view: (s) => { goal = aim(s); if (o.reduced) { cam.position.copy(goal.p); yaw = goal.yaw; tilt = goal.tilt; } else from = { p: cam.position.clone(), yaw, tilt, t: performance.now() }; ask(); }, night, look: (dx, dy) => { if (from) return; yaw += dx; tilt = Math.max(-1.2, Math.min(1.2, tilt + dy)); ask(); },
-    destroy: () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); scene.traverse((x) => { const m = x as T.Mesh; m.geometry?.dispose(); for (const q of [m.material].flat()) { if (!q) continue; (q as T.MeshLambertMaterial).map?.dispose(); q.dispose(); } }); renderer.dispose(); renderer.domElement.remove(); } };
+  const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h); cam.aspect = w / h; narrow = w < h; ask(); }, ro = new ResizeObserver(size); ro.observe(box);
+  face(mode); if (o.sweep && !o.reduced && mode === 'air') { sweep = performance.now(); orbit.a = goal.a = -126 * RAD; } size();
+  gone = () => { lost = true; if (!dead) { dead = true; cancelAnimationFrame(raf); ro.disconnect(); o.onLost?.(); } };
+  return {
+    view: (s) => { const was = mode; if (s === was) return; const from = { p: cam.position.clone(), q: cam.quaternion.clone(), fov: cam.fov, t: performance.now(), ms: was === 'air' || s === 'air' ? 1900 : 1100 }; sweep = 0; face(s); move = o.reduced ? null : from; ask(); },
+    night: (v) => { m.night(v); ask(); },
+    look: (dx, dy) => { if (move) return; sweep = 0; if (mode === 'air') { goal.a -= dx * 1.25; goal.e = clamp(goal.e + dy, 7 * RAD, 82 * RAD); } else { want.yaw += dx; want.tilt = clamp(want.tilt + dy, -1.2, 1.2); } ask(); },
+    zoom: (k) => { if (mode !== 'air') return; sweep = 0; goal.r = clamp(goal.r * k, m.radius * 1.25, far * 1.35); ask(); },
+    destroy: () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); m.destroy(); renderer.dispose(); release(); renderer.domElement.remove(); },
+  };
 }
