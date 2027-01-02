@@ -24,3 +24,6 @@
 - **"National team" on a ground:** the 13 grounds whose sourced story says so are called its home. For ordinary grounds Wikidata is the only source, and its list mixes past, women's and youth teams, so the page says "used by".
 - **The refresh commits under the name of the newest commit**, so that the owner stays the only author. A league that fails a check keeps its data, and the run is marked as failed so that GitHub tells the owner.
 - **New seasons are not automatic.** New clubs need a checked ground, so the file names in `pipeline/leagues.mjs` are changed by hand.
+- **OpenLigaDB added for three leagues.** On 2 January 2027 its final scores, dates and kick-off times matched openfootball in all 159 matches that both had played. Its half-time scores did not (15 of 150 were empty ones written as 0-0), so they are not used.
+- **openfootball's score wins** when the two differ, and the refresh report says so. More than three differences refuse the league.
+- **A round where every match has one and the same time** is a placeholder in OpenLigaDB, so our own date stays, with "time to be confirmed" where we have no time.

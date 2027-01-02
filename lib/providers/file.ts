@@ -1,7 +1,9 @@
 import openfootball from '@/data/fixtures/openfootball.json';
+import openligadb from '@/data/fixtures/openligadb.json';
 import isl from '@/data/fixtures/isl-2026-27.json';
 import { clubById, placing } from '../data';
 import { addDays, zonedToUtc } from '../football/time';
+import { overlay } from './overlay.mjs';
 import type { Match } from '../football/types';
 
 export interface LeagueInfo { id: string; name: string; country: string; level: number; tz: string; teams: number }
@@ -14,14 +16,14 @@ export const LEAGUES: Record<string, LeagueInfo> = Object.fromEntries(([
   ['br1', 'Brasileirão Série A', 'Brazil', 2, 'America/Sao_Paulo', 20], ['isl', 'Indian Super League', 'India', 3, 'Asia/Kolkata', 13],
 ] as const).map(([id, name, country, level, tz, teams]) => [id, { id, name, country, level, tz, teams }]));
 
-export const CHECKED = { openfootball: openfootball.checkedOn, isl: isl.checkedOn };
+export const CHECKED = { openfootball: openfootball.checkedOn, openligadb: openligadb.checkedOn, isl: isl.checkedOn };
 
 export type Goal = [side: 0 | 1, minute: number, added: number];
-export type Row = [league: string, round: string, date: string, time: string, home: string, away: string, ft: [number, number] | null, ht: [number, number] | null, goals: Goal[] | null, flag: string];
-const rows = openfootball.matches as unknown as Row[];
+export type Row = [league: string, round: string, date: string, time: string, home: string, away: string, ft: [number, number] | null, ht: [number, number] | null, goals: Goal[] | null, flag: string, from?: 'L'];
+const rows = overlay(openfootball.matches, openligadb.matches) as unknown as Row[];
 
 export function fromRow(r: Row): Match {
-  const [lid, round, date, time, h, a, ft, , , flag] = r;
+  const [lid, round, date, time, h, a, ft, , , flag, from] = r, source = from ? 'openligadb' : 'openfootball';
   const l = LEAGUES[lid]!, home = clubById.get(h)!, away = clubById.get(a)!;
   const id = `of-${lid}-${date}-${h}`;
   const venue = placing.venue({ matchId: id, date, homeClub: home });
@@ -31,7 +33,7 @@ export function fromRow(r: Row): Match {
     id, competition: { id: l.id, name: l.name, country: l.country, level: l.level, gender: 'men', teams: l.teams }, ...(round ? { round } : {}), stage: 'league',
     home: { id: h, name: home.name }, away: { id: a, name: away.name }, kickoff: time ? zonedToUtc(date, time, l.tz).toISOString() : null, date,
     status: flag === 'P' ? 'postponed' : flag === 'C' ? 'cancelled' : ft ? 'finished' : time ? 'scheduled' : 'date-only',
-    ...(ft ? { score: { home: ft[0], away: ft[1] } } : {}), venue, source: 'openfootball', hasLiveData: false, updatedAt: `${CHECKED.openfootball}T00:00:00.000Z`, ...(rivalry ? { rivalry } : {}),
+    ...(ft ? { score: { home: ft[0], away: ft[1] } } : {}), venue, source, hasLiveData: false, updatedAt: `${CHECKED[source]}T00:00:00.000Z`, ...(rivalry ? { rivalry } : {}),
   };
 }
 

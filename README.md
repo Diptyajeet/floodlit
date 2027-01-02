@@ -73,7 +73,7 @@ Live scores are optional. To turn them on, copy `.env.example` to `.env.local`, 
 ```mermaid
 flowchart LR
   subgraph Sources
-    OF["Fixture files<br/>openfootball, ISL"]
+    OF["Fixture files<br/>openfootball, OpenLigaDB, ISL"]
     FD["football-data.org<br/>optional key"]
   end
   subgraph Server
@@ -92,7 +92,7 @@ flowchart LR
 
 **Fresh fixtures**
 
-Every Monday and Thursday a [GitHub Action](.github/workflows/refresh-fixtures.yml) fetches the newest openfootball files. Each league is checked alone: one that loses results, names an unknown club or cannot be read keeps its old data. A change is published only after the type checks, build and unit tests pass.
+Every Monday and Thursday a [GitHub Action](.github/workflows/refresh-fixtures.yml) fetches the newest openfootball files, and newer results for the Premier League, Bundesliga and Eredivisie from OpenLigaDB. Each league is checked alone: one that loses results, names an unknown club or cannot be read keeps its old data. A change is published only after the type checks, build and unit tests pass.
 
 **Design decisions**
 
@@ -148,7 +148,7 @@ Measured on one development computer on 1 January 2027, with one Lighthouse run 
 
 - The football-data.org connection has been tested with made-up answers, not yet with a real key.
 - The live site runs without a key for now, so it shows fixtures but no live scores.
-- Without a key, results come from openfootball, which had none later than 20 September 2026 for most leagues on 2 January 2027. Later matches say "Result not available yet" until it publishes them.
+- Without a key, results come from openfootball, and from OpenLigaDB for the Premier League, Bundesliga and Eredivisie. On 2 January 2027 most other leagues had none later than 20 September 2026. Their later matches say "Result not available yet".
 - Most fixtures in the second phase of the Indian Super League rest on one published list.
 - Women's competitions are not covered, because no suitable free fixture source was found.
 
@@ -158,7 +158,7 @@ Measured on one development computer on 1 January 2027, with one Lighthouse run 
 
 Floodlit is non-commercial and is not linked to any club, league or federation.
 
-- **Football:** [openfootball](https://github.com/openfootball), [football-data.org](https://www.football-data.org)
+- **Football:** [openfootball](https://github.com/openfootball), [football-data.org](https://www.football-data.org), [OpenLigaDB](https://www.openligadb.de) ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/))
 - **Flags:** [flag-icons](https://github.com/lipis/flag-icons) (MIT)
 - **Places and facts:** [Wikidata](https://www.wikidata.org), [Wikipedia](https://www.wikipedia.org) (CC BY-SA 4.0), [GeoNames](https://www.geonames.org) (CC BY 4.0), [Natural Earth](https://www.naturalearthdata.com)
 - **Maps and images:** NASA Earth Observatory, [OpenFreeMap](https://openfreemap.org), [OpenMapTiles](https://openmaptiles.org), © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL)
@@ -168,7 +168,7 @@ Sources and terms are listed in full in [data/SOURCES.md](data/SOURCES.md).
 
 ## Licence
 
-No licence has been chosen for the code yet, so all rights are reserved. Third-party data and typefaces keep their own licences.
+No licence has been chosen for the code yet, so all rights are reserved. Third-party data and typefaces keep their own licences. `data/fixtures/openligadb.json` is under the [ODbL](data/fixtures/OPENLIGADB-LICENCE.md).
 
 ## Author
 

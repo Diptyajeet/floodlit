@@ -43,7 +43,7 @@ jobs:
           # The commit carries the name and address of the newest commit, so the owner stays the only author.
           export GIT_AUTHOR_NAME="$(git log -1 --format=%an)" GIT_AUTHOR_EMAIL="$(git log -1 --format=%ae)"
           export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-          git add data/fixtures/openfootball.json
+          git add data/fixtures/openfootball.json data/fixtures/openligadb.json
           git commit -m "Update fixtures and results ($RESULTS new)"
           git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:main
       - name: Ask for a look when a league was refused

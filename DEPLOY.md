@@ -32,4 +32,4 @@ The action "Refresh fixtures" runs every Monday and Thursday at 06:17 UTC and pu
 - If a league is refused, the run fails and its page says why. The other leagues are still updated.
 - GitHub pauses scheduled actions in a public repository after 60 days without activity. Press "Enable workflow" on the same page to start it again.
 - To stop it, press "Disable workflow" there.
-- For a new season, change the file names in `pipeline/leagues.mjs` and check the grounds of new clubs.
+- For a new season, change the file names in `pipeline/leagues.mjs` and the season and team numbers in `pipeline/openligadb.mjs`, and check the grounds of new clubs.

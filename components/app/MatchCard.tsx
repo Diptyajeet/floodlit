@@ -18,6 +18,7 @@ export function sourceLine(m: Match, meta: FeedMeta | null, now: number, replay:
   if (replay) return `Replay of a recorded match from 19 September 2026.${m.score || !m.hasLiveData || ['scheduled', 'finished'].includes(m.status) ? '' : ' Goal times were not recorded for this one, so the score comes at full time.'}`;
   if (m.source === 'football-data') return `Scores from football-data.org. ${meta?.delayed ? 'Scores on the free plan are delayed.' : ''} Updated ${ago(m.updatedAt, now)}.`.replace('  ', ' ');
   const checked = m.updatedAt.slice(0, 10), old = (now - Date.parse(checked)) / 86_400_000 > 14;
+  if (m.source === 'openligadb') return `${m.score ? 'Result' : 'Date and time'} from OpenLigaDB (ODbL), checked on ${shortDate(checked)}.`;
   return `Fixture list checked on ${shortDate(checked)}.${old ? ' That is over 14 days ago, so dates may have moved.' : ''}`;
 }
 

@@ -4,7 +4,7 @@ export const MATCH_STATUSES = [
 ] as const;
 export type MatchStatus = (typeof MATCH_STATUSES)[number];
 
-export type Source = 'football-data' | 'openfootball' | 'isl-file' | 'simulation';
+export type Source = 'football-data' | 'openfootball' | 'openligadb' | 'isl-file' | 'simulation';
 export type Gender = 'men' | 'women';
 export type Stage = 'league' | 'group' | 'knockout' | 'semi-final' | 'final';
 export type Region = 'europe' | 'south-asia' | 'east-asia' | 'middle-east' | 'africa' | 'north-america' | 'south-america' | 'oceania';
