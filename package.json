@@ -43,6 +43,7 @@
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "fixtures:check": "node pipeline/fixtures-check.mjs",
+    "fixtures:refresh": "node pipeline/refresh.mjs",
     "stories:check": "node pipeline/12-build-stories.mjs && node pipeline/14-build-atlas.mjs --dry"
   }
 }

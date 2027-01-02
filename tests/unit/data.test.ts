@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import isl from '@/data/fixtures/isl-2026-27.json';
+import openfootball from '@/data/fixtures/openfootball.json';
 import { clubs, overrides, stadiumById, stadiums } from '@/lib/data';
 import { CHECKED, fileMatches, seasonEnd } from '@/lib/providers/file';
 import { distanceKm } from '@/lib/geo';
@@ -14,7 +16,7 @@ describe('stadium data', () => {
 });
 describe('fixture files', () => {
   const all = fileMatches('2026-01-01', seasonEnd);
-  it('builds every match without an id clash', () => { expect(all.length).toBe(4548 + 87); expect(new Set(all.map((m) => m.id)).size).toBe(all.length); });
+  it('builds every match without an id clash', () => { expect(all.length).toBe(openfootball.matches.length + isl.matches.length); expect(openfootball.matches.length).toBeGreaterThan(4300); expect(new Set(all.map((m) => m.id)).size).toBe(all.length); });
   it('lights the Kolkata derby at Salt Lake, and moves Goa to Bambolim', () => {
     expect(all.find((m) => m.rivalry === 'Kolkata derby')).toMatchObject({ kickoff: '2027-02-28T14:00:00.000Z', venue: { stadiumId: 'salt-lake-stadium' } });
     expect(all.find((m) => m.rivalry === 'Goan derby')!.venue).toMatchObject({ stadiumId: 'gmc-athletic-stadium', basis: 'override' });

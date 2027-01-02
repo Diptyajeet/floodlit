@@ -24,3 +24,12 @@ Done: https://github.com/Diptyajeet/floodlit, branch `main`. Send later changes 
 - Open `/sitemap.xml` and make sure that the addresses start with your real domain.
 
 **About the call limit:** each server copy counts its own calls to football-data.org and uses at most half of the free limit of 10 a minute. The shared cache lets one call serve every visitor. Watch the first busy Saturday in the logs; if "rate-limited" appears, lower `perMinute` in `lib/providers/service.ts`.
+
+**Automatic fixtures**
+
+The action "Refresh fixtures" runs every Monday and Thursday at 06:17 UTC and pushes to `main` only when something changed and the checks passed. That push updates the site.
+- To run it by hand: GitHub, Actions, Refresh fixtures, Run workflow. Tick "Only report" to change nothing.
+- If a league is refused, the run fails and its page says why. The other leagues are still updated.
+- GitHub pauses scheduled actions in a public repository after 60 days without activity. Press "Enable workflow" on the same page to start it again.
+- To stop it, press "Disable workflow" there.
+- For a new season, change the file names in `pipeline/leagues.mjs` and check the grounds of new clubs.
